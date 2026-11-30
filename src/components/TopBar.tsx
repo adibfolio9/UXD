@@ -23,6 +23,7 @@ const VIEW_TITLES: Record<ViewMode, string> = {
   pipeline: 'Status Pipeline',
   analytics: 'Flow Analytics',
   import: 'Sheet Sync & Import',
+  'resume-audit': 'AI Resume Audit',
 };
 
 export function TopBar({
@@ -77,7 +78,10 @@ export function TopBar({
 
       {/* Zone 2 + 3: Search & Primary Actions */}
       <div className="flex items-center gap-2.5 shrink-0">
-        {activeView !== 'pipeline' && activeView !== 'import' && activeView !== 'form' && (
+        {activeView !== 'pipeline' &&
+          activeView !== 'import' &&
+          activeView !== 'form' &&
+          activeView !== 'resume-audit' && (
           <div className="relative hidden md:block w-56 lg:w-64">
             <Search
               className="w-4 h-4 text-[#86868B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -103,7 +107,7 @@ export function TopBar({
           </div>
         )}
 
-        {activeView !== 'import' && (
+        {activeView !== 'import' && activeView !== 'resume-audit' && (
           <button
             type="button"
             onClick={onOpenImportSheet}
@@ -114,14 +118,16 @@ export function TopBar({
           </button>
         )}
 
-        <button
-          type="button"
-          onClick={onOpenNewItem}
-          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#161617]"
-        >
-          <Plus className="w-4 h-4" />
-          <span>New Candidate</span>
-        </button>
+        {activeView !== 'resume-audit' && (
+          <button
+            type="button"
+            onClick={onOpenNewItem}
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#161617]"
+          >
+            <Plus className="w-4 h-4" />
+            <span>New Candidate</span>
+          </button>
+        )}
 
         {notificationSlot}
       </div>

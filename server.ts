@@ -4,6 +4,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI } from '@google/genai';
+import {
+  ResumeAuditError,
+  extractResumeWithGemini,
+  generateResumeAuditWithGemini,
+} from './server/resumeAuditAi';
+import type {
+  AuditUserTargets,
+  ExtractedResumeProfile,
+  ReadinessThresholds,
+} from './src/types/resumeAudit';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -361,6 +371,7 @@ function parseRfc4180Csv(csvText: string): string[][] {
 
 async function startServer() {
   const app = express();
+  app.use('/api/resume-audit', express.json({ limit: '24mb' }));
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
@@ -784,6 +795,84 @@ async function startServer() {
       res.status(status).json({
         error: errObj?.message || 'Unable to load resume preview.',
       });
+    }
+  });
+
+  app.post('/api/resume-audit/extract', async (req: Request, res: Response) => {
+    try {
+      await verifyFirebaseUserFromRequest(req);
+      const body = (req.body ?? {}) as {
+        pdfBase64?: string;
+        fileName?: string;
+        targets?: Partial<AuditUserTargets>;
+      };
+
+      const fileName = clampField(body.fileName, 260) || 'resume.pdf';
+      const result = await extractResumeWithGemini({
+        pdfBase64: body.pdfBase64 ?? '',
+        fileName,
+        targets: body.targets,
+      });
+
+      res.json(result);
+    } catch (error) {
+      if (error instanceof ResumeAuditError) {
+        res.status(error.statusCode).json({ error: error.message });
+        return;
+      }
+      const errObj = error as { statusCode?: number; message?: string };
+      if (typeof errObj?.statusCode === 'number') {
+        res.status(errObj.statusCode).json({ error: errObj.message || 'Authentication required.' });
+        return;
+      }
+      const formatted = formatGeminiError(error);
+      res.status(formatted.status).json({ error: formatted.message });
+    }
+  });
+
+  app.post('/api/resume-audit/generate', async (req: Request, res: Response) => {
+    try {
+      await verifyFirebaseUserFromRequest(req);
+      const body = (req.body ?? {}) as {
+        extractedProfile?: ExtractedResumeProfile;
+        targets?: AuditUserTargets;
+        thresholds?: Partial<ReadinessThresholds>;
+        pdfBase64?: string;
+      };
+
+      if (!body.extractedProfile || typeof body.extractedProfile !== 'object') {
+        res.status(400).json({ error: 'Extracted candidate profile is required.' });
+        return;
+      }
+
+      const targets: AuditUserTargets = {
+        targetRole: clampField(body.targets?.targetRole, 160),
+        targetIndustry: clampField(body.targets?.targetIndustry, 120),
+        targetExperienceLevel: body.targets?.targetExperienceLevel || 'auto',
+        targetCountry: clampField(body.targets?.targetCountry, 120),
+        portfolioUrl: clampField(body.targets?.portfolioUrl, 1000),
+      };
+
+      const result = await generateResumeAuditWithGemini({
+        extractedProfile: body.extractedProfile,
+        targets,
+        thresholds: body.thresholds,
+        pdfBase64: typeof body.pdfBase64 === 'string' ? body.pdfBase64 : undefined,
+      });
+
+      res.json(result);
+    } catch (error) {
+      if (error instanceof ResumeAuditError) {
+        res.status(error.statusCode).json({ error: error.message });
+        return;
+      }
+      const errObj = error as { statusCode?: number; message?: string };
+      if (typeof errObj?.statusCode === 'number') {
+        res.status(errObj.statusCode).json({ error: errObj.message || 'Authentication required.' });
+        return;
+      }
+      const formatted = formatGeminiError(error);
+      res.status(formatted.status).json({ error: formatted.message });
     }
   });
 

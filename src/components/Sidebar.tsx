@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   BarChart3,
   ClipboardList,
+  FileCheck2,
   FileSpreadsheet,
   FolderKanban,
   LayoutDashboard,
@@ -43,6 +44,7 @@ const NAV_ITEMS: { id: ViewMode; label: string; icon: typeof FolderKanban }[] = 
   { id: 'pipeline', label: 'Status Pipeline', icon: SlidersHorizontal },
   { id: 'analytics', label: 'Flow Analytics', icon: BarChart3 },
   { id: 'import', label: 'Sheet Sync & Import', icon: FileSpreadsheet },
+  { id: 'resume-audit', label: 'AI Resume Audit', icon: FileCheck2 },
 ];
 
 export function Sidebar({

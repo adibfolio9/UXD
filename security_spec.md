@@ -9,6 +9,7 @@
 6. **Referential Integrity**: Every `CandidateRecord` must reference a valid `statusId` and `projectId` existing in the same user's `/statuses` and `/projects` collections (checked via `existsAfter()` to support atomic multi-document imports).
 7. **Immutable Ownership & Creation Time**: `ownerUid`, `uid`, `id`, and `createdAt` can never be reassigned on update. `createdAt` must equal `request.time` on create, and `updatedAt` must equal `request.time` on create and update.
 8. **Strict Key & Size Bounds**: Every document checks `keys().hasAll(...)` and `keys().hasOnly(...)` on create, `affectedKeys().hasOnly(...)` on update, and `.size()` limits on all strings and bounded arrays (`statusHistory.size() <= 20`).
+9. **Private AI Resume Audits**: `/users/{userId}/resumeAudits/{auditId}` is strictly owner-isolated (`isVerifiedUser() && isOwner(userId)`), enforces integer score bounds (`overallScore` 0–100, `positioningScore` 0–15, `impactScore` 0–20), valid readiness tier and status enums, strict string size limits, and immutable `ownerUid`/`id`/`reportId`/`createdAt`.
 
 ## 2. "Dirty Dozen" Adversarial Payloads (Must All Return PERMISSION_DENIED)
 1. **Unauthenticated Read**: `get(/users/alice/candidates/cand-101)` with `auth = null`.

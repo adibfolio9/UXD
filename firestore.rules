@@ -211,6 +211,53 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidResumeAuditRecord(data, userId, auditId) {
+      return data.keys().hasAll([
+          'ownerUid', 'id', 'reportId', 'candidateName', 'fileName', 'fileSizeBytes',
+          'filePageCount', 'status', 'errorMessage', 'resolvedTargetRole',
+          'isTargetRoleAiInferred', 'overallScore', 'positioningScore', 'impactScore',
+          'readinessTier', 'downloadCount', 'retentionDays', 'targetsJson',
+          'thresholdsJson', 'extractedProfileJson', 'dimensionsJson', 'reportJson',
+          'auditLogJson', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid', 'id', 'reportId', 'candidateName', 'fileName', 'fileSizeBytes',
+          'filePageCount', 'status', 'errorMessage', 'resolvedTargetRole',
+          'isTargetRoleAiInferred', 'overallScore', 'positioningScore', 'impactScore',
+          'readinessTier', 'downloadCount', 'retentionDays', 'targetsJson',
+          'thresholdsJson', 'extractedProfileJson', 'dimensionsJson', 'reportJson',
+          'auditLogJson', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerUid)
+        && data.ownerUid == userId
+        && data.ownerUid == request.auth.uid
+        && isValidId(data.id)
+        && data.id == auditId
+        && data.reportId is string && data.reportId.size() >= 1 && data.reportId.size() <= 64
+        && data.candidateName is string && data.candidateName.size() >= 1 && data.candidateName.size() <= 200
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 260
+        && data.fileSizeBytes is int && data.fileSizeBytes >= 0 && data.fileSizeBytes <= 20000000
+        && data.filePageCount is int && data.filePageCount >= 0 && data.filePageCount <= 50
+        && data.status in ['uploaded', 'processing', 'analysing', 'generating_report', 'completed', 'failed']
+        && data.errorMessage is string && data.errorMessage.size() <= 1000
+        && data.resolvedTargetRole is string && data.resolvedTargetRole.size() >= 1 && data.resolvedTargetRole.size() <= 200
+        && data.isTargetRoleAiInferred is bool
+        && data.overallScore is int && data.overallScore >= 0 && data.overallScore <= 100
+        && data.positioningScore is int && data.positioningScore >= 0 && data.positioningScore <= 15
+        && data.impactScore is int && data.impactScore >= 0 && data.impactScore <= 20
+        && data.readinessTier in ['Highly Competitive', 'Competitive', 'Developing', 'Needs Significant Improvement']
+        && data.downloadCount is int && data.downloadCount >= 0 && data.downloadCount <= 1000000
+        && data.retentionDays is int && data.retentionDays >= 0 && data.retentionDays <= 3650
+        && data.targetsJson is string && data.targetsJson.size() >= 2 && data.targetsJson.size() <= 4000
+        && data.thresholdsJson is string && data.thresholdsJson.size() >= 2 && data.thresholdsJson.size() <= 500
+        && data.extractedProfileJson is string && data.extractedProfileJson.size() >= 2 && data.extractedProfileJson.size() <= 120000
+        && data.dimensionsJson is string && data.dimensionsJson.size() >= 2 && data.dimensionsJson.size() <= 40000
+        && data.reportJson is string && data.reportJson.size() >= 2 && data.reportJson.size() <= 350000
+        && data.auditLogJson is string && data.auditLogJson.size() >= 2 && data.auditLogJson.size() <= 30000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     match /users/{userId}/private/{docId} {
       allow get: if isVerifiedUser() && isOwner(userId) && isValidId(docId) && docId == 'profile';
       allow list: if false;
@@ -341,6 +388,45 @@ service cloud.firestore {
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['read', 'updatedAt']);
       allow delete: if isVerifiedUser() && isOwner(userId) && isValidId(notificationId);
+    }
+
+    match /users/{userId}/resumeAudits/{auditId} {
+      allow get: if isVerifiedUser() && isOwner(userId) && isValidId(auditId);
+      allow list: if isVerifiedUser() && isOwner(userId) && resource.data.ownerUid == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(auditId)
+        && isValidResumeAuditRecord(incoming(), userId, auditId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(userId)/workspaces/default);
+      allow update: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(auditId)
+        && isValidResumeAuditRecord(incoming(), userId, auditId)
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().id == existing().id
+        && incoming().reportId == existing().reportId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Regenerate Report or Edit Extracted Profile
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'candidateName', 'status', 'errorMessage', 'resolvedTargetRole',
+            'isTargetRoleAiInferred', 'overallScore', 'positioningScore', 'impactScore',
+            'readinessTier', 'targetsJson', 'thresholdsJson', 'extractedProfileJson',
+            'dimensionsJson', 'reportJson', 'auditLogJson', 'retentionDays', 'updatedAt'
+          ])
+          // Action: Track PDF Download
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'downloadCount', 'auditLogJson', 'updatedAt'
+          ])
+          // Action: Update Data Retention Setting
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'retentionDays', 'auditLogJson', 'updatedAt'
+          ])
+        );
+      allow delete: if isVerifiedUser() && isOwner(userId) && isValidId(auditId);
     }
 
     match /publicForms/{formId} {

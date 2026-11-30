@@ -1,4 +1,12 @@
-export type ViewMode = 'dashboard' | 'form' | 'list' | 'board' | 'pipeline' | 'analytics' | 'import';
+export type ViewMode =
+  | 'dashboard'
+  | 'form'
+  | 'list'
+  | 'board'
+  | 'pipeline'
+  | 'analytics'
+  | 'import'
+  | 'resume-audit';
 
 export type StatusCategory = 'backlog' | 'active' | 'review' | 'blocked' | 'done';
 

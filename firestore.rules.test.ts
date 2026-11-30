@@ -131,4 +131,23 @@ export const DIRTY_DOZEN_TESTS: DirtyDozenCase[] = [
     payload: { statusHistory: Array.from({ length: 21 }, (_, i) => ({ id: String(i) })) },
     expected: 'PERMISSION_DENIED',
   },
+  {
+    id: 13,
+    name: 'Cross-user list query on private resumeAudits',
+    operation: 'list',
+    path: '/users/alice/resumeAudits',
+    actorUid: 'bob',
+    emailVerified: true,
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 14,
+    name: 'Out-of-bounds overallScore (>100) on resumeAudit create',
+    operation: 'create',
+    path: '/users/alice/resumeAudits/audit-101',
+    actorUid: 'alice',
+    emailVerified: true,
+    payload: { ownerUid: 'alice', id: 'audit-101', overallScore: 150 },
+    expected: 'PERMISSION_DENIED',
+  },
 ];

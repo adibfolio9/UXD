@@ -23,6 +23,7 @@ import { ShareResumesConfirmModal } from './components/ShareResumesConfirmModal'
 import { Sidebar } from './components/Sidebar';
 import { StatusPipelineView } from './components/StatusPipelineView';
 import { TopBar } from './components/TopBar';
+import { ResumeAuditWorkspace } from './components/resume-audit/ResumeAuditWorkspace';
 import { INITIAL_WORKSPACE_STATE, TEAM_MEMBERS } from './data/seedData';
 import {
   auth,
@@ -71,6 +72,14 @@ import {
   saveGoogleSheetSyncConfig,
 } from './services/googleSheetsSync';
 import {
+  deleteResumeAuditFromCloud,
+  saveResumeAuditToCloud,
+  subscribeToResumeAudits,
+  trackResumeAuditDownloadInCloud,
+  updateResumeAuditInCloud,
+  updateResumeAuditRetentionInCloud,
+} from './services/firestoreResumeAudits';
+import {
   GoogleSheetSyncConfig,
   LeadNotification,
   PriorityLevel,
@@ -83,6 +92,7 @@ import {
   WorkflowPreset,
   WorkspaceState,
 } from './types';
+import { ResumeAuditRecord } from './types/resumeAudit';
 import {
   buildSheetSyncPlan,
   deduplicateTaskList,
@@ -239,6 +249,7 @@ export default function App() {
   const syncingGoogleSheetRef = useRef(false);
   const [sheetSyncError, setSheetSyncError] = useState<string | null>(null);
   const [shareResumesModalOpen, setShareResumesModalOpen] = useState(false);
+  const [resumeAudits, setResumeAudits] = useState<ResumeAuditRecord[]>([]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -280,6 +291,7 @@ export default function App() {
         seenNotificationIdsRef.current = new Set();
         setSheetSyncConfig(null);
         setSheetSyncError(null);
+        setResumeAudits([]);
         setActiveView('dashboard');
       } else {
         setSheetSyncConfig(loadGoogleSheetSyncConfig(user.uid));
@@ -300,6 +312,7 @@ export default function App() {
     let unsubscribeSnapshot: (() => void) | null = null;
     let unsubscribeLeadInbox: (() => void) | null = null;
     let unsubscribeNotifications: (() => void) | null = null;
+    let unsubscribeResumeAudits: (() => void) | null = null;
 
     const initCloud = async () => {
       try {
@@ -500,6 +513,16 @@ export default function App() {
             if (!cancelled) setFatalSyncError(err);
           }
         );
+        unsubscribeResumeAudits = subscribeToResumeAudits(
+          currentUser.uid,
+          (items) => {
+            if (cancelled) return;
+            setResumeAudits(items);
+          },
+          (err) => {
+            if (!cancelled) setFatalSyncError(err);
+          }
+        );
       } catch (err) {
         if (!cancelled) {
           setFatalSyncError(err instanceof Error ? err : new Error(String(err)));
@@ -514,6 +537,7 @@ export default function App() {
       if (unsubscribeSnapshot) unsubscribeSnapshot();
       if (unsubscribeLeadInbox) unsubscribeLeadInbox();
       if (unsubscribeNotifications) unsubscribeNotifications();
+      if (unsubscribeResumeAudits) unsubscribeResumeAudits();
     };
   }, [authReady, currentUser, verificationTick]);
 
@@ -1796,20 +1820,28 @@ export default function App() {
   const isFileDrag = (e: React.DragEvent) =>
     Array.from(e.dataTransfer?.types ?? []).includes('Files');
 
+  const isResumePdfDropTarget = (e: React.DragEvent) => {
+    const target = e.target as HTMLElement | null;
+    if (target?.closest?.('[data-resume-pdf-dropzone]')) {
+      return true;
+    }
+    return activeView === 'resume-audit';
+  };
+
   const handleRootDragEnter = (e: React.DragEvent) => {
-    if (!isFileDrag(e)) return;
+    if (!isFileDrag(e) || isResumePdfDropTarget(e)) return;
     e.preventDefault();
     fileDragCounter.current += 1;
     setIsDraggingFile(true);
   };
 
   const handleRootDragOver = (e: React.DragEvent) => {
-    if (!isFileDrag(e)) return;
+    if (!isFileDrag(e) || isResumePdfDropTarget(e)) return;
     e.preventDefault();
   };
 
   const handleRootDragLeave = (e: React.DragEvent) => {
-    if (!isFileDrag(e)) return;
+    if (!isFileDrag(e) || isResumePdfDropTarget(e)) return;
     fileDragCounter.current = Math.max(0, fileDragCounter.current - 1);
     if (fileDragCounter.current === 0) {
       setIsDraggingFile(false);
@@ -1817,7 +1849,7 @@ export default function App() {
   };
 
   const handleRootDrop = async (e: React.DragEvent) => {
-    if (!isFileDrag(e)) return;
+    if (!isFileDrag(e) || isResumePdfDropTarget(e)) return;
     e.preventDefault();
     fileDragCounter.current = 0;
     setIsDraggingFile(false);
@@ -2160,6 +2192,24 @@ export default function App() {
                   }}
                   onOpenShareResumes={() => setShareResumesModalOpen(true)}
                   onConfirmImport={handleConfirmImport}
+                />
+              )}
+
+              {activeView === 'resume-audit' && (
+                <ResumeAuditWorkspace
+                  userUid={uid}
+                  audits={resumeAudits}
+                  onSaveAudit={(record) => saveResumeAuditToCloud(uid, record)}
+                  onUpdateAudit={(record) => updateResumeAuditInCloud(uid, record)}
+                  onTrackDownload={(record) =>
+                    trackResumeAuditDownloadInCloud(uid, record)
+                  }
+                  onUpdateRetention={(record, days) =>
+                    updateResumeAuditRetentionInCloud(uid, record, days)
+                  }
+                  onDeleteAudit={(auditId) =>
+                    deleteResumeAuditFromCloud(uid, auditId)
+                  }
                 />
               )}
             </>

@@ -591,6 +591,152 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "ResumeAuditRecord": {
+      "title": "ResumeAuditRecord",
+      "description": "Private AI Resume Audit & Career Intelligence report stored under verified user ownership.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reportId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "candidateName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "fileSizeBytes": {
+          "type": "integer"
+        },
+        "filePageCount": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["uploaded", "processing", "analysing", "generating_report", "completed", "failed"]
+        },
+        "errorMessage": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "resolvedTargetRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "isTargetRoleAiInferred": {
+          "type": "boolean"
+        },
+        "overallScore": {
+          "type": "integer"
+        },
+        "positioningScore": {
+          "type": "integer"
+        },
+        "impactScore": {
+          "type": "integer"
+        },
+        "readinessTier": {
+          "type": "string",
+          "enum": [
+            "Highly Competitive",
+            "Competitive",
+            "Developing",
+            "Needs Significant Improvement"
+          ]
+        },
+        "downloadCount": {
+          "type": "integer"
+        },
+        "retentionDays": {
+          "type": "integer"
+        },
+        "targetsJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4000
+        },
+        "thresholdsJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "extractedProfileJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120000
+        },
+        "dimensionsJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40000
+        },
+        "reportJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 350000
+        },
+        "auditLogJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "id",
+        "reportId",
+        "candidateName",
+        "fileName",
+        "fileSizeBytes",
+        "filePageCount",
+        "status",
+        "errorMessage",
+        "resolvedTargetRole",
+        "isTargetRoleAiInferred",
+        "overallScore",
+        "positioningScore",
+        "impactScore",
+        "readinessTier",
+        "downloadCount",
+        "retentionDays",
+        "targetsJson",
+        "thresholdsJson",
+        "extractedProfileJson",
+        "dimensionsJson",
+        "reportJson",
+        "auditLogJson",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -621,6 +767,10 @@
     "/users/{userId}/notifications/{notificationId}": {
       "schema": { "$ref": "#/entities/LeadNotification" },
       "description": "Persistent real-time new lead notifications for the workspace owner."
+    },
+    "/users/{userId}/resumeAudits/{auditId}": {
+      "schema": { "$ref": "#/entities/ResumeAuditRecord" },
+      "description": "Private 11-page AI Resume Audit & Career Intelligence reports owned by the authenticated user."
     },
     "/publicForms/{formId}": {
       "schema": { "$ref": "#/entities/PublicFormRoute" },
