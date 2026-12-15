@@ -161,7 +161,7 @@ export function LoginScreen({
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7] dark:bg-black text-[#1D1D1F] dark:text-[#F5F5F7] flex flex-col justify-between p-6 relative">
+    <div className="min-h-screen bg-[#F8F7F5] dark:bg-[#141312] text-[#191819] dark:text-[#F5F4F2] flex flex-col justify-between p-6 relative">
       {/* Top Bar */}
       <div className="flex items-center justify-between max-w-5xl w-full mx-auto gap-4">
         <div className="flex items-center gap-4">
@@ -170,9 +170,9 @@ export function LoginScreen({
               src="/assets/aistudio/image_9e6b3606.png"
               alt="UXD Vault official logo"
               referrerPolicy="no-referrer"
-              className="w-9 h-9 rounded-lg object-cover bg-black shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.18)]"
+              className="w-9 h-9 rounded-lg object-cover bg-[#191819] shrink-0"
             />
-            <span className="font-display font-semibold text-base tracking-[-0.02em]">
+            <span className="font-semibold text-[15px] tracking-[-0.01em]">
               UXD Vault
             </span>
           </div>
@@ -181,7 +181,7 @@ export function LoginScreen({
             <button
               type="button"
               onClick={onBackToLanding}
-              className="h-9 px-3 rounded-[10px] text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-9 px-3 rounded-[8px] text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2] hover:bg-[#EEECE9] dark:hover:bg-[#282623] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Overview</span>
@@ -193,7 +193,7 @@ export function LoginScreen({
           type="button"
           onClick={onToggleTheme}
           aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          className="h-9 px-3 rounded-[10px] border border-black/[0.08] dark:border-white/[0.12] bg-white/80 dark:bg-[#1C1C1E]/80 text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
           <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -202,19 +202,19 @@ export function LoginScreen({
 
       {/* Main Credential Card */}
       <div className="w-full max-w-[420px] mx-auto my-8">
-        <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.12] bg-white/95 dark:bg-[#1C1C1E]/95 backdrop-blur-xl p-7 sm:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-6">
+        <div className="rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] p-6 sm:p-8 space-y-6">
           {unverifiedUser ? (
             <div className="space-y-5">
               <div className="space-y-1.5 text-center">
-                <div className="w-11 h-11 rounded-2xl bg-[#0071E3]/10 dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#2997FF] flex items-center justify-center mx-auto mb-3">
+                <div className="w-11 h-11 rounded-xl bg-[#FFF0E9] dark:bg-[#EA5A29]/15 text-[#EA5A29] dark:text-[#F26D3D] flex items-center justify-center mx-auto mb-3">
                   <Mail className="w-5 h-5" />
                 </div>
-                <h1 className="text-xl font-display font-bold tracking-[-0.02em]">
+                <h1 className="text-[20px] font-bold tracking-[-0.02em]">
                   Verify Your Email
                 </h1>
-                <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">
+                <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] leading-relaxed">
                   We sent a verification link to{' '}
-                  <span className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <span className="font-semibold text-[#191819] dark:text-[#F5F4F2]">
                     {unverifiedUser.email}
                   </span>
                   . Verify your email before accessing workspace records.
@@ -222,14 +222,14 @@ export function LoginScreen({
               </div>
 
               {errorMsg && (
-                <div className="p-3 rounded-xl bg-[#FF3B30]/[0.08] dark:bg-[#FF453A]/[0.12] border border-[#FF3B30]/20 flex items-start gap-2 text-xs text-[#D70015] dark:text-[#FF453A]">
+                <div className="p-3 rounded-xl bg-[#FEF2F2] dark:bg-[#DC2626]/15 border border-[#DC2626]/20 flex items-start gap-2 text-xs text-[#DC2626] dark:text-[#F87171]">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{errorMsg}</span>
                 </div>
               )}
 
               {infoMsg && (
-                <div className="p-3 rounded-xl bg-[#28CD41]/10 dark:bg-[#30D158]/15 border border-[#28CD41]/25 flex items-start gap-2 text-xs text-[#1E7F34] dark:text-[#30D158]">
+                <div className="p-3 rounded-xl bg-[#F0FDF4] dark:bg-[#16A34A]/15 border border-[#16A34A]/25 flex items-start gap-2 text-xs text-[#15803D] dark:text-[#4ADE80]">
                   <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{infoMsg}</span>
                 </div>
@@ -254,7 +254,7 @@ export function LoginScreen({
                       setSubmitting(false);
                     }
                   }}
-                  className="w-full h-10 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                  className="w-full h-10 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
                 >
                   <RefreshCw className="w-4 h-4" />
                   <span>I&apos;ve Verified — Continue</span>
@@ -264,7 +264,7 @@ export function LoginScreen({
                   type="button"
                   disabled={submitting}
                   onClick={() => void handleResendVerification()}
-                  className="w-full h-10 px-4 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-[#2C2C2E] text-xs font-medium hover:bg-[#E8E8ED] dark:hover:bg-[#3A3A3C] transition-colors disabled:opacity-50"
+                  className="w-full h-10 px-4 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F4F2EF] dark:bg-[#282623] text-xs font-semibold hover:bg-[#EEECE9] dark:hover:bg-[#32302C] transition-colors disabled:opacity-50"
                 >
                   Resend Verification Email
                 </button>
@@ -272,7 +272,7 @@ export function LoginScreen({
                 <button
                   type="button"
                   onClick={() => void signOut(auth)}
-                  className="w-full h-9 px-3 rounded-[10px] text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] inline-flex items-center justify-center gap-1.5"
+                  className="w-full h-9 px-3 rounded-[8px] text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2] inline-flex items-center justify-center gap-1.5"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Use a Different Account</span>
@@ -286,16 +286,16 @@ export function LoginScreen({
                   src="/assets/aistudio/image_9e6b3606.png"
                   alt="UXD Vault official logo"
                   referrerPolicy="no-referrer"
-                  className="w-14 h-14 rounded-2xl object-cover bg-black mx-auto mb-3 shadow-[0_4px_14px_rgba(0,0,0,0.18)]"
+                  className="w-12 h-12 rounded-xl object-cover bg-[#191819] mx-auto mb-3"
                 />
-                <h1 className="text-[22px] font-display font-bold tracking-[-0.02em]">
+                <h1 className="text-[22px] font-bold tracking-[-0.02em]">
                   {mode === 'signin'
                     ? 'Sign in to UXD Vault'
                     : mode === 'signup'
                       ? 'Create Workspace Account'
                       : 'Reset Password'}
                 </h1>
-                <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+                <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                   {mode === 'signin'
                     ? 'Access your 633+ candidate records, Kanban board, and workflow statuses.'
                     : mode === 'signup'
@@ -308,7 +308,7 @@ export function LoginScreen({
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleGoogleSignIn()}
-                className="w-full h-11 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-sm font-medium inline-flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50 shadow-[0_1px_2px_rgba(0,0,0,0.12)]"
+                className="w-full h-10 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold inline-flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50"
               >
                 <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center shrink-0">
                   <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" aria-hidden="true">
@@ -334,22 +334,22 @@ export function LoginScreen({
               </button>
 
               <div className="relative flex items-center py-0.5">
-                <div className="flex-1 border-t border-black/[0.08] dark:border-white/[0.10]" />
-                <span className="px-3 text-[11px] font-medium text-[#86868B]">
+                <div className="flex-1 border-t border-[#E7E5E2] dark:border-[#2E2C29]" />
+                <span className="px-3 text-[11px] font-medium text-[#A09E9B]">
                   or continue with email
                 </span>
-                <div className="flex-1 border-t border-black/[0.08] dark:border-white/[0.10]" />
+                <div className="flex-1 border-t border-[#E7E5E2] dark:border-[#2E2C29]" />
               </div>
 
               {errorMsg && (
-                <div className="p-3 rounded-xl bg-[#FF3B30]/[0.08] dark:bg-[#FF453A]/[0.12] border border-[#FF3B30]/20 flex items-start gap-2 text-xs text-[#D70015] dark:text-[#FF453A]">
+                <div className="p-3 rounded-xl bg-[#FEF2F2] dark:bg-[#DC2626]/15 border border-[#DC2626]/20 flex items-start gap-2 text-xs text-[#DC2626] dark:text-[#F87171]">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{errorMsg}</span>
                 </div>
               )}
 
               {infoMsg && (
-                <div className="p-3 rounded-xl bg-[#28CD41]/10 dark:bg-[#30D158]/15 border border-[#28CD41]/25 flex items-start gap-2 text-xs text-[#1E7F34] dark:text-[#30D158]">
+                <div className="p-3 rounded-xl bg-[#F0FDF4] dark:bg-[#16A34A]/15 border border-[#16A34A]/25 flex items-start gap-2 text-xs text-[#15803D] dark:text-[#4ADE80]">
                   <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{infoMsg}</span>
                 </div>
@@ -360,7 +360,7 @@ export function LoginScreen({
                   <div className="space-y-1.5">
                     <label
                       htmlFor="login-fullname"
-                      className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                      className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
                     >
                       Full Name
                     </label>
@@ -371,7 +371,7 @@ export function LoginScreen({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Alex Rivera"
-                      className="w-full h-10 px-3 text-sm rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+                      className="w-full h-10 px-3 text-[13px] rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] placeholder:text-[#A09E9B] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]"
                     />
                   </div>
                 )}
@@ -379,7 +379,7 @@ export function LoginScreen({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="login-email"
-                    className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                    className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
                   >
                     Email Address
                   </label>
@@ -391,7 +391,7 @@ export function LoginScreen({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.com"
-                    className="w-full h-10 px-3 text-sm rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+                    className="w-full h-10 px-3 text-[13px] rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] placeholder:text-[#A09E9B] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]"
                   />
                 </div>
 
@@ -400,7 +400,7 @@ export function LoginScreen({
                     <div className="flex items-center justify-between">
                       <label
                         htmlFor="login-password"
-                        className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                        className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
                       >
                         Password
                       </label>
@@ -412,7 +412,7 @@ export function LoginScreen({
                             setErrorMsg(null);
                             setInfoMsg(null);
                           }}
-                          className="text-[11px] font-medium text-[#0071E3] dark:text-[#2997FF] hover:underline"
+                          className="text-[11px] font-medium text-[#EA5A29] hover:underline"
                         >
                           Forgot password?
                         </button>
@@ -428,13 +428,13 @@ export function LoginScreen({
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="w-full h-10 pl-3 pr-10 text-sm rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+                        className="w-full h-10 pl-3 pr-10 text-[13px] rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] placeholder:text-[#A09E9B] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#A09E9B] hover:text-[#191819] dark:hover:text-[#F5F4F2]"
                       >
                         {showPassword ? (
                           <EyeOff className="w-4 h-4" />
@@ -449,7 +449,7 @@ export function LoginScreen({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full h-10 px-4 rounded-[10px] bg-[#1D1D1F] hover:bg-black dark:bg-[#2C2C2E] dark:hover:bg-[#3A3A3C] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                  className="w-full h-10 px-4 rounded-[8px] bg-[#191819] hover:bg-[#2C2A2B] dark:bg-[#282623] dark:hover:bg-[#32302C] text-white text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
                 >
                   <Lock className="w-3.5 h-3.5" />
                   <span>
@@ -464,7 +464,7 @@ export function LoginScreen({
                 </button>
               </form>
 
-              <div className="pt-2 border-t border-black/[0.06] dark:border-white/[0.08] text-center text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+              <div className="pt-2 border-t border-[#E7E5E2] dark:border-[#2E2C29] text-center text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                 {mode === 'signin' ? (
                   <>
                     Don&apos;t have credentials?{' '}
@@ -475,7 +475,7 @@ export function LoginScreen({
                         setErrorMsg(null);
                         setInfoMsg(null);
                       }}
-                      className="font-medium text-[#0071E3] dark:text-[#2997FF] hover:underline"
+                      className="font-semibold text-[#EA5A29] hover:underline"
                     >
                       Create account
                     </button>
@@ -490,7 +490,7 @@ export function LoginScreen({
                         setErrorMsg(null);
                         setInfoMsg(null);
                       }}
-                      className="font-medium text-[#0071E3] dark:text-[#2997FF] hover:underline"
+                      className="font-semibold text-[#EA5A29] hover:underline"
                     >
                       Sign in
                     </button>
@@ -502,7 +502,7 @@ export function LoginScreen({
         </div>
       </div>
 
-      <div className="text-center text-[11px] text-[#86868B]">
+      <div className="text-center text-[11px] text-[#A09E9B]">
         Protected by Firebase Authentication &amp; private user-scoped rules
       </div>
     </div>

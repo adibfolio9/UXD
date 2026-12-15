@@ -259,20 +259,20 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
       aria-label={`Resume preview for ${task.fullName}`}
     >
       <div
-        className="fixed inset-0 bg-black/45 backdrop-blur-xs"
+        className="fixed inset-0 bg-[#191819]/45"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-4xl h-[85vh] rounded-2xl border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#1C1C1E] shadow-2xl flex flex-col overflow-hidden">
-        <div className="min-h-14 px-5 py-2.5 border-b border-black/[0.08] dark:border-white/[0.10] flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div className="relative z-10 w-full max-w-4xl h-[85vh] rounded-[14px] border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] shadow-lg flex flex-col overflow-hidden">
+        <div className="min-h-14 px-5 py-2.5 border-b border-[#E7E5E2] dark:border-[#2E2C29] flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <FileText className="w-4 h-4 text-[#0071E3] dark:text-[#2997FF] shrink-0" />
+            <FileText className="w-4 h-4 text-[#EA5A29] shrink-0" />
             <div className="min-w-0">
-              <div className="text-sm font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] truncate">
+              <div className="text-[14px] font-semibold text-[#191819] dark:text-[#F5F4F2] truncate">
                 {task.fullName || 'Candidate'} — Resume
               </div>
-              <div className="text-[11px] font-mono tabular-nums text-[#86868B] truncate">
+              <div className="text-[11px] font-mono tabular-nums text-[#A09E9B] truncate">
                 {task.code} {task.email ? `· ${task.email}` : ''}
                 {driveBlob?.fileName ? ` · ${driveBlob.fileName}` : ''}
               </div>
@@ -281,7 +281,7 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {driveFileId && isPublicShared === true && (
-              <span className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-[#28CD41]/10 dark:bg-[#30D158]/15 text-[11px] font-medium text-[#1E7F34] dark:text-[#30D158] whitespace-nowrap">
+              <span className="inline-flex items-center gap-1 h-8 px-2.5 rounded-[8px] bg-[#15803D]/10 dark:bg-[#4ADE80]/15 text-[11px] font-medium text-[#15803D] dark:text-[#4ADE80] whitespace-nowrap">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Viewable by All Users</span>
               </span>
@@ -291,9 +291,9 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
               <button
                 type="button"
                 onClick={() => setConfirmingShare(true)}
-                className="h-8 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-[#2C2C2E] hover:bg-[#E8E8ED] dark:hover:bg-[#3A3A3C] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                className="h-8 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#282623] hover:bg-[#F4F2EF] dark:hover:bg-[#32302C] text-xs font-medium text-[#191819] dark:text-[#F5F4F2] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
               >
-                <Globe className="w-3.5 h-3.5 text-[#0071E3] dark:text-[#2997FF]" />
+                <Globe className="w-3.5 h-3.5 text-[#EA5A29]" />
                 <span>Allow Everyone to View</span>
               </button>
             )}
@@ -302,9 +302,9 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
               <button
                 type="button"
                 onClick={() => void handleLoadWithGoogle()}
-                className="h-8 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#2C2C2E] hover:bg-[#F5F5F7] dark:hover:bg-[#3A3A3C] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                className="h-8 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] hover:bg-[#F4F2EF] dark:hover:bg-[#32302C] text-xs font-medium text-[#191819] dark:text-[#F5F4F2] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
               >
-                <RefreshCw className="w-3.5 h-3.5 text-[#0071E3] dark:text-[#2997FF]" />
+                <RefreshCw className="w-3.5 h-3.5 text-[#EA5A29]" />
                 <span>Direct Drive Preview</span>
               </button>
             )}
@@ -315,7 +315,7 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
                 download={driveBlob ? driveBlob.fileName : undefined}
                 target={driveBlob ? undefined : '_blank'}
                 rel={driveBlob ? undefined : 'noopener noreferrer'}
-                className="h-8 px-3 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                className="h-8 px-3 rounded-[8px] bg-[#191819] hover:bg-[#2C2A2B] dark:bg-[#F5F4F2] dark:hover:bg-[#E7E5E2] text-white dark:text-[#191819] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
               >
                 {driveBlob ? (
                   <Download className="w-3.5 h-3.5" />
@@ -329,7 +329,7 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Close resume preview"
-              className="p-2 rounded-lg text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+              className="p-2 rounded-[8px] text-[#6B6B6B] hover:text-[#191819] dark:text-[#A8A49E] dark:hover:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -337,8 +337,8 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
         </div>
 
         {confirmingShare && driveFileId && (
-          <div className="px-5 py-2.5 bg-[#0071E3]/[0.07] dark:bg-[#0A84FF]/[0.14] border-b border-[#0071E3]/20 flex flex-wrap items-center justify-between gap-3 text-xs shrink-0">
-            <span className="text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <div className="px-5 py-2.5 bg-[#FFF0E9] dark:bg-[#EA5A29]/15 border-b border-[#EA5A29]/20 flex flex-wrap items-center justify-between gap-3 text-xs shrink-0">
+            <span className="text-[#191819] dark:text-[#F5F4F2]">
               Allow all logged-in team members and anyone with the link to preview this Google Drive resume (read-only)?
             </span>
             <div className="flex items-center gap-2 shrink-0">
@@ -346,7 +346,7 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
                 type="button"
                 disabled={sharingFile}
                 onClick={() => void handleConfirmMakePublic()}
-                className="h-7 px-3 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] text-white font-medium disabled:opacity-50"
+                className="h-7 px-3 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white font-semibold disabled:opacity-50 cursor-pointer"
               >
                 {sharingFile ? 'Updating...' : 'Confirm'}
               </button>
@@ -354,7 +354,7 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
                 type="button"
                 disabled={sharingFile}
                 onClick={() => setConfirmingShare(false)}
-                className="h-7 px-2.5 rounded-lg text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
+                className="h-7 px-2.5 rounded-[8px] text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2] cursor-pointer"
               >
                 Cancel
               </button>
@@ -366,8 +366,8 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
           <div
             className={`px-5 py-2 border-b text-xs flex items-center gap-2 shrink-0 ${
               driveError
-                ? 'bg-[#FF3B30]/[0.08] border-[#FF3B30]/20 text-[#D70015] dark:text-[#FF453A]'
-                : 'bg-[#28CD41]/10 border-[#28CD41]/25 text-[#1E7F34] dark:text-[#30D158]'
+                ? 'bg-[#DC2626]/[0.08] border-[#DC2626]/20 text-[#DC2626] dark:text-[#F87171]'
+                : 'bg-[#15803D]/10 border-[#15803D]/25 text-[#15803D] dark:text-[#4ADE80]'
             }`}
           >
             {driveError ? (
@@ -379,10 +379,10 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
           </div>
         )}
 
-        <div className="flex-1 bg-[#F5F5F7] dark:bg-black min-h-0 relative">
+        <div className="flex-1 bg-[#F8F7F5] dark:bg-[#141312] min-h-0 relative">
           {loadingDrive ? (
-            <div className="h-full flex flex-col items-center justify-center gap-2 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
-              <RefreshCw className="w-5 h-5 animate-spin text-[#0071E3] dark:text-[#2997FF]" />
+            <div className="h-full flex flex-col items-center justify-center gap-2 text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
+              <RefreshCw className="w-5 h-5 animate-spin text-[#EA5A29]" />
               <span>Loading resume preview...</span>
             </div>
           ) : driveBlob ? (
@@ -391,7 +391,7 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
                 <img
                   src={driveBlob.objectUrl}
                   alt={`Resume for ${task.fullName}`}
-                  className="max-w-full max-h-full object-contain rounded-lg shadow-sm"
+                  className="max-w-full max-h-full object-contain rounded-[8px]"
                 />
               </div>
             ) : canRenderBlobInline ? (
@@ -409,14 +409,14 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
               />
             ) : (
               <div className="h-full flex flex-col items-center justify-center p-8 text-center space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#0071E3]/10 dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#2997FF] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-[12px] bg-[#FFF0E9] dark:bg-[#EA5A29]/15 text-[#EA5A29] flex items-center justify-center">
                   <FileText className="w-6 h-6" />
                 </div>
                 <div className="space-y-1 max-w-md">
-                  <p className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <p className="text-[14px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                     {driveBlob.fileName}
                   </p>
-                  <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">
+                  <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] leading-relaxed">
                     This document format cannot be rendered natively by the browser as a local file. Download it directly or open it in Google Drive&apos;s viewer.
                   </p>
                 </div>
@@ -424,7 +424,7 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
                   <a
                     href={driveBlob.objectUrl}
                     download={driveBlob.fileName}
-                    className="h-9 px-4 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                    className="h-9 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download {driveBlob.fileName}</span>
@@ -433,7 +433,7 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
                     <button
                       type="button"
                       onClick={() => setForceEmbedFallback(true)}
-                      className="h-9 px-4 rounded-xl border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#2C2C2E] hover:bg-[#E8E8ED] dark:hover:bg-[#3A3A3C] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors"
+                      className="h-9 px-4 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] hover:bg-[#F4F2EF] dark:hover:bg-[#32302C] text-xs font-semibold text-[#191819] dark:text-[#F5F4F2] transition-colors cursor-pointer"
                     >
                       Try Google Viewer
                     </button>
@@ -443,16 +443,16 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
             )
           ) : restrictedByOwner && !forceEmbedFallback ? (
             <div className="h-full flex flex-col items-center justify-center p-8 text-center space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#FF9500]/12 dark:bg-[#FF9F0A]/15 text-[#B25000] dark:text-[#FF9F0A] flex items-center justify-center">
+              <div className="w-12 h-12 rounded-[12px] bg-[#FFF0E9] dark:bg-[#EA5A29]/15 text-[#EA5A29] flex items-center justify-center">
                 <Lock className="w-5 h-5" />
               </div>
               <div className="space-y-1.5 max-w-md">
-                <p className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <p className="text-[14px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                   Google Drive File Access Restricted
                 </p>
-                <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">
+                <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] leading-relaxed">
                   This resume is currently private in the Google Form owner&apos;s Drive. Ask the owner to click{' '}
-                  <span className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <span className="font-semibold text-[#191819] dark:text-[#F5F4F2]">
                     Allow Everyone to View
                   </span>
                   , or load it directly with your Google Drive account.
@@ -463,7 +463,7 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
                   <button
                     type="button"
                     onClick={() => void handleLoadWithGoogle()}
-                    className="h-9 px-4 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                    className="h-9 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Direct Drive Preview</span>
@@ -473,9 +473,9 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
                   <button
                     type="button"
                     onClick={() => setConfirmingShare(true)}
-                    className="h-9 px-4 rounded-xl border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#2C2C2E] hover:bg-[#E8E8ED] dark:hover:bg-[#3A3A3C] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] inline-flex items-center gap-1.5 transition-colors"
+                    className="h-9 px-4 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] hover:bg-[#F4F2EF] dark:hover:bg-[#32302C] text-xs font-semibold text-[#191819] dark:text-[#F5F4F2] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <Globe className="w-3.5 h-3.5 text-[#0071E3] dark:text-[#2997FF]" />
+                    <Globe className="w-3.5 h-3.5 text-[#EA5A29]" />
                     <span>Allow Everyone to View</span>
                   </button>
                 )}
@@ -483,7 +483,7 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
                   <button
                     type="button"
                     onClick={() => setForceEmbedFallback(true)}
-                    className="h-9 px-3.5 rounded-xl border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#2C2C2E] hover:bg-[#E8E8ED] dark:hover:bg-[#3A3A3C] text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] transition-colors"
+                    className="h-9 px-3.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] hover:bg-[#F4F2EF] dark:hover:bg-[#32302C] text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2] transition-colors cursor-pointer"
                   >
                     Try Drive Viewer
                   </button>
@@ -493,7 +493,7 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
                     href={externalHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-9 px-3.5 rounded-xl border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#2C2C2E] hover:bg-[#E8E8ED] dark:hover:bg-[#3A3A3C] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] inline-flex items-center gap-1.5 transition-colors"
+                    className="h-9 px-3.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] hover:bg-[#F4F2EF] dark:hover:bg-[#32302C] text-xs font-semibold text-[#191819] dark:text-[#F5F4F2] inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>Open in New Tab</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -510,10 +510,10 @@ export function ResumePreviewModal({ task, onClose }: ResumePreviewModalProps) {
             />
           ) : (
             <div className="h-full flex flex-col items-center justify-center p-8 text-center space-y-2">
-              <p className="text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <p className="text-[14px] font-medium text-[#191819] dark:text-[#F5F4F2]">
                 No previewable resume link attached
               </p>
-              <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+              <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                 {task.resumeUrl || 'No resume URL provided for this candidate.'}
               </p>
             </div>

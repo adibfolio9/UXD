@@ -360,17 +360,17 @@ export function DashboardView({
     metrics.timelineDays.find((d) => d.key === hoveredDayKey) ?? metrics.peakDay;
 
   return (
-    <div className="h-full overflow-y-auto px-4 sm:px-8 py-7">
+    <div className="h-full overflow-y-auto px-4 sm:px-8 py-6">
       <div className="max-w-6xl mx-auto space-y-6 pb-10">
         {/* Page Header & Primary Actions */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-black/[0.08] dark:border-white/[0.10] pb-5">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#E7E5E2] dark:border-[#2E2C29] pb-5">
           <div>
-            <h1 className="text-2xl sm:text-[28px] font-display font-bold tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <h1 className="text-[28px] sm:text-[30px] font-bold tracking-[-0.025em] leading-tight text-[#191819] dark:text-[#F5F4F2]">
               Candidate Metrics Dashboard
             </h1>
-            <p className="mt-1 text-sm text-[#6E6E73] dark:text-[#A1A1A6]">
+            <p className="mt-1 text-[13px] text-[#6B6B6B] dark:text-[#A8A49E]">
               Live overview across{' '}
-              <span className="font-mono tabular-nums font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <span className="font-mono tabular-nums font-semibold text-[#191819] dark:text-[#F5F4F2]">
                 {tasks.length}
               </span>{' '}
               candidate records · click any metric bar to filter the snapshot below.
@@ -381,7 +381,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => onNavigateView('form')}
-              className="h-9 px-3.5 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-xs font-medium text-white inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+              className="h-9 px-3.5 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-[13px] font-semibold text-white inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
               <ClipboardList className="w-3.5 h-3.5" />
               <span>Lead Form</span>
@@ -390,27 +390,27 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => onNavigateView('list')}
-              className="h-9 px-3.5 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#1C1C1E] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+              className="h-9 px-3.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#1F1E1C] text-[13px] font-semibold text-[#191819] dark:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
-              <ListTodo className="w-3.5 h-3.5 text-[#6E6E73] dark:text-[#A1A1A6]" />
+              <ListTodo className="w-3.5 h-3.5 text-[#6B6B6B] dark:text-[#A8A49E]" />
               <span>Open Table</span>
             </button>
 
             <button
               type="button"
               onClick={() => onNavigateView('board')}
-              className="h-9 px-3.5 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#1C1C1E] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+              className="h-9 px-3.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#1F1E1C] text-[13px] font-semibold text-[#191819] dark:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
-              <FolderKanban className="w-3.5 h-3.5 text-[#6E6E73] dark:text-[#A1A1A6]" />
+              <FolderKanban className="w-3.5 h-3.5 text-[#6B6B6B] dark:text-[#A8A49E]" />
               <span>Open Board</span>
             </button>
 
             <button
               type="button"
               onClick={onExportExcel}
-              className="h-9 px-3.5 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#1C1C1E] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+              className="h-9 px-3.5 rounded-[8px] bg-[#191819] hover:bg-[#2C2A2B] dark:bg-[#282623] dark:hover:bg-[#32302C] text-[13px] font-semibold text-white inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
-              <Download className="w-3.5 h-3.5 text-[#6E6E73] dark:text-[#A1A1A6]" />
+              <Download className="w-3.5 h-3.5" />
               <span>Export Excel</span>
             </button>
           </div>
@@ -421,7 +421,7 @@ export function DashboardView({
           <div
             role="tablist"
             aria-label="Candidate segments"
-            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl border border-black/[0.08] dark:border-white/[0.10] bg-[#E8E8ED]/60 dark:bg-[#1C1C1E]"
+            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#EEECE9] dark:bg-[#1B1A18]"
           >
             {SEGMENTS.map((seg) => {
               const isActive = segment === seg.id;
@@ -435,10 +435,10 @@ export function DashboardView({
                     setSegment(seg.id);
                     setDrillFilter(null);
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-[8px] text-xs font-semibold transition-colors whitespace-nowrap border ${
                     isActive
-                      ? 'bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
-                      : 'text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
+                      ? 'bg-[#FFFFFF] dark:bg-[#282623] border-[#E7E5E2] dark:border-[#3A3733] text-[#191819] dark:text-[#F5F4F2]'
+                      : 'border-transparent text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2]'
                   }`}
                 >
                   {seg.label}
@@ -451,7 +451,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => setDrillFilter(null)}
-              className="h-8 px-3 rounded-lg bg-[#0071E3]/10 dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#2997FF] text-xs font-medium inline-flex items-center gap-1.5 hover:bg-[#0071E3]/15 transition-colors"
+              className="h-8 px-3 rounded-[8px] bg-[#FFF0E9] dark:bg-[#EA5A29]/15 border border-[#EA5A29]/20 text-[#EA5A29] dark:text-[#F26D3D] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#EA5A29]/15 transition-colors"
             >
               <span>Filter: {drillFilter.label}</span>
               <X className="w-3.5 h-3.5" />
@@ -461,57 +461,57 @@ export function DashboardView({
 
         {/* 4-Column Primary KPI Strip */}
         <section aria-label="Primary candidate metrics" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-5 rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-            <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">Candidates in Segment</div>
-            <div className="mt-2 text-3xl font-display font-bold font-mono tabular-nums tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <div className="p-4 sm:p-5 rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C]">
+            <div className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">Candidates in Segment</div>
+            <div className="mt-2 text-[28px] font-bold tabular-nums tracking-[-0.02em] text-[#191819] dark:text-[#F5F4F2]">
               {metrics.total}
             </div>
-            <div className="mt-1 text-xs text-[#86868B] font-mono tabular-nums">
+            <div className="mt-1 text-[11px] font-medium text-[#A09E9B] tabular-nums">
               {pct(metrics.total, tasks.length)}% of total · {projects.length} tracks
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-            <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">Immediate Joiners</div>
-            <div className="mt-2 text-3xl font-display font-bold font-mono tabular-nums tracking-[-0.02em] text-[#1E7F34] dark:text-[#30D158]">
+          <div className="p-4 sm:p-5 rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C]">
+            <div className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">Immediate Joiners</div>
+            <div className="mt-2 text-[28px] font-bold tabular-nums tracking-[-0.02em] text-[#15803D] dark:text-[#4ADE80]">
               {metrics.immediateCount}
             </div>
-            <div className="mt-1 text-xs text-[#86868B] font-mono tabular-nums">
+            <div className="mt-1 text-[11px] font-medium text-[#A09E9B] tabular-nums">
               {pct(metrics.immediateCount, metrics.total)}% ready immediately
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-            <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">Launched AI Products</div>
-            <div className="mt-2 text-3xl font-display font-bold font-mono tabular-nums tracking-[-0.02em] text-[#0071E3] dark:text-[#2997FF]">
+          <div className="p-4 sm:p-5 rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C]">
+            <div className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">Launched AI Products</div>
+            <div className="mt-2 text-[28px] font-bold tabular-nums tracking-[-0.02em] text-[#EA5A29] dark:text-[#F26D3D]">
               {metrics.launchedAiCount}
             </div>
-            <div className="mt-1 text-xs text-[#86868B] font-mono tabular-nums">
+            <div className="mt-1 text-[11px] font-medium text-[#A09E9B] tabular-nums">
               {pct(metrics.launchedAiCount, metrics.total)}% launched · {metrics.anyAiCount} total AI
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-            <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">Active Pipeline Progress</div>
-            <div className="mt-2 text-3xl font-display font-bold font-mono tabular-nums tracking-[-0.02em] text-[#8944AB] dark:text-[#BF5AF2]">
+          <div className="p-4 sm:p-5 rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C]">
+            <div className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">Active Pipeline Progress</div>
+            <div className="mt-2 text-[28px] font-bold tabular-nums tracking-[-0.02em] text-[#191819] dark:text-[#F5F4F2]">
               {metrics.inReviewOrDone}
             </div>
-            <div className="mt-1 text-xs text-[#86868B] font-mono tabular-nums">
+            <div className="mt-1 text-[11px] font-medium text-[#A09E9B] tabular-nums">
               {metrics.doneCount} selected · {pct(metrics.doneCount, metrics.total)}% completion
             </div>
           </div>
         </section>
 
         {/* 2-Column Section 1: Experience & AI Readiness + Notice Period & Priority */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Left: Experience & AI Product Readiness */}
-          <section className="p-6 rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-6">
+          <section className="p-5 rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] space-y-6">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-[15px] font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <h2 className="text-[16px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                   Experience Breakdown
                 </h2>
-                <span className="text-xs font-mono tabular-nums text-[#86868B]">
+                <span className="text-xs font-mono tabular-nums text-[#A09E9B]">
                   {metrics.total} total
                 </span>
               </div>
@@ -533,21 +533,21 @@ export function DashboardView({
                       }
                       className={`w-full text-left px-2.5 py-1.5 -mx-2.5 rounded-xl transition-colors ${
                         selected
-                          ? 'bg-[#0071E3]/[0.08] dark:bg-[#0A84FF]/[0.14]'
-                          : 'hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                          ? 'bg-[#FFF0E9] dark:bg-[#EA5A29]/15'
+                          : 'hover:bg-[#F4F2EF] dark:hover:bg-[#282623]'
                       }`}
                     >
                       <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                        <span className="font-medium text-[#191819] dark:text-[#F5F4F2]">
                           {row.label}
                         </span>
-                        <span className="font-mono tabular-nums text-[#6E6E73] dark:text-[#A1A1A6]">
+                        <span className="font-mono tabular-nums text-[#6B6B6B] dark:text-[#A8A49E]">
                           {row.count} ({share}%)
                         </span>
                       </div>
-                      <div className="h-2 rounded-full bg-black/[0.06] dark:bg-white/[0.09] overflow-hidden">
+                      <div className="h-2 rounded-full bg-[#F4F2EF] dark:bg-[#282623] overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#0071E3] dark:bg-[#0A84FF] transition-all duration-300"
+                          className="h-full rounded-full bg-[#EA5A29] transition-all duration-300"
                           style={{ width: `${share}%` }}
                         />
                       </div>
@@ -557,8 +557,8 @@ export function DashboardView({
               </div>
             </div>
 
-            <div className="pt-5 border-t border-black/[0.06] dark:border-white/[0.08] space-y-3">
-              <h2 className="text-[15px] font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <div className="pt-5 border-t border-[#E7E5E2] dark:border-[#2E2C29] space-y-3">
+              <h2 className="text-[16px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                 AI-Powered Product Experience
               </h2>
               <div className="space-y-2">
@@ -578,21 +578,21 @@ export function DashboardView({
                       }
                       className={`w-full text-left px-2.5 py-1.5 -mx-2.5 rounded-xl transition-colors ${
                         selected
-                          ? 'bg-[#AF52DE]/[0.10] dark:bg-[#BF5AF2]/[0.15]'
-                          : 'hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                          ? 'bg-[#FFF0E9] dark:bg-[#EA5A29]/15'
+                          : 'hover:bg-[#F4F2EF] dark:hover:bg-[#282623]'
                       }`}
                     >
                       <div className="flex items-center justify-between text-xs mb-1 gap-3">
-                        <span className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7] truncate">
+                        <span className="font-medium text-[#191819] dark:text-[#F5F4F2] truncate">
                           {row.label}
                         </span>
-                        <span className="font-mono tabular-nums text-[#6E6E73] dark:text-[#A1A1A6] shrink-0">
+                        <span className="font-mono tabular-nums text-[#6B6B6B] dark:text-[#A8A49E] shrink-0">
                           {row.count} ({share}%)
                         </span>
                       </div>
-                      <div className="h-2 rounded-full bg-black/[0.06] dark:bg-white/[0.09] overflow-hidden">
+                      <div className="h-2 rounded-full bg-[#F4F2EF] dark:bg-[#282623] overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#AF52DE] dark:bg-[#BF5AF2] transition-all duration-300"
+                          className="h-full rounded-full bg-[#191819] dark:bg-[#F5F4F2] transition-all duration-300"
                           style={{ width: `${share}%` }}
                         />
                       </div>
@@ -604,13 +604,13 @@ export function DashboardView({
           </section>
 
           {/* Right: Notice Period & Priority Triage */}
-          <section className="p-6 rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-6">
+          <section className="p-5 rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] space-y-6">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-[15px] font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <h2 className="text-[16px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                   Notice Period &amp; Availability
                 </h2>
-                <span className="text-xs text-[#86868B]">Click to filter</span>
+                <span className="text-[11px] font-medium text-[#A09E9B]">Click to filter</span>
               </div>
               <div className="space-y-2">
                 {metrics.noticeRows.map((row) => {
@@ -631,24 +631,24 @@ export function DashboardView({
                       }
                       className={`w-full text-left px-2.5 py-1.5 -mx-2.5 rounded-xl transition-colors ${
                         selected
-                          ? 'bg-[#28CD41]/[0.10] dark:bg-[#30D158]/[0.15]'
-                          : 'hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                          ? 'bg-[#FFF0E9] dark:bg-[#EA5A29]/15'
+                          : 'hover:bg-[#F4F2EF] dark:hover:bg-[#282623]'
                       }`}
                     >
                       <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                        <span className="font-medium text-[#191819] dark:text-[#F5F4F2]">
                           {row.label}
                         </span>
-                        <span className="font-mono tabular-nums text-[#6E6E73] dark:text-[#A1A1A6]">
+                        <span className="font-mono tabular-nums text-[#6B6B6B] dark:text-[#A8A49E]">
                           {row.count} ({share}%)
                         </span>
                       </div>
-                      <div className="h-2 rounded-full bg-black/[0.06] dark:bg-white/[0.09] overflow-hidden">
+                      <div className="h-2 rounded-full bg-[#F4F2EF] dark:bg-[#282623] overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-300 ${
                             isImmediate
-                              ? 'bg-[#28CD41] dark:bg-[#30D158]'
-                              : 'bg-[#8E8E93]'
+                              ? 'bg-[#16A34A] dark:bg-[#22C55E]'
+                              : 'bg-[#A09E9B]'
                           }`}
                           style={{ width: `${share}%` }}
                         />
@@ -659,8 +659,8 @@ export function DashboardView({
               </div>
             </div>
 
-            <div className="pt-5 border-t border-black/[0.06] dark:border-white/[0.08] space-y-3">
-              <h2 className="text-[15px] font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <div className="pt-5 border-t border-[#E7E5E2] dark:border-[#2E2C29] space-y-3">
+              <h2 className="text-[16px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                 Triage Priority Tiers
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -680,17 +680,17 @@ export function DashboardView({
                       }
                       className={`p-3 rounded-xl border text-left transition-colors ${
                         selected
-                          ? 'border-[#0071E3] dark:border-[#0A84FF] bg-[#0071E3]/[0.06] dark:bg-[#0A84FF]/[0.12]'
-                          : 'border-black/[0.07] dark:border-white/[0.09] bg-[#FBFBFD] dark:bg-white/[0.02] hover:bg-[#F5F5F7] dark:hover:bg-white/[0.05]'
+                          ? 'border-[#EA5A29] bg-[#FFF0E9] dark:bg-[#EA5A29]/15'
+                          : 'border-[#E7E5E2] dark:border-[#2E2C29] bg-[#F8F7F5] dark:bg-[#282623] hover:bg-[#F4F2EF] dark:hover:bg-[#32302C]'
                       }`}
                     >
                       <div className={`text-xs ${PRIORITY_TEXT_CLASSES[row.level]}`}>
                         {row.label}
                       </div>
-                      <div className="mt-1 text-xl font-display font-bold font-mono tabular-nums text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      <div className="mt-1 text-xl font-bold tabular-nums text-[#191819] dark:text-[#F5F4F2]">
                         {row.count}
                       </div>
-                      <div className="text-[11px] font-mono tabular-nums text-[#86868B]">
+                      <div className="text-[11px] font-medium tabular-nums text-[#A09E9B]">
                         {pct(row.count, metrics.total)}%
                       </div>
                     </button>
@@ -702,14 +702,14 @@ export function DashboardView({
         </div>
 
         {/* 2-Column Section 2: Location & Relocation + Daily Intake & Pipeline */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Left: Top Locations, Relocation Destinations & Profile Completeness */}
-          <section className="p-6 rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-6">
+          <section className="p-5 rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] space-y-6">
             <div className="space-y-3">
-              <h2 className="text-[15px] font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <h2 className="text-[16px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                 Top Current Locations
               </h2>
-              <div className="divide-y divide-black/[0.05] dark:divide-white/[0.07]">
+              <div className="divide-y divide-[#E7E5E2] dark:divide-[#2E2C29]">
                 {metrics.locationRows.map((row) => {
                   const share = pct(row.count, metrics.total);
                   const selected =
@@ -727,14 +727,14 @@ export function DashboardView({
                       }
                       className={`w-full py-2.5 px-2 -mx-2 rounded-lg flex items-center justify-between gap-3 text-left transition-colors ${
                         selected
-                          ? 'bg-[#0071E3]/[0.08] dark:bg-[#0A84FF]/[0.14]'
-                          : 'hover:bg-black/[0.025] dark:hover:bg-white/[0.04]'
+                          ? 'bg-[#FFF0E9] dark:bg-[#EA5A29]/15'
+                          : 'hover:bg-[#F4F2EF] dark:hover:bg-[#282623]'
                       }`}
                     >
-                      <span className="text-[13px] font-medium text-[#1D1D1F] dark:text-[#F5F5F7] truncate">
+                      <span className="text-[13px] font-medium text-[#191819] dark:text-[#F5F4F2] truncate">
                         {row.label}
                       </span>
-                      <span className="text-xs font-mono tabular-nums text-[#6E6E73] dark:text-[#A1A1A6] shrink-0">
+                      <span className="text-xs font-mono tabular-nums text-[#6B6B6B] dark:text-[#A8A49E] shrink-0">
                         {row.count} · {share}%
                       </span>
                     </button>
@@ -743,8 +743,8 @@ export function DashboardView({
               </div>
             </div>
 
-            <div className="pt-5 border-t border-black/[0.06] dark:border-white/[0.08] space-y-3">
-              <h2 className="text-[15px] font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <div className="pt-5 border-t border-[#E7E5E2] dark:border-[#2E2C29] space-y-3">
+              <h2 className="text-[16px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                 Relocation Readiness &amp; Profile Links
               </h2>
               <div className="grid grid-cols-2 gap-2.5">
@@ -764,14 +764,14 @@ export function DashboardView({
                       }
                       className={`p-3 rounded-xl border text-left transition-colors ${
                         selected
-                          ? 'border-[#0071E3] dark:border-[#0A84FF] bg-[#0071E3]/[0.06] dark:bg-[#0A84FF]/[0.12]'
-                          : 'border-black/[0.07] dark:border-white/[0.09] bg-[#FBFBFD] dark:bg-white/[0.02] hover:bg-[#F5F5F7] dark:hover:bg-white/[0.05]'
+                          ? 'border-[#EA5A29] bg-[#FFF0E9] dark:bg-[#EA5A29]/15'
+                          : 'border-[#E7E5E2] dark:border-[#2E2C29] bg-[#F8F7F5] dark:bg-[#282623] hover:bg-[#F4F2EF] dark:hover:bg-[#32302C]'
                       }`}
                     >
-                      <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] truncate">
+                      <div className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] truncate">
                         {row.label}
                       </div>
-                      <div className="mt-1 text-lg font-display font-bold font-mono tabular-nums text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      <div className="mt-1 text-lg font-bold tabular-nums text-[#191819] dark:text-[#F5F4F2]">
                         {row.count}
                       </div>
                     </button>
@@ -779,7 +779,7 @@ export function DashboardView({
                 })}
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6E6E73] dark:text-[#A1A1A6] font-mono tabular-nums">
+              <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6B6B6B] dark:text-[#A8A49E] font-mono tabular-nums">
                 <span>Portfolio URLs: {metrics.portfolioCount}</span>
                 <span aria-hidden="true">·</span>
                 <span>Resumes: {metrics.resumeCount}</span>
@@ -790,14 +790,14 @@ export function DashboardView({
           </section>
 
           {/* Right: Daily Application Timeline & Workflow Stages */}
-          <section className="p-6 rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-6">
+          <section className="p-5 rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] space-y-6">
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-[15px] font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <h2 className="text-[16px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                   Application Intake Over Time
                 </h2>
                 {activeHoveredDay && (
-                  <span className="text-xs font-mono tabular-nums text-[#0071E3] dark:text-[#2997FF]">
+                  <span className="text-xs font-mono tabular-nums font-medium text-[#EA5A29]">
                     {activeHoveredDay.label}: {activeHoveredDay.count}{' '}
                     {activeHoveredDay.count === 1 ? 'entry' : 'entries'}
                   </span>
@@ -805,13 +805,13 @@ export function DashboardView({
               </div>
 
               {metrics.timelineDays.length === 0 ? (
-                <div className="h-32 flex items-center justify-center text-xs text-[#86868B] rounded-xl border border-dashed border-black/[0.08] dark:border-white/[0.10]">
+                <div className="h-32 flex items-center justify-center text-xs text-[#A09E9B] rounded-xl border border-dashed border-[#E7E5E2] dark:border-[#2E2C29]">
                   No dated submissions in this segment.
                 </div>
               ) : (
                 <div className="space-y-2">
                   <div
-                    className="h-32 flex items-end gap-1 pt-2 px-1 rounded-xl bg-[#FBFBFD] dark:bg-white/[0.02] border border-black/[0.05] dark:border-white/[0.06]"
+                    className="h-32 flex items-end gap-1 pt-2 px-1 rounded-xl bg-[#F8F7F5] dark:bg-[#282623] border border-[#E7E5E2] dark:border-[#2E2C29]"
                     role="img"
                     aria-label="Daily candidate submissions bar chart"
                   >
@@ -834,8 +834,8 @@ export function DashboardView({
                           <span
                             className={`w-full max-w-[14px] rounded-t-sm transition-colors ${
                               isPeak || hoveredDayKey === day.key
-                                ? 'bg-[#0071E3] dark:bg-[#0A84FF]'
-                                : 'bg-[#8E8E93]/45 dark:bg-[#8E8E93]/50 group-hover:bg-[#0071E3]/70 dark:group-hover:bg-[#0A84FF]/70'
+                                ? 'bg-[#EA5A29]'
+                                : 'bg-[#A09E9B]/55 group-hover:bg-[#EA5A29]/75'
                             }`}
                             style={{ height: `${heightPct}%` }}
                           />
@@ -843,7 +843,7 @@ export function DashboardView({
                       );
                     })}
                   </div>
-                  <div className="flex items-center justify-between text-[11px] font-mono tabular-nums text-[#86868B]">
+                  <div className="flex items-center justify-between text-[11px] font-mono tabular-nums text-[#A09E9B]">
                     <span>{metrics.timelineDays[0]?.label}</span>
                     <span>
                       {metrics.timelineDays.length} active intake days · peak{' '}
@@ -857,15 +857,15 @@ export function DashboardView({
               )}
             </div>
 
-            <div className="pt-5 border-t border-black/[0.06] dark:border-white/[0.08] space-y-3">
+            <div className="pt-5 border-t border-[#E7E5E2] dark:border-[#2E2C29] space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-[15px] font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <h2 className="text-[16px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                   Pipeline Stage Distribution
                 </h2>
                 <button
                   type="button"
                   onClick={() => onNavigateView('pipeline')}
-                  className="text-xs font-medium text-[#0071E3] dark:text-[#2997FF] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-semibold text-[#EA5A29] hover:underline inline-flex items-center gap-1"
                 >
                   <SlidersHorizontal className="w-3 h-3" />
                   <span>Arrange</span>
@@ -891,12 +891,12 @@ export function DashboardView({
                       }
                       className={`w-full text-left px-2.5 py-1.5 -mx-2.5 rounded-xl transition-colors ${
                         selected
-                          ? 'bg-[#0071E3]/[0.08] dark:bg-[#0A84FF]/[0.14]'
-                          : 'hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                          ? 'bg-[#FFF0E9] dark:bg-[#EA5A29]/15'
+                          : 'hover:bg-[#F4F2EF] dark:hover:bg-[#282623]'
                       }`}
                     >
                       <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="flex items-center gap-2 font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                        <span className="flex items-center gap-2 font-medium text-[#191819] dark:text-[#F5F4F2]">
                           <StatusIcon
                             category={status.category}
                             color={status.color}
@@ -904,11 +904,11 @@ export function DashboardView({
                           />
                           <span>{status.name}</span>
                         </span>
-                        <span className="font-mono tabular-nums text-[#6E6E73] dark:text-[#A1A1A6]">
+                        <span className="font-mono tabular-nums text-[#6B6B6B] dark:text-[#A8A49E]">
                           {count} ({share}%)
                         </span>
                       </div>
-                      <div className="h-1.5 rounded-full bg-black/[0.06] dark:bg-white/[0.09] overflow-hidden">
+                      <div className="h-1.5 rounded-full bg-[#F4F2EF] dark:bg-[#282623] overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-300 ${barClass}`}
                           style={{ width: `${share}%` }}
@@ -925,14 +925,14 @@ export function DashboardView({
         {/* Section 3: Matching Candidates Snapshot Table */}
         <section
           aria-label="Matching candidates snapshot"
-          className="rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.03)]"
+          className="rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] overflow-hidden"
         >
-          <div className="px-5 py-4 border-b border-black/[0.06] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-5 py-4 border-b border-[#E7E5E2] dark:border-[#2E2C29] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-[15px] font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <h2 className="text-[16px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                 Matching Candidates
               </h2>
-              <p className="text-xs text-[#86868B] font-mono tabular-nums mt-0.5">
+              <p className="text-xs text-[#A09E9B] font-mono tabular-nums mt-0.5">
                 Showing {previewTasks.length} of {activeTasks.length} matching records · click a row to inspect
               </p>
             </div>
@@ -940,7 +940,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => onNavigateView('list')}
-              className="text-xs font-medium text-[#0071E3] dark:text-[#2997FF] hover:underline inline-flex items-center gap-1"
+              className="text-xs font-semibold text-[#EA5A29] hover:underline inline-flex items-center gap-1"
             >
               <span>View all in List / Table</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -949,7 +949,7 @@ export function DashboardView({
 
           {activeTasks.length === 0 ? (
             <div className="p-10 text-center space-y-3">
-              <p className="text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <p className="text-sm font-medium text-[#191819] dark:text-[#F5F4F2]">
                 No candidates match this combination of metrics.
               </p>
               <button
@@ -958,7 +958,7 @@ export function DashboardView({
                   setSegment('all');
                   setDrillFilter(null);
                 }}
-                className="h-9 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] text-white text-xs font-medium transition-colors"
+                className="h-9 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold transition-colors"
               >
                 Reset Dashboard Filters
               </button>
@@ -967,7 +967,7 @@ export function DashboardView({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[1180px]">
                 <thead>
-                  <tr className="border-b border-black/[0.07] dark:border-white/[0.09] bg-[#FBFBFD] dark:bg-white/[0.03] text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                  <tr className="border-b border-[#E7E5E2] dark:border-[#2E2C29] bg-[#F4F2EF] dark:bg-[#282623] text-xs font-semibold text-[#6B6B6B] dark:text-[#A8A49E]">
                     <th className="px-4 py-2.5 whitespace-nowrap">Status</th>
                     <th className="px-3 py-2.5 whitespace-nowrap">Full Name</th>
                     <th className="px-3 py-2.5 whitespace-nowrap">Portfolio Links</th>
@@ -980,7 +980,7 @@ export function DashboardView({
                     <th className="px-4 py-2.5 whitespace-nowrap">Relocate</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-black/[0.05] dark:divide-white/[0.07] text-[13px]">
+                <tbody className="divide-y divide-[#E7E5E2] dark:divide-[#2E2C29] text-[13px]">
                   {previewTasks.map((task) => {
                     const proj = projectMap.get(task.projectId);
                     const portfolioHref = extractExternalUrl(task.portfolioUrl);
@@ -990,7 +990,7 @@ export function DashboardView({
                       <tr
                         key={task.id}
                         onClick={() => onSelectTask(task.id)}
-                        className="h-12 hover:bg-black/[0.025] dark:hover:bg-white/[0.04] cursor-pointer transition-colors"
+                        className="h-12 hover:bg-[#F8F7F5] dark:hover:bg-[#282623] cursor-pointer transition-colors"
                       >
                         <td
                           className="px-4 py-2 whitespace-nowrap"
@@ -1000,7 +1000,7 @@ export function DashboardView({
                             value={task.statusId}
                             onChange={(e) => onMoveTask(task.id, e.target.value)}
                             aria-label={`Status for ${task.fullName}`}
-                            className="w-40 h-8 px-2.5 text-xs font-medium rounded-lg border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+                            className="w-40 h-8 px-2.5 text-xs font-medium rounded-lg border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]"
                           >
                             {sortedStatuses.map((s) => (
                               <option key={s.id} value={s.id}>
@@ -1013,10 +1013,10 @@ export function DashboardView({
                           <div className="flex items-center gap-2.5">
                             <CandidateAvatar name={task.fullName} size="md" />
                             <div className="min-w-0">
-                              <div className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] truncate max-w-[190px]">
+                              <div className="font-semibold text-[#191819] dark:text-[#F5F4F2] truncate max-w-[190px]">
                                 {task.fullName || 'Unnamed Candidate'}
                               </div>
-                              <div className="text-[11px] text-[#86868B] font-mono tabular-nums truncate max-w-[190px]">
+                              <div className="text-[11px] text-[#A09E9B] font-mono tabular-nums truncate max-w-[190px]">
                                 {task.code} · {proj?.key ?? 'ROLE'}
                               </div>
                             </div>
@@ -1032,7 +1032,7 @@ export function DashboardView({
                               target="_blank"
                               rel="noopener noreferrer"
                               title={task.portfolioUrl}
-                              className="text-[#0071E3] dark:text-[#2997FF] hover:underline inline-flex items-center gap-1 max-w-[190px]"
+                              className="text-[#EA5A29] hover:underline inline-flex items-center gap-1 max-w-[190px]"
                             >
                               <span className="truncate">
                                 {portfolioHref.replace(/^https?:\/\//i, '')}
@@ -1040,7 +1040,7 @@ export function DashboardView({
                               <ExternalLink className="w-3 h-3 shrink-0" />
                             </a>
                           ) : (
-                            <span className="text-[#6E6E73] dark:text-[#A1A1A6] truncate max-w-[170px] inline-block">
+                            <span className="text-[#6B6B6B] dark:text-[#A8A49E] truncate max-w-[170px] inline-block">
                               {task.portfolioUrl && task.portfolioUrl !== '-' ? task.portfolioUrl : '—'}
                             </span>
                           )}
@@ -1054,9 +1054,9 @@ export function DashboardView({
                               <button
                                 type="button"
                                 onClick={() => setResumePreviewTask(task)}
-                                className="h-7 px-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#2C2C2E] hover:bg-[#E8E8ED] dark:hover:bg-[#3A3A3C] text-[#1D1D1F] dark:text-[#F5F5F7] text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                                className="h-7 px-2.5 rounded-lg border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F4F2EF] dark:bg-[#282623] hover:bg-[#EEECE9] dark:hover:bg-[#32302C] text-[#191819] dark:text-[#F5F4F2] text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                               >
-                                <FileText className="w-3.5 h-3.5 text-[#0071E3] dark:text-[#2997FF] shrink-0" />
+                                <FileText className="w-3.5 h-3.5 text-[#EA5A29] shrink-0" />
                                 <span>View Resume</span>
                               </button>
                               <a
@@ -1065,31 +1065,31 @@ export function DashboardView({
                                 rel="noopener noreferrer"
                                 aria-label={`Open ${task.fullName} resume in new tab`}
                                 title="Open resume in new tab"
-                                className="p-1 text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#0071E3] dark:hover:text-[#2997FF] transition-colors"
+                                className="p-1 text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#EA5A29] transition-colors"
                               >
                                 <ExternalLink className="w-3.5 h-3.5" />
                               </a>
                             </div>
                           ) : (
-                            <span className="text-[#86868B]">—</span>
+                            <span className="text-[#A09E9B]">—</span>
                           )}
                         </td>
-                        <td className="px-3 py-2 text-xs font-mono tabular-nums text-[#1D1D1F] dark:text-[#E5E5EA] whitespace-nowrap">
+                        <td className="px-3 py-2 text-xs font-mono tabular-nums text-[#191819] dark:text-[#F5F4F2] whitespace-nowrap">
                           {task.yearsOfExperience || '—'}
                         </td>
-                        <td className="px-3 py-2 text-xs text-[#6E6E73] dark:text-[#A1A1A6] truncate max-w-[160px]">
+                        <td className="px-3 py-2 text-xs text-[#6B6B6B] dark:text-[#A8A49E] truncate max-w-[160px]">
                           {task.designedAiProduct || '—'}
                         </td>
-                        <td className="px-3 py-2 text-xs font-mono tabular-nums text-[#1D1D1F] dark:text-[#E5E5EA] whitespace-nowrap">
+                        <td className="px-3 py-2 text-xs font-mono tabular-nums text-[#191819] dark:text-[#F5F4F2] whitespace-nowrap">
                           {task.noticePeriod || '—'}
                         </td>
-                        <td className="px-3 py-2 text-xs font-mono tabular-nums text-[#1D1D1F] dark:text-[#F5F5F7] font-medium whitespace-nowrap">
+                        <td className="px-3 py-2 text-xs font-mono tabular-nums text-[#191819] dark:text-[#F5F4F2] font-medium whitespace-nowrap">
                           {task.expectedSalary || '—'}
                         </td>
-                        <td className="px-3 py-2 text-xs text-[#6E6E73] dark:text-[#A1A1A6] truncate max-w-[150px]">
+                        <td className="px-3 py-2 text-xs text-[#6B6B6B] dark:text-[#A8A49E] truncate max-w-[150px]">
                           {normalizeLocation(task.currentLocation)}
                         </td>
-                        <td className="px-4 py-2 text-xs text-[#6E6E73] dark:text-[#A1A1A6] truncate max-w-[170px]">
+                        <td className="px-4 py-2 text-xs text-[#6B6B6B] dark:text-[#A8A49E] truncate max-w-[170px]">
                           {task.readyToRelocateIn || '—'}
                         </td>
                       </tr>

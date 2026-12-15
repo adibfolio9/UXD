@@ -103,23 +103,23 @@ export function LandingPage({
   return (
     <div
       id="top"
-      className="min-h-screen bg-[#F5F5F7] dark:bg-black text-[#1D1D1F] dark:text-[#F5F5F7] flex flex-col"
+      className="min-h-screen bg-[#F8F7F5] dark:bg-[#141312] text-[#191819] dark:text-[#F5F4F2] flex flex-col"
     >
       {/* Top Bar: Strictly 3 zones separated by gap-8 */}
-      <header className="sticky top-0 z-30 border-b border-black/[0.08] dark:border-white/[0.10] bg-[#F5F5F7]/90 dark:bg-black/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1B1A18]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single clean brand wordmark */}
           <a
             href="#top"
-            className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded-lg"
+            className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA5A29] rounded-lg"
           >
             <img
               src="/assets/aistudio/image_9e6b3606.png"
               alt="UXD Vault logo"
               referrerPolicy="no-referrer"
-              className="w-7 h-7 rounded-lg object-cover bg-black shrink-0"
+              className="w-7 h-7 rounded-lg object-cover bg-[#191819] shrink-0"
             />
-            <span className="font-display font-semibold text-base tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <span className="font-semibold text-[15px] tracking-[-0.01em] text-[#191819] dark:text-[#F5F4F2]">
               UXD Vault
             </span>
           </a>
@@ -127,30 +127,30 @@ export function LandingPage({
           {/* Zone 2: Concise single-line navigation links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+            className="hidden md:flex items-center gap-7 text-[13px] font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
           >
             <a
               href="#capabilities"
-              className="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#191819] dark:hover:text-[#F5F4F2] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Capabilities
             </a>
             <a
               href="#workflow"
-              className="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#191819] dark:hover:text-[#F5F4F2] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Pipeline
             </a>
             <a
               href="#intake"
-              className="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#191819] dark:hover:text-[#F5F4F2] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Lead Intake
             </a>
             <button
               type="button"
               onClick={onOpenSignIn}
-              className="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hover:text-[#191819] dark:hover:text-[#F5F4F2] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Sign In
             </button>
@@ -161,7 +161,7 @@ export function LandingPage({
             <button
               type="button"
               onClick={onOpenSignUp}
-              className="h-10 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2"
+              className="h-9 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA5A29] focus-visible:ring-offset-2"
             >
               <span>Sign Up</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -172,9 +172,9 @@ export function LandingPage({
 
       <main className="flex-1">
         {/* Section 1: Hero Proposition */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-14">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-12">
           <div className="max-w-3xl space-y-5">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
               <span>Candidate Pipeline</span>
               <span aria-hidden="true">·</span>
               <span>Spreadsheet &amp; HTML Sync</span>
@@ -182,22 +182,22 @@ export function LandingPage({
               <span>Public Lead Intake</span>
             </div>
 
-            <h1 className="font-display font-bold tracking-[-0.03em] leading-[1.08] text-[#1D1D1F] dark:text-[#F5F5F7] text-[clamp(2.25rem,4vw,3.75rem)]">
+            <h1 className="font-bold tracking-[-0.025em] leading-[1.15] text-[#191819] dark:text-[#F5F4F2] text-[28px] sm:text-[36px]">
               Turn scattered designer applications into a structured hiring pipeline.
             </h1>
 
-            <p className="text-[15px] sm:text-base leading-[1.65] text-[#6E6E73] dark:text-[#A1A1A6] max-w-[65ch]">
+            <p className="text-[14px] leading-[1.65] text-[#6B6B6B] dark:text-[#A8A49E] max-w-[65ch]">
               UXD Vault consolidates Google Forms responses, Excel imports, and direct
               applications into one private workspace. Remove duplicate entries automatically,
               inspect portfolios and AI product experience, and move candidates cleanly from
               first review to offer.
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-5">
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={onOpenSignUp}
-                className="h-11 px-6 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2"
+                className="h-10 px-5 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA5A29] focus-visible:ring-offset-2"
               >
                 <span>Create Free Account</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -206,15 +206,15 @@ export function LandingPage({
               <button
                 type="button"
                 onClick={onOpenSignIn}
-                className="h-11 px-2 text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7] hover:text-[#0071E3] dark:hover:text-[#2997FF] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-10 px-4 rounded-[8px] border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] text-[13px] font-semibold text-[#191819] dark:text-[#F5F4F2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Sign in to existing workspace
+                Sign in to workspace
               </button>
             </div>
           </div>
 
           {/* Focal 16:9 Product Scene */}
-          <div className="mt-10 sm:mt-12 rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] aspect-video relative">
+          <div className="mt-8 sm:mt-10 rounded-2xl overflow-hidden border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] aspect-video relative">
             {!heroImgFailed ? (
               <img
                 src={heroWorkspaceImg}
@@ -224,12 +224,12 @@ export function LandingPage({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-gradient-to-br from-[#F5F5F7] to-[#E8E8ED] dark:from-[#1C1C1E] dark:to-[#0A0A0C] text-center">
-                <Kanban className="w-10 h-10 text-[#0071E3] dark:text-[#2997FF] mb-3" />
-                <p className="font-display font-semibold text-base">
+              <div className="w-full h-full flex flex-col items-center justify-center p-8 bg-[#F4F2EF] dark:bg-[#1F1E1C] text-center">
+                <Kanban className="w-10 h-10 text-[#EA5A29] mb-3" />
+                <p className="font-semibold text-base text-[#191819] dark:text-[#F5F4F2]">
                   UXD Vault Kanban &amp; List Workspace
                 </p>
-                <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-1">
+                <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] mt-1">
                   Create an account to open your live candidate pipeline.
                 </p>
               </div>
@@ -237,36 +237,36 @@ export function LandingPage({
           </div>
 
           {/* Full-width 4-column benchmark strip below hero */}
-          <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 border-t border-black/[0.08] dark:border-white/[0.10] pt-6">
+          <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 border-t border-[#E7E5E2] dark:border-[#2E2C29] pt-6">
             <div>
-              <div className="font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <div className="text-2xl sm:text-3xl font-bold tabular-nums text-[#191819] dark:text-[#F5F4F2]">
                 633
               </div>
-              <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-1">
+              <div className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] mt-1">
                 Unique candidates synced from Form Responses
               </div>
             </div>
             <div>
-              <div className="font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <div className="text-2xl sm:text-3xl font-bold tabular-nums text-[#191819] dark:text-[#F5F4F2]">
                 177
               </div>
-              <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-1">
+              <div className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] mt-1">
                 Duplicate rows merged across email &amp; phone
               </div>
             </div>
             <div>
-              <div className="font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <div className="text-2xl sm:text-3xl font-bold tabular-nums text-[#191819] dark:text-[#F5F4F2]">
                 12
               </div>
-              <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-1">
+              <div className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] mt-1">
                 Structured hiring attributes per dossier
               </div>
             </div>
             <div>
-              <div className="font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <div className="text-2xl sm:text-3xl font-bold tabular-nums text-[#EA5A29]">
                 &lt; 30s
               </div>
-              <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-1">
+              <div className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] mt-1">
                 From spreadsheet drop to sorted Kanban lanes
               </div>
             </div>
@@ -276,17 +276,17 @@ export function LandingPage({
         {/* Section 2: Core Capabilities — Asymmetric Bento Grid */}
         <section
           id="capabilities"
-          className="border-t border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#0D0D0F] py-16 sm:py-20"
+          className="border-t border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1B1A18] py-14 sm:py-16"
         >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-            <div className="max-w-2xl space-y-2.5">
-              <div className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+            <div className="max-w-2xl space-y-2">
+              <div className="text-[11px] font-medium uppercase tracking-wider text-[#A09E9B]">
                 Core Capabilities
               </div>
-              <h2 className="font-display font-bold tracking-[-0.025em] text-[24px] sm:text-[32px] leading-[1.15] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <h2 className="font-bold tracking-[-0.02em] text-[24px] sm:text-[28px] leading-[1.2] text-[#191819] dark:text-[#F5F4F2]">
                 Built for high-volume UX &amp; AI design recruiting.
               </h2>
-              <p className="text-[15px] leading-[1.6] text-[#6E6E73] dark:text-[#A1A1A6]">
+              <p className="text-[14px] leading-[1.6] text-[#6B6B6B] dark:text-[#A8A49E]">
                 Stop cleaning up broken Google Sheet exports by hand. Every workspace combines
                 spreadsheet ingestion, live Kanban boards, and direct candidate intake.
               </p>
@@ -294,16 +294,16 @@ export function LandingPage({
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
               {/* Marquee 2-column capability */}
-              <div className="lg:col-span-2 rounded-2xl border border-black/[0.08] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#1C1C1E] overflow-hidden grid grid-cols-1 md:grid-cols-2 items-stretch">
-                <div className="p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="lg:col-span-2 rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#F8F7F5] dark:bg-[#1F1E1C] overflow-hidden grid grid-cols-1 md:grid-cols-2 items-stretch">
+                <div className="p-6 flex flex-col justify-between gap-6">
                   <div className="space-y-3">
-                    <div className="text-xs font-mono text-[#0071E3] dark:text-[#2997FF] tabular-nums">
+                    <div className="text-xs font-mono font-medium text-[#EA5A29] tabular-nums">
                       01. Spreadsheet &amp; HTML Sync
                     </div>
-                    <h3 className="font-display font-semibold text-xl tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    <h3 className="font-semibold text-[16px] text-[#191819] dark:text-[#F5F4F2]">
                       Automatic deduplication across every upload
                     </h3>
-                    <p className="text-sm leading-[1.6] text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <p className="text-[13px] leading-[1.6] text-[#6B6B6B] dark:text-[#A8A49E]">
                       Drop `.xlsx`, `.csv`, `.ods`, or Google Sheets `.html` files directly into
                       the workspace. UXD Vault detects repeated applicants by normalized email,
                       phone number, and portfolio URL, merging blank fields into the freshest
@@ -311,8 +311,8 @@ export function LandingPage({
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center gap-4 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
-                    <span className="tabular-nums font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <div className="pt-4 border-t border-[#E7E5E2] dark:border-[#2E2C29] flex items-center gap-4 text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
+                    <span className="tabular-nums font-semibold text-[#191819] dark:text-[#F5F4F2]">
                       810 rows → 633 unique
                     </span>
                     <span aria-hidden="true">·</span>
@@ -320,7 +320,7 @@ export function LandingPage({
                   </div>
                 </div>
 
-                <div className="aspect-[4/3] md:aspect-auto md:h-full bg-[#E8E8ED] dark:bg-[#141416] overflow-hidden">
+                <div className="aspect-[4/3] md:aspect-auto md:h-full bg-[#F4F2EF] dark:bg-[#141312] overflow-hidden">
                   {!sheetImgFailed ? (
                     <img
                       src={sheetSyncImg}
@@ -331,7 +331,7 @@ export function LandingPage({
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
-                      <FileSpreadsheet className="w-8 h-8 text-[#0071E3] dark:text-[#2997FF] mb-2" />
+                      <FileSpreadsheet className="w-8 h-8 text-[#EA5A29] mb-2" />
                       <span className="text-xs font-medium">
                         Column Auto-Mapping &amp; Deduplication
                       </span>
@@ -341,55 +341,55 @@ export function LandingPage({
               </div>
 
               {/* Vertical capability card */}
-              <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#1C1C1E] p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#F8F7F5] dark:bg-[#1F1E1C] p-6 flex flex-col justify-between gap-6">
                 <div className="space-y-3">
-                  <div className="text-xs font-mono text-[#0071E3] dark:text-[#2997FF] tabular-nums">
+                  <div className="text-xs font-mono font-medium text-[#EA5A29] tabular-nums">
                     02. Status Pipeline
                   </div>
-                  <h3 className="font-display font-semibold text-xl tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <h3 className="font-semibold text-[16px] text-[#191819] dark:text-[#F5F4F2]">
                     Configurable Kanban &amp; List views
                   </h3>
-                  <p className="text-sm leading-[1.6] text-[#6E6E73] dark:text-[#A1A1A6]">
+                  <p className="text-[13px] leading-[1.6] text-[#6B6B6B] dark:text-[#A8A49E]">
                     Switch between drag-and-drop Kanban columns and a fast sortable table.
                     Define custom statuses, WIP limits, and experience tracks from Early Career
                     to Staff Design.
                   </p>
                 </div>
 
-                <ul className="space-y-2.5 text-xs text-[#1D1D1F] dark:text-[#F5F5F7] border-t border-black/[0.06] dark:border-white/[0.08] pt-4">
+                <ul className="space-y-2.5 text-xs text-[#191819] dark:text-[#F5F4F2] border-t border-[#E7E5E2] dark:border-[#2E2C29] pt-4">
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0071E3] dark:text-[#2997FF] shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-[#EA5A29] shrink-0" />
                     <span>Bulk status moves across selected candidates</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0071E3] dark:text-[#2997FF] shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-[#EA5A29] shrink-0" />
                     <span>Timestamped stage transition history</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#0071E3] dark:text-[#2997FF] shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-[#EA5A29] shrink-0" />
                     <span>One-click clean Excel export anytime</span>
                   </li>
                 </ul>
               </div>
 
               {/* Bottom left compact capability */}
-              <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#1C1C1E] p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#F8F7F5] dark:bg-[#1F1E1C] p-6 flex flex-col justify-between gap-6">
                 <div className="space-y-3">
-                  <div className="text-xs font-mono text-[#0071E3] dark:text-[#2997FF] tabular-nums">
+                  <div className="text-xs font-mono font-medium text-[#EA5A29] tabular-nums">
                     03. Private Cloud Workspace
                   </div>
-                  <h3 className="font-display font-semibold text-xl tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <h3 className="font-semibold text-[16px] text-[#191819] dark:text-[#F5F4F2]">
                     Scoped to your verified account
                   </h3>
-                  <p className="text-sm leading-[1.6] text-[#6E6E73] dark:text-[#A1A1A6]">
+                  <p className="text-[13px] leading-[1.6] text-[#6B6B6B] dark:text-[#A8A49E]">
                     Every candidate record, workflow column, and notification is isolated to your
                     authenticated account in Cloud Firestore with real-time synchronization across
                     devices.
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center gap-2 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
-                  <ShieldCheck className="w-4 h-4 text-[#0071E3] dark:text-[#2997FF] shrink-0" />
+                <div className="pt-4 border-t border-[#E7E5E2] dark:border-[#2E2C29] flex items-center gap-2 text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
+                  <ShieldCheck className="w-4 h-4 text-[#EA5A29] shrink-0" />
                   <span>Verified email &amp; Google sign-in</span>
                 </div>
               </div>
@@ -397,9 +397,9 @@ export function LandingPage({
               {/* Bottom right 2-column capability with studio image */}
               <div
                 id="intake"
-                className="lg:col-span-2 rounded-2xl border border-black/[0.08] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#1C1C1E] overflow-hidden grid grid-cols-1 md:grid-cols-2 items-stretch"
+                className="lg:col-span-2 rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#F8F7F5] dark:bg-[#1F1E1C] overflow-hidden grid grid-cols-1 md:grid-cols-2 items-stretch"
               >
-                <div className="aspect-[4/3] md:aspect-auto md:h-full bg-[#E8E8ED] dark:bg-[#141416] overflow-hidden">
+                <div className="aspect-[4/3] md:aspect-auto md:h-full bg-[#F4F2EF] dark:bg-[#141312] overflow-hidden">
                   {!studioImgFailed ? (
                     <img
                       src={intakeStudioImg}
@@ -410,7 +410,7 @@ export function LandingPage({
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
-                      <Send className="w-8 h-8 text-[#0071E3] dark:text-[#2997FF] mb-2" />
+                      <Send className="w-8 h-8 text-[#EA5A29] mb-2" />
                       <span className="text-xs font-medium">
                         Shareable Public Lead Intake Form
                       </span>
@@ -418,22 +418,22 @@ export function LandingPage({
                   )}
                 </div>
 
-                <div className="p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div className="p-6 flex flex-col justify-between gap-6">
                   <div className="space-y-3">
-                    <div className="text-xs font-mono text-[#0071E3] dark:text-[#2997FF] tabular-nums">
+                    <div className="text-xs font-mono font-medium text-[#EA5A29] tabular-nums">
                       04. Live Lead Intake Form
                     </div>
-                    <h3 className="font-display font-semibold text-xl tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    <h3 className="font-semibold text-[16px] text-[#191819] dark:text-[#F5F4F2]">
                       Share an application link that routes straight into your board
                     </h3>
-                    <p className="text-sm leading-[1.6] text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <p className="text-[13px] leading-[1.6] text-[#6B6B6B] dark:text-[#A8A49E]">
                       Publish a dedicated application form capturing portfolio URL, resume link,
                       years of experience, AI product history, notice period, expected salary, and
                       relocation preference—triggering instant notifications when candidates apply.
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center gap-4 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+                  <div className="pt-4 border-t border-[#E7E5E2] dark:border-[#2E2C29] flex items-center gap-4 text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                     <span>Auto-routes by seniority track</span>
                     <span aria-hidden="true">·</span>
                     <span>Standalone HTML export</span>
@@ -445,16 +445,16 @@ export function LandingPage({
         </section>
 
         {/* Section 3: Interactive Pipeline Walkthrough & Workflow Proof */}
-        <section id="workflow" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <section id="workflow" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-5">
-              <div className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+              <div className="text-[11px] font-medium uppercase tracking-wider text-[#A09E9B]">
                 Interactive Pipeline Preview
               </div>
-              <h2 className="font-display font-bold tracking-[-0.025em] text-[24px] sm:text-[32px] leading-[1.15] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <h2 className="font-bold tracking-[-0.02em] text-[24px] sm:text-[28px] leading-[1.2] text-[#191819] dark:text-[#F5F4F2]">
                 Inspect every hiring stage before you sign up.
               </h2>
-              <p className="text-[15px] leading-[1.6] text-[#6E6E73] dark:text-[#A1A1A6]">
+              <p className="text-[14px] leading-[1.6] text-[#6B6B6B] dark:text-[#A8A49E]">
                 Select a workflow column to see how UXD Vault surfaces candidate qualifications,
                 AI design background, and compensation context in a single view.
               </p>
@@ -463,7 +463,7 @@ export function LandingPage({
               <div
                 role="tablist"
                 aria-label="Pipeline stage preview"
-                className="flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-black/[0.05] dark:bg-white/[0.08]"
+                className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-[#EEECE9] dark:bg-[#1B1A18] border border-[#E7E5E2] dark:border-[#2E2C29]"
               >
                 {PIPELINE_STAGES.map((stage) => {
                   const selected = stage.id === activeStage.id;
@@ -474,10 +474,10 @@ export function LandingPage({
                       role="tab"
                       aria-selected={selected}
                       onClick={() => setActiveStageId(stage.id)}
-                      className={`px-3 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-[8px] transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
                         selected
-                          ? 'bg-white dark:bg-[#1C1C1E] text-[#1D1D1F] dark:text-[#F5F5F7] shadow-xs'
-                          : 'text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
+                          ? 'bg-[#FFFFFF] dark:bg-[#282623] border-[#E7E5E2] dark:border-[#3A3733] text-[#191819] dark:text-[#F5F4F2]'
+                          : 'border-transparent text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2]'
                       }`}
                     >
                       {stage.label}
@@ -487,17 +487,17 @@ export function LandingPage({
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] p-6 sm:p-8 space-y-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-black/[0.06] dark:border-white/[0.08] pb-5">
+            <div className="lg:col-span-7 rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] p-6 space-y-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#E7E5E2] dark:border-[#2E2C29] pb-5">
                 <div>
-                  <h3 className="font-display font-semibold text-lg text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <h3 className="font-semibold text-[18px] text-[#191819] dark:text-[#F5F4F2]">
                     {activeStage.label}
                   </h3>
-                  <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-1 max-w-lg leading-relaxed">
+                  <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] mt-1 max-w-lg leading-relaxed">
                     {activeStage.summary}
                   </p>
                 </div>
-                <div className="font-mono text-sm font-medium tabular-nums text-[#0071E3] dark:text-[#2997FF] shrink-0">
+                <div className="font-mono text-xs font-semibold tabular-nums px-2.5 py-1 rounded-md bg-[#FFF0E9] dark:bg-[#EA5A29]/15 text-[#EA5A29] shrink-0">
                   {activeStage.count} candidates
                 </div>
               </div>
@@ -505,32 +505,32 @@ export function LandingPage({
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div className="text-base font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    <div className="text-[15px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                       {activeStage.sampleCandidate.name}
                     </div>
-                    <div className="text-xs font-mono text-[#6E6E73] dark:text-[#A1A1A6] tabular-nums mt-0.5">
+                    <div className="text-xs font-mono text-[#6B6B6B] dark:text-[#A8A49E] tabular-nums mt-0.5">
                       {activeStage.sampleCandidate.code} · {activeStage.sampleCandidate.location}
                     </div>
                   </div>
-                  <div className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                  <div className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                     Notice: {activeStage.sampleCandidate.notice}
                   </div>
                 </div>
 
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <div className="py-3 border-t border-black/[0.06] dark:border-white/[0.08]">
-                    <dt className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+                  <div className="py-3 border-t border-[#E7E5E2] dark:border-[#2E2C29]">
+                    <dt className="text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                       Experience Level
                     </dt>
-                    <dd className="text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7] mt-1 tabular-nums">
+                    <dd className="text-[13px] font-medium text-[#191819] dark:text-[#F5F4F2] mt-1 tabular-nums">
                       {activeStage.sampleCandidate.experience}
                     </dd>
                   </div>
-                  <div className="py-3 border-t border-black/[0.06] dark:border-white/[0.08]">
-                    <dt className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+                  <div className="py-3 border-t border-[#E7E5E2] dark:border-[#2E2C29]">
+                    <dt className="text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                       AI Product Experience
                     </dt>
-                    <dd className="text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7] mt-1">
+                    <dd className="text-[13px] font-medium text-[#191819] dark:text-[#F5F4F2] mt-1">
                       {activeStage.sampleCandidate.aiWork}
                     </dd>
                   </div>
@@ -541,30 +541,30 @@ export function LandingPage({
         </section>
 
         {/* Section 4: Conversion CTA -> Sign Up -> Dashboard */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
-          <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="max-w-2xl space-y-3">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
-                <span>01. Sign Up</span>
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+          <div className="rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div className="max-w-2xl space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
+                <span className="text-[#EA5A29] font-semibold">01. Sign Up</span>
                 <span aria-hidden="true">→</span>
                 <span>02. Verify Email</span>
                 <span aria-hidden="true">→</span>
                 <span>03. Dashboard Opens</span>
               </div>
-              <h2 className="font-display font-bold tracking-[-0.025em] text-[24px] sm:text-[32px] leading-[1.15] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <h2 className="font-bold tracking-[-0.02em] text-[24px] sm:text-[28px] leading-[1.2] text-[#191819] dark:text-[#F5F4F2]">
                 Ready to open your UXD Vault dashboard?
               </h2>
-              <p className="text-[15px] leading-[1.6] text-[#6E6E73] dark:text-[#A1A1A6]">
+              <p className="text-[14px] leading-[1.6] text-[#6B6B6B] dark:text-[#A8A49E]">
                 Create your workspace account with Google or email. Once verified, your candidate
                 dashboard, Kanban board, analytics, and import tools open immediately.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 shrink-0">
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button
                 type="button"
                 onClick={onOpenSignUp}
-                className="h-11 px-6 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.12)]"
+                className="h-10 px-5 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Layers className="w-4 h-4" aria-hidden="true" />
                 <span>Sign Up &amp; Open Dashboard</span>
@@ -572,7 +572,7 @@ export function LandingPage({
               <button
                 type="button"
                 onClick={onOpenSignIn}
-                className="h-11 px-4 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-[#2C2C2E] hover:bg-[#E8E8ED] dark:hover:bg-[#3A3A3C] text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-10 px-4 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] hover:bg-[#F4F2EF] dark:hover:bg-[#32302C] text-[13px] font-semibold text-[#191819] dark:text-[#F5F4F2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Sign In
               </button>
@@ -582,10 +582,10 @@ export function LandingPage({
       </main>
 
       {/* Quiet Footer */}
-      <footer className="border-t border-black/[0.08] dark:border-white/[0.10] bg-[#F5F5F7] dark:bg-black py-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+      <footer className="border-t border-[#E7E5E2] dark:border-[#2E2C29] bg-[#F8F7F5] dark:bg-[#141312] py-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
           <div className="flex items-center gap-3">
-            <span className="font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <span className="font-semibold text-[#191819] dark:text-[#F5F4F2]">
               UXD Vault
             </span>
             <span aria-hidden="true">·</span>
@@ -595,27 +595,27 @@ export function LandingPage({
           <div className="flex flex-wrap items-center gap-5">
             <a
               href="#capabilities"
-              className="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#191819] dark:hover:text-[#F5F4F2] transition-colors whitespace-nowrap shrink-0"
             >
               Capabilities
             </a>
             <a
               href="#workflow"
-              className="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] transition-colors whitespace-nowrap shrink-0"
+              className="hover:text-[#191819] dark:hover:text-[#F5F4F2] transition-colors whitespace-nowrap shrink-0"
             >
               Pipeline
             </a>
             <button
               type="button"
               onClick={onOpenSignUp}
-              className="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hover:text-[#191819] dark:hover:text-[#F5F4F2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Sign Up
             </button>
             <button
               type="button"
               onClick={onOpenSignIn}
-              className="hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hover:text-[#191819] dark:hover:text-[#F5F4F2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Sign In
             </button>
@@ -623,7 +623,7 @@ export function LandingPage({
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex items-center gap-1.5 hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 hover:text-[#191819] dark:hover:text-[#F5F4F2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
               <span>{isDark ? 'Light' : 'Dark'}</span>

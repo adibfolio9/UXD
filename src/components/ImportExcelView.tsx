@@ -60,11 +60,11 @@ export function ImportExcelView({
   return (
     <div className="h-full overflow-y-auto px-4 sm:px-8 py-8">
       <div className="max-w-4xl mx-auto space-y-6 pb-8">
-        <div className="border-b border-black/[0.08] dark:border-white/[0.10] pb-6">
-          <h1 className="text-2xl sm:text-[28px] font-display font-bold tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+        <div className="border-b border-[#E7E5E2] dark:border-[#2E2C29] pb-6">
+          <h1 className="text-[28px] sm:text-[30px] font-bold tracking-[-0.025em] leading-tight text-[#191819] dark:text-[#F5F4F2]">
             Sheet Auto-Sync &amp; Import
           </h1>
-          <p className="mt-1.5 text-sm text-[#6E6E73] dark:text-[#A1A1A6] max-w-2xl">
+          <p className="mt-1.5 text-[14px] text-[#6B6B6B] dark:text-[#A8A49E] max-w-2xl">
             Connect your live Google Form Sheet for automatic background syncing, or drop any Excel (.xlsx, .xls), CSV, or Google Sheets (.html) file below.
           </p>
         </div>
@@ -83,7 +83,7 @@ export function ImportExcelView({
         />
 
         <div className="pt-2 space-y-3">
-          <h2 className="text-sm font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <h2 className="text-[16px] font-semibold tracking-[-0.01em] text-[#191819] dark:text-[#F5F4F2]">
             Manual File Upload (.xlsx, .csv, .html)
           </h2>
           <ExcelImporter

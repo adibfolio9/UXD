@@ -232,7 +232,7 @@ export function ExcelImporter({
   return (
     <div className="space-y-6">
       {parseError && (
-        <div className="p-3.5 rounded-xl bg-[#FF3B30]/[0.08] dark:bg-[#FF453A]/[0.12] border border-[#FF3B30]/20 flex items-center gap-2 text-xs text-[#D70015] dark:text-[#FF453A]">
+        <div className="p-3.5 rounded-xl bg-[#FEF2F2] dark:bg-[#DC2626]/12 border border-[#DC2626]/20 flex items-center gap-2 text-xs text-[#DC2626] dark:text-[#F87171]">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{parseError}</span>
         </div>
@@ -254,17 +254,17 @@ export function ExcelImporter({
               if (file) void handleFileLoad(file);
             }}
             onClick={() => fileInputRef.current?.click()}
-            className={`p-12 rounded-2xl border-2 border-dashed text-center cursor-pointer transition-colors duration-150 ${
+            className={`p-12 rounded-xl border-2 border-dashed text-center cursor-pointer transition-colors duration-150 ${
               isOverDropzone
-                ? 'border-[#0071E3] dark:border-[#0A84FF] bg-[#0071E3]/[0.06] dark:bg-[#0A84FF]/[0.12]'
-                : 'border-black/[0.14] dark:border-white/[0.16] hover:border-[#0071E3] dark:hover:border-[#0A84FF] bg-[#FBFBFD] dark:bg-[#1C1C1E]'
+                ? 'border-[#EA5A29] bg-[#FFF0E9] dark:bg-[#EA5A29]/15'
+                : 'border-[#E7E5E2] dark:border-[#3A3733] hover:border-[#EA5A29] bg-white dark:bg-[#1F1E1C]'
             }`}
           >
-            <Upload className="w-8 h-8 text-[#0071E3] dark:text-[#2997FF] mx-auto mb-3" />
-            <p className="text-[15px] font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <Upload className="w-8 h-8 text-[#EA5A29] mx-auto mb-3" />
+            <p className="text-[15px] font-semibold tracking-[-0.01em] text-[#191819] dark:text-[#F5F4F2]">
               Drop your Excel (.xlsx, .xls), CSV, or HTML Sheet here, or click to select
             </p>
-            <p className="mt-1.5 text-xs text-[#6E6E73] dark:text-[#A1A1A6] max-w-lg mx-auto leading-relaxed">
+            <p className="mt-1.5 text-xs text-[#6B6B6B] dark:text-[#A8A49E] max-w-lg mx-auto leading-relaxed">
               Automatically maps Timestamp, Full name, Email ID, Contact No / Whatsapp, Portfolio URL, Location, Experience, AI Product Experience, Notice Period, Resume, Message, Expected Salary, and Relocation.
             </p>
             <input
@@ -279,14 +279,14 @@ export function ExcelImporter({
             />
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-[#0071E3]/20 dark:border-[#0A84FF]/25 bg-[#0071E3]/[0.04] dark:bg-[#0A84FF]/[0.08]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-[#EA5A29]/25 bg-[#FFF0E9] dark:bg-[#EA5A29]/10">
             <div className="flex items-start gap-3">
-              <FileSpreadsheet className="w-5 h-5 text-[#0071E3] dark:text-[#2997FF] mt-0.5 shrink-0" />
+              <FileSpreadsheet className="w-5 h-5 text-[#EA5A29] mt-0.5 shrink-0" />
               <div>
-                <div className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <div className="text-xs font-semibold text-[#191819] dark:text-[#F5F4F2]">
                   Uploaded Form Responses 1 Sheet (.html)
                 </div>
-                <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+                <div className="text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                   Load all 810 responses directly, auto-remove duplicates, and sync all 633 unique candidates.
                 </div>
               </div>
@@ -295,21 +295,21 @@ export function ExcelImporter({
               type="button"
               disabled={loadingAttachedSheet}
               onClick={() => void handleLoadAttachedFormSheet()}
-              className="h-9 px-3.5 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] disabled:opacity-50 text-xs font-medium text-white inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+              className="h-9 px-3.5 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] disabled:opacity-50 text-xs font-semibold text-white inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5" />
               <span>{loadingAttachedSheet ? 'Loading Sheet...' : 'Load Candidate Name List'}</span>
             </button>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C]">
             <div className="flex items-start gap-3">
-              <FileSpreadsheet className="w-5 h-5 text-[#0071E3] dark:text-[#2997FF] mt-0.5 shrink-0" />
+              <FileSpreadsheet className="w-5 h-5 text-[#EA5A29] mt-0.5 shrink-0" />
               <div>
-                <div className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <div className="text-xs font-semibold text-[#191819] dark:text-[#F5F4F2]">
                   Sample Candidate Form Excel (.xlsx)
                 </div>
-                <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+                <div className="text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                   Download a ready-to-drop .xlsx template formatted with all 13 form columns and Status.
                 </div>
               </div>
@@ -317,7 +317,7 @@ export function ExcelImporter({
             <button
               type="button"
               onClick={downloadSampleExcelTemplate}
-              className="h-9 px-3.5 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-[#2C2C2E] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-[#E8E8ED] dark:hover:bg-[#3A3A3C] inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+              className="h-9 px-3.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#282623] text-xs font-semibold text-[#191819] dark:text-[#F5F4F2] hover:bg-[#EEECE9] dark:hover:bg-[#2E2C29] inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download Sample .xlsx</span>
@@ -327,12 +327,12 @@ export function ExcelImporter({
       ) : (
         <div className="space-y-6">
           {/* File Summary + Sheet Picker */}
-          <div className="p-4 rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-[#F5F5F7] dark:bg-[#2C2C2E]/60 flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#F8F7F5] dark:bg-[#282623] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <div className="text-sm font-semibold text-[#191819] dark:text-[#F5F4F2]">
                 {activeWorkbook.fileName}
               </div>
-              <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] font-mono tabular-nums">
+              <div className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] font-mono tabular-nums">
                 {activeSheet?.rows.length ?? 0} rows detected ·{' '}
                 {importStats.duplicateCount > 0
                   ? `${importStats.uniqueCount} unique (${importStats.duplicateCount} duplicates found)`
@@ -347,7 +347,7 @@ export function ExcelImporter({
                   value={activeSheetName}
                   onChange={(e) => handleSheetChange(e.target.value)}
                   aria-label="Select worksheet"
-                  className="h-9 px-2.5 text-xs font-medium rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#1C1C1E] text-[#1D1D1F] dark:text-[#F5F5F7]"
+                  className="h-9 px-2.5 text-xs font-medium rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-[#191819] dark:text-[#F5F4F2]"
                 >
                   {activeWorkbook.sheetNames.map((name) => (
                     <option key={name} value={name}>
@@ -363,7 +363,7 @@ export function ExcelImporter({
                   setWorkbook(null);
                   setMapping(null);
                 }}
-                className="h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#1C1C1E] text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
+                className="h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2] transition-colors"
               >
                 Choose Different File
               </button>
@@ -373,13 +373,13 @@ export function ExcelImporter({
           {/* Column Mapping */}
           {activeSheet && activeMapping && (
             <div className="space-y-3">
-              <h3 className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <h3 className="text-xs font-semibold text-[#191819] dark:text-[#F5F4F2]">
                 Column Mapping (Auto-Matched to Your 13 Columns)
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {MAPPING_FIELDS.map((field) => (
                   <div key={field.key} className="space-y-1">
-                    <label className="block text-xs text-[#6E6E73] dark:text-[#A1A1A6] truncate">
+                    <label className="block text-xs text-[#6B6B6B] dark:text-[#A8A49E] truncate">
                       {field.label}
                       {field.required ? ' *' : ''}
                     </label>
@@ -391,7 +391,7 @@ export function ExcelImporter({
                           [field.key]: e.target.value,
                         })
                       }
-                      className="w-full h-9 px-2.5 text-xs rounded-lg border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+                      className="w-full h-9 px-2.5 text-xs rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#141312] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     >
                       <option value="">
                         {field.required ? 'Select column...' : 'Skip / Empty'}
@@ -409,23 +409,23 @@ export function ExcelImporter({
           )}
 
           {/* Destination View + Status Options */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-black/[0.08] dark:border-white/[0.10]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[#E7E5E2] dark:border-[#2E2C29]">
             <div className="space-y-2.5">
-              <div className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+              <div className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                 Fetch Data Into View
               </div>
               <div
                 role="group"
                 aria-label="Destination view"
-                className="inline-flex items-center p-0.5 rounded-[10px] bg-black/[0.05] dark:bg-white/[0.08]"
+                className="inline-flex items-center p-0.5 rounded-[8px] bg-[#F4F2EF] dark:bg-[#282623] border border-[#E7E5E2] dark:border-[#3A3733]"
               >
                 <button
                   type="button"
                   onClick={() => setTargetView('list')}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-lg inline-flex items-center gap-1.5 transition-all whitespace-nowrap ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-[6px] inline-flex items-center gap-1.5 transition-all whitespace-nowrap ${
                     targetView === 'list'
-                      ? 'bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
-                      : 'text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
+                      ? 'bg-white dark:bg-[#1F1E1C] text-[#191819] dark:text-[#F5F4F2] border border-[#E7E5E2] dark:border-[#3A3733]'
+                      : 'text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2]'
                   }`}
                 >
                   <ListTodo className="w-3.5 h-3.5" />
@@ -434,10 +434,10 @@ export function ExcelImporter({
                 <button
                   type="button"
                   onClick={() => setTargetView('board')}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-lg inline-flex items-center gap-1.5 transition-all whitespace-nowrap ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-[6px] inline-flex items-center gap-1.5 transition-all whitespace-nowrap ${
                     targetView === 'board'
-                      ? 'bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
-                      : 'text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
+                      ? 'bg-white dark:bg-[#1F1E1C] text-[#191819] dark:text-[#F5F4F2] border border-[#E7E5E2] dark:border-[#3A3733]'
+                      : 'text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2]'
                   }`}
                 >
                   <FolderKanban className="w-3.5 h-3.5" />
@@ -450,10 +450,10 @@ export function ExcelImporter({
                   type="checkbox"
                   checked={autoCreateStatuses}
                   onChange={(e) => setAutoCreateStatuses(e.target.checked)}
-                  className="mt-0.5 rounded border-black/20 dark:border-white/25 text-[#0071E3] focus:ring-[#0071E3]"
+                  className="mt-0.5 rounded border-[#E7E5E2] dark:border-[#3A3733] accent-[#EA5A29] text-[#EA5A29] focus:ring-[#EA5A29]"
                 />
-                <span className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">
-                  <span className="font-semibold block text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <span className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] leading-relaxed">
+                  <span className="font-semibold block text-[#191819] dark:text-[#F5F4F2]">
                     Auto-create new statuses found in Excel
                   </span>
                   {detectedNewStatusNames.length > 0
@@ -464,7 +464,7 @@ export function ExcelImporter({
             </div>
 
             <div className="space-y-2.5">
-              <div className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+              <div className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                 Import Behavior &amp; Fallback Status
               </div>
               <div className="flex items-center gap-2">
@@ -472,7 +472,7 @@ export function ExcelImporter({
                   value={importMode}
                   onChange={(e) => setImportMode(e.target.value as 'append' | 'replace')}
                   aria-label="Import mode"
-                  className="flex-1 h-9 px-2.5 text-xs rounded-lg border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7]"
+                  className="flex-1 h-9 px-2.5 text-xs rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#141312] text-[#191819] dark:text-[#F5F4F2]"
                 >
                   <option value="append">Append to existing rows</option>
                   <option value="replace">Replace existing rows</option>
@@ -481,7 +481,7 @@ export function ExcelImporter({
                   value={resolvedFallbackStatusId}
                   onChange={(e) => setFallbackStatusId(e.target.value)}
                   aria-label="Fallback status"
-                  className="flex-1 h-9 px-2.5 text-xs rounded-lg border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7]"
+                  className="flex-1 h-9 px-2.5 text-xs rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#141312] text-[#191819] dark:text-[#F5F4F2]"
                 >
                   {sortedStatuses.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -495,10 +495,10 @@ export function ExcelImporter({
                   type="checkbox"
                   checked={deduplicateOnImport}
                   onChange={(e) => setDeduplicateOnImport(e.target.checked)}
-                  className="mt-0.5 rounded border-black/20 dark:border-white/25 text-[#0071E3] focus:ring-[#0071E3]"
+                  className="mt-0.5 rounded border-[#E7E5E2] dark:border-[#3A3733] accent-[#EA5A29] text-[#EA5A29] focus:ring-[#EA5A29]"
                 />
-                <span className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">
-                  <span className="font-semibold block text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <span className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] leading-relaxed">
+                  <span className="font-semibold block text-[#191819] dark:text-[#F5F4F2]">
                     Remove duplicate candidates automatically
                   </span>
                   {importStats.duplicateCount > 0
@@ -514,8 +514,8 @@ export function ExcelImporter({
           {/* Live Row Preview */}
           {activeSheet && activeMapping && activeSheet.rows.length > 0 && (
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs text-[#86868B]">
-                <span className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <div className="flex items-center justify-between text-xs text-[#A09E9B]">
+                <span className="font-semibold text-[#191819] dark:text-[#F5F4F2]">
                   Preview (first {Math.min(5, activeSheet.rows.length)} rows)
                 </span>
                 <span className="font-mono tabular-nums">
@@ -524,10 +524,10 @@ export function ExcelImporter({
                     : `${validRowCount} rows ready`}
                 </span>
               </div>
-              <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.10] overflow-x-auto bg-white dark:bg-[#1C1C1E]">
+              <div className="rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] overflow-x-auto bg-white dark:bg-[#1F1E1C]">
                 <table className="w-full text-left border-collapse text-xs min-w-[720px]">
                   <thead>
-                    <tr className="bg-[#FBFBFD] dark:bg-white/[0.03] border-b border-black/[0.08] dark:border-white/[0.10] text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <tr className="bg-[#F8F7F5] dark:bg-[#282623] border-b border-[#E7E5E2] dark:border-[#2E2C29] text-[#6B6B6B] dark:text-[#A8A49E]">
                       <th className="px-3 py-2">Timestamp</th>
                       <th className="px-3 py-2">Full name</th>
                       <th className="px-3 py-2">Email ID</th>
@@ -537,34 +537,34 @@ export function ExcelImporter({
                       <th className="px-3 py-2">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.08]">
+                  <tbody className="divide-y divide-[#E7E5E2] dark:divide-[#2E2C29]">
                     {activeSheet.rows.slice(0, 5).map((row, idx) => (
                       <tr key={idx}>
-                        <td className="px-3 py-2 font-mono tabular-nums text-[#6E6E73] dark:text-[#A1A1A6] whitespace-nowrap">
+                        <td className="px-3 py-2 font-mono tabular-nums text-[#6B6B6B] dark:text-[#A8A49E] whitespace-nowrap">
                           {(activeMapping.timestamp ? row[activeMapping.timestamp] : '') || '—'}
                         </td>
-                        <td className="px-3 py-2 font-medium text-[#1D1D1F] dark:text-[#F5F5F7] whitespace-nowrap">
+                        <td className="px-3 py-2 font-medium text-[#191819] dark:text-[#F5F4F2] whitespace-nowrap">
                           {(activeMapping.fullName ? row[activeMapping.fullName] : '') || '—'}
                         </td>
-                        <td className="px-3 py-2 text-[#6E6E73] dark:text-[#A1A1A6] whitespace-nowrap">
+                        <td className="px-3 py-2 text-[#6B6B6B] dark:text-[#A8A49E] whitespace-nowrap">
                           {(activeMapping.email ? row[activeMapping.email] : '') || '—'}
                         </td>
-                        <td className="px-3 py-2 text-[#6E6E73] dark:text-[#A1A1A6] whitespace-nowrap">
+                        <td className="px-3 py-2 text-[#6B6B6B] dark:text-[#A8A49E] whitespace-nowrap">
                           {(activeMapping.currentLocation
                             ? row[activeMapping.currentLocation]
                             : '') || '—'}
                         </td>
-                        <td className="px-3 py-2 font-mono tabular-nums text-[#6E6E73] dark:text-[#A1A1A6] whitespace-nowrap">
+                        <td className="px-3 py-2 font-mono tabular-nums text-[#6B6B6B] dark:text-[#A8A49E] whitespace-nowrap">
                           {(activeMapping.yearsOfExperience
                             ? row[activeMapping.yearsOfExperience]
                             : '') || '—'}
                         </td>
-                        <td className="px-3 py-2 font-mono tabular-nums text-[#1D1D1F] dark:text-[#E5E5EA] whitespace-nowrap">
+                        <td className="px-3 py-2 font-mono tabular-nums text-[#191819] dark:text-[#F5F4F2] whitespace-nowrap">
                           {(activeMapping.expectedSalary
                             ? row[activeMapping.expectedSalary]
                             : '') || '—'}
                         </td>
-                        <td className="px-3 py-2 text-[#1D1D1F] dark:text-[#E5E5EA] whitespace-nowrap">
+                        <td className="px-3 py-2 text-[#191819] dark:text-[#F5F4F2] whitespace-nowrap">
                           {(activeMapping.status ? row[activeMapping.status] : '') ||
                             sortedStatuses.find((s) => s.id === resolvedFallbackStatusId)?.name ||
                             'Default'}
@@ -578,12 +578,12 @@ export function ExcelImporter({
           )}
 
           {/* Action Buttons */}
-          <div className="pt-4 border-t border-black/[0.08] dark:border-white/[0.10] flex flex-wrap items-center justify-end gap-2.5">
+          <div className="pt-4 border-t border-[#E7E5E2] dark:border-[#2E2C29] flex flex-wrap items-center justify-end gap-2.5">
             {onCancel && (
               <button
                 type="button"
                 onClick={onCancel}
-                className="h-10 px-4 rounded-[10px] text-sm font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+                className="h-10 px-4 rounded-[8px] text-[13px] font-medium text-[#6B6B6B] dark:text-[#A8A49E] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors"
               >
                 Cancel
               </button>
@@ -592,7 +592,7 @@ export function ExcelImporter({
               type="button"
               disabled={effectiveUploadCount === 0}
               onClick={() => handleImport(targetView)}
-              className="h-10 px-5 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] disabled:opacity-40 disabled:pointer-events-none text-white text-sm font-medium transition-colors whitespace-nowrap"
+              className="h-10 px-5 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] disabled:opacity-40 disabled:pointer-events-none text-white text-[13px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
             >
               {deduplicateOnImport && importStats.duplicateCount > 0
                 ? `Upload ${effectiveUploadCount} Unique Candidates to `

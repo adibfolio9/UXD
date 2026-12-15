@@ -123,7 +123,7 @@ export function NewItemModal({
   };
 
   const inputClass =
-    'w-full h-9 px-3 text-sm rounded-[10px] border border-black/[0.10] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]';
+    'w-full h-9 px-3 text-[13px] rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]';
 
   return (
     <div
@@ -133,21 +133,21 @@ export function NewItemModal({
       aria-label="Add candidate entry"
     >
       <div
-        className="fixed inset-0 bg-black/35 backdrop-blur-xs"
+        className="fixed inset-0 bg-[#191819]/40"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-2xl max-h-[90vh] rounded-2xl border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] shadow-2xl flex flex-col overflow-hidden">
-        <div className="px-6 py-4 border-b border-black/[0.08] dark:border-white/[0.10] flex items-center justify-between shrink-0">
-          <h2 className="text-[15px] font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+      <div className="relative z-10 w-full max-w-2xl max-h-[90vh] rounded-[14px] border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] shadow-lg flex flex-col overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#E7E5E2] dark:border-[#2E2C29] flex items-center justify-between shrink-0">
+          <h2 className="text-[16px] font-semibold tracking-[-0.01em] text-[#191819] dark:text-[#F5F4F2]">
             Add Candidate Row
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+            className="p-1.5 rounded-[8px] text-[#A09E9B] hover:text-[#191819] dark:hover:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -158,7 +158,7 @@ export function NewItemModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-name"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Full name *
               </label>
@@ -177,7 +177,7 @@ export function NewItemModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-email"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Email ID
               </label>
@@ -194,7 +194,7 @@ export function NewItemModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-contact"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Contact No / Whatsapp
               </label>
@@ -211,7 +211,7 @@ export function NewItemModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-portfolio"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Share your portfolio URL
               </label>
@@ -228,7 +228,7 @@ export function NewItemModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-location"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Current Location
               </label>
@@ -245,7 +245,7 @@ export function NewItemModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-exp"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Years of Experience do you have?
               </label>
@@ -262,7 +262,7 @@ export function NewItemModal({
             <div className="space-y-1.5 sm:col-span-2">
               <label
                 htmlFor="new-cand-ai"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Have you designed an AI-powered product or feature?
               </label>
@@ -279,7 +279,7 @@ export function NewItemModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-notice"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 What is your notice period?
               </label>
@@ -296,7 +296,7 @@ export function NewItemModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-resume"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Upload Resume (URL or Filename)
               </label>
@@ -313,7 +313,7 @@ export function NewItemModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-salary"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Expected Salary
               </label>
@@ -330,7 +330,7 @@ export function NewItemModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-relocate"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Ready to relocate in
               </label>
@@ -347,7 +347,7 @@ export function NewItemModal({
             <div className="space-y-1.5 sm:col-span-2">
               <label
                 htmlFor="new-cand-message"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Any Message
               </label>
@@ -357,14 +357,14 @@ export function NewItemModal({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Candidate message or reviewer note..."
-                className="w-full px-3 py-2 text-sm rounded-[10px] border border-black/[0.10] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+                className="w-full px-3 py-2 text-[13px] rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-status"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Initial Status
               </label>
@@ -385,7 +385,7 @@ export function NewItemModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-project"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Role / Track
               </label>
@@ -406,7 +406,7 @@ export function NewItemModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-priority"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Priority
               </label>
@@ -427,7 +427,7 @@ export function NewItemModal({
             <div className="space-y-1.5">
               <label
                 htmlFor="new-cand-owner"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Reviewer
               </label>
@@ -446,7 +446,7 @@ export function NewItemModal({
             </div>
           </div>
 
-          <div className="pt-3 border-t border-black/[0.08] dark:border-white/[0.10] flex items-center justify-between gap-2">
+          <div className="pt-3 border-t border-[#E7E5E2] dark:border-[#2E2C29] flex items-center justify-between gap-2">
             {onOpenFullForm ? (
               <button
                 type="button"
@@ -454,7 +454,7 @@ export function NewItemModal({
                   onClose();
                   onOpenFullForm();
                 }}
-                className="text-xs font-medium text-[#0071E3] dark:text-[#2997FF] hover:underline"
+                className="text-xs font-semibold text-[#EA5A29] hover:underline cursor-pointer"
               >
                 Open Full Lead Form
               </button>
@@ -465,13 +465,13 @@ export function NewItemModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-10 px-4 rounded-[10px] text-sm font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+                className="h-10 px-4 rounded-[8px] text-[13px] font-semibold text-[#6B6B6B] dark:text-[#A8A49E] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="h-10 px-5 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-sm font-medium transition-colors"
+                className="h-10 px-5 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold transition-colors cursor-pointer"
               >
                 Add Row
               </button>

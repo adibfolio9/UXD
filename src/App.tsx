@@ -924,32 +924,32 @@ export default function App() {
 
   if (isVanityFormPath && !publicLeadFormOwnerUid) {
     return (
-      <div className="min-h-screen bg-[#F5F5F7] dark:bg-black flex items-center justify-center p-6">
-        <div className="w-full max-w-md rounded-2xl border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] p-7 text-center space-y-4 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+      <div className="min-h-screen bg-[#F8F7F5] dark:bg-[#141312] flex items-center justify-center p-6">
+        <div className="w-full max-w-md rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] p-7 text-center space-y-4">
           <img
             src="/assets/aistudio/image_9e6b3606.png"
             alt="UXD Vault official logo"
             referrerPolicy="no-referrer"
-            className="w-10 h-10 rounded-xl object-cover bg-black mx-auto shadow-[0_1px_2px_rgba(0,0,0,0.18)]"
+            className="w-10 h-10 rounded-xl object-cover bg-[#191819] mx-auto"
           />
           {publicFormResolveError ? (
             <>
-              <h1 className="text-lg font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <h1 className="text-[18px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                 Application Form Not Activated Yet
               </h1>
-              <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">
+              <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] leading-relaxed">
                 Sign in to your UXD Vault workspace once to activate the <span className="font-mono">UXDVault/Submit your Application</span> intake route.
               </p>
               <button
                 type="button"
                 onClick={exitPublicFormToWorkspace}
-                className="h-10 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] text-white text-xs font-medium transition-colors"
+                className="h-10 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold transition-colors"
               >
                 Workspace Sign In
               </button>
             </>
           ) : (
-            <p className="text-sm font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+            <p className="text-sm font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
               Loading application form...
             </p>
           )}
@@ -972,13 +972,13 @@ export default function App() {
 
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-[#F5F5F7] dark:bg-black flex items-center justify-center p-6">
-        <div className="flex items-center gap-3 text-sm font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+      <div className="min-h-screen bg-[#F8F7F5] dark:bg-[#141312] flex items-center justify-center p-6">
+        <div className="flex items-center gap-3 text-sm font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
           <img
             src="/assets/aistudio/image_9e6b3606.png"
             alt="UXD Vault official logo"
             referrerPolicy="no-referrer"
-            className="w-8 h-8 rounded-lg object-cover bg-black animate-pulse shadow-[0_1px_2px_rgba(0,0,0,0.18)]"
+            className="w-8 h-8 rounded-lg object-cover bg-[#191819] animate-pulse"
           />
           <span>Checking session...</span>
         </div>
@@ -1929,7 +1929,7 @@ export default function App() {
       onDragOver={handleRootDragOver}
       onDragLeave={handleRootDragLeave}
       onDrop={(e) => void handleRootDrop(e)}
-      className="relative min-h-screen h-screen flex bg-[#F5F5F7] dark:bg-black text-[#1D1D1F] dark:text-[#F5F5F7] overflow-hidden"
+      className="relative min-h-screen h-screen flex bg-[#F8F7F5] dark:bg-[#141312] text-[#191819] dark:text-[#F5F4F2] overflow-hidden"
     >
       <Sidebar
         workspaceName={workspace.workspaceName}
@@ -1985,13 +1985,13 @@ export default function App() {
         />
 
         {importBanner && (
-          <div className="px-4 sm:px-6 py-2 bg-[#0071E3]/[0.08] dark:bg-[#0A84FF]/[0.15] border-b border-[#0071E3]/15 flex items-center justify-between gap-3 text-xs text-[#0071E3] dark:text-[#2997FF] shrink-0">
+          <div className="px-4 sm:px-6 py-2 bg-[#FFF0E9] dark:bg-[#EA5A29]/15 border-b border-[#EA5A29]/20 flex items-center justify-between gap-3 text-xs text-[#EA5A29] dark:text-[#F26D3D] shrink-0">
             <span className="font-medium">{importBanner}</span>
             <button
               type="button"
               onClick={() => setImportBanner(null)}
               aria-label="Dismiss import confirmation"
-              className="p-1 rounded-md hover:bg-[#0071E3]/10"
+              className="p-1 rounded-md hover:bg-[#EA5A29]/10"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -2000,7 +2000,7 @@ export default function App() {
 
         <main className="flex-1 min-h-0 overflow-hidden">
           {!workspaceReady ? (
-            <div className="h-full flex items-center justify-center p-6 text-sm text-[#6E6E73] dark:text-[#A1A1A6]">
+            <div className="h-full flex items-center justify-center p-6 text-sm text-[#6B6B6B] dark:text-[#A8A49E]">
               Syncing your workspace...
             </div>
           ) : (
@@ -2287,13 +2287,13 @@ export default function App() {
       />
 
       {isDraggingFile && (
-        <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-6 pointer-events-none">
-          <div className="max-w-md w-full rounded-2xl border-2 border-dashed border-[#0071E3] dark:border-[#0A84FF] bg-white/95 dark:bg-[#1C1C1E]/95 p-8 text-center space-y-2 shadow-2xl">
-            <FileSpreadsheet className="w-10 h-10 text-[#0071E3] dark:text-[#2997FF] mx-auto" />
-            <h2 className="text-base font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-6 pointer-events-none">
+          <div className="max-w-md w-full rounded-2xl border-2 border-dashed border-[#EA5A29] bg-[#FFFFFF] dark:bg-[#1F1E1C] p-8 text-center space-y-2">
+            <FileSpreadsheet className="w-10 h-10 text-[#EA5A29] mx-auto" />
+            <h2 className="text-[16px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
               Drop Excel, CSV, or Sheet HTML to Import
             </h2>
-            <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+            <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
               Release to map columns and sync rows directly into List View and Kanban Board.
             </p>
           </div>

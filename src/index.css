@@ -3,21 +3,18 @@
 
 @layer base {
   :root {
-    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   body {
     font-family: var(--font-sans);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
     text-wrap: balance;
   }
 
@@ -31,11 +28,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.apple-ease {
-  transition-timing-function: var(--apple-ease);
-}
-
-/* Subtle Apple-style scrollbars */
+/* Clean warm neutral scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -46,14 +39,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(134, 134, 139, 0.28);
+  background: rgba(160, 158, 155, 0.35);
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(134, 134, 139, 0.48);
+  background: rgba(160, 158, 155, 0.58);
   border: 2px solid transparent;
   background-clip: content-box;
 }

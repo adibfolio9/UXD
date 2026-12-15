@@ -9,45 +9,45 @@ export const STATUS_COLOR_OPTIONS: {
 }[] = [
   {
     id: 'slate',
-    label: 'Graphite',
-    iconClass: 'text-[#6E6E73] dark:text-[#A1A1A6]',
-    barClass: 'bg-[#8E8E93]',
-    tintBgClass: 'bg-[#F5F5F7] dark:bg-[#2C2C2E]',
+    label: 'Stone',
+    iconClass: 'text-[#6B6B6B] dark:text-[#A8A49E]',
+    barClass: 'bg-[#A09E9B]',
+    tintBgClass: 'bg-[#F4F2EF] dark:bg-[#282623]',
   },
   {
     id: 'violet',
     label: 'Indigo',
-    iconClass: 'text-[#8944AB] dark:text-[#BF5AF2]',
-    barClass: 'bg-[#AF52DE]',
-    tintBgClass: 'bg-[#AF52DE]/10 dark:bg-[#BF5AF2]/15',
+    iconClass: 'text-[#6D28D9] dark:text-[#A78BFA]',
+    barClass: 'bg-[#7C3AED]',
+    tintBgClass: 'bg-[#F5F3FF] dark:bg-[#7C3AED]/15',
   },
   {
     id: 'blue',
-    label: 'Apple Blue',
-    iconClass: 'text-[#0071E3] dark:text-[#2997FF]',
-    barClass: 'bg-[#0071E3] dark:bg-[#0A84FF]',
-    tintBgClass: 'bg-[#0071E3]/10 dark:bg-[#0A84FF]/15',
+    label: 'Cobalt',
+    iconClass: 'text-[#2563EB] dark:text-[#60A5FA]',
+    barClass: 'bg-[#2563EB] dark:bg-[#3B82F6]',
+    tintBgClass: 'bg-[#EFF6FF] dark:bg-[#2563EB]/15',
   },
   {
     id: 'amber',
-    label: 'Amber',
-    iconClass: 'text-[#B25000] dark:text-[#FF9F0A]',
-    barClass: 'bg-[#FF9500] dark:bg-[#FF9F0A]',
-    tintBgClass: 'bg-[#FF9500]/10 dark:bg-[#FF9F0A]/15',
+    label: 'Orange',
+    iconClass: 'text-[#EA5A29] dark:text-[#F26D3D]',
+    barClass: 'bg-[#EA5A29] dark:bg-[#F26D3D]',
+    tintBgClass: 'bg-[#FFF0E9] dark:bg-[#EA5A29]/15',
   },
   {
     id: 'rose',
     label: 'Crimson',
-    iconClass: 'text-[#D70015] dark:text-[#FF453A]',
-    barClass: 'bg-[#FF3B30] dark:bg-[#FF453A]',
-    tintBgClass: 'bg-[#FF3B30]/10 dark:bg-[#FF453A]/15',
+    iconClass: 'text-[#DC2626] dark:text-[#F87171]',
+    barClass: 'bg-[#DC2626] dark:bg-[#EF4444]',
+    tintBgClass: 'bg-[#FEF2F2] dark:bg-[#DC2626]/15',
   },
   {
     id: 'emerald',
     label: 'Emerald',
-    iconClass: 'text-[#1E7F34] dark:text-[#30D158]',
-    barClass: 'bg-[#28CD41] dark:bg-[#30D158]',
-    tintBgClass: 'bg-[#28CD41]/10 dark:bg-[#30D158]/15',
+    iconClass: 'text-[#15803D] dark:text-[#4ADE80]',
+    barClass: 'bg-[#16A34A] dark:bg-[#22C55E]',
+    tintBgClass: 'bg-[#F0FDF4] dark:bg-[#16A34A]/15',
   },
 ];
 
@@ -71,10 +71,10 @@ export const PRIORITY_LABELS: Record<PriorityLevel, string> = {
 };
 
 export const PRIORITY_TEXT_CLASSES: Record<PriorityLevel, string> = {
-  urgent: 'text-[#D70015] dark:text-[#FF453A] font-medium',
-  high: 'text-[#B25000] dark:text-[#FF9F0A] font-medium',
-  medium: 'text-[#1D1D1F] dark:text-[#F5F5F7]',
-  low: 'text-[#6E6E73] dark:text-[#A1A1A6]',
+  urgent: 'text-[#DC2626] dark:text-[#F87171] font-medium',
+  high: 'text-[#EA5A29] dark:text-[#F26D3D] font-medium',
+  medium: 'text-[#191819] dark:text-[#F5F4F2]',
+  low: 'text-[#6B6B6B] dark:text-[#A8A49E]',
 };
 
 export function formatShortDate(isoDate: string): string {

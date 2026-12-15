@@ -354,33 +354,33 @@ export function GoogleSheetAutoSyncPanel({
   return (
     <section
       aria-label="Live Google Form Sheet Auto-Sync"
-      className="rounded-2xl border border-[#0071E3]/20 dark:border-[#0A84FF]/25 bg-white dark:bg-[#1C1C1E] p-5 sm:p-6 space-y-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)]"
+      className="rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C] p-5 sm:p-6 space-y-5"
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#0071E3]/10 dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#2997FF] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-[10px] bg-[#FFF0E9] dark:bg-[#EA5A29]/15 text-[#EA5A29] flex items-center justify-center shrink-0 border border-[#EA5A29]/20">
             <Sheet className="w-5 h-5" />
           </div>
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-base font-display font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <h2 className="text-[16px] font-semibold tracking-[-0.015em] text-[#191819] dark:text-[#F5F4F2]">
                 Live Google Form Sheet Auto-Sync
               </h2>
               {config?.enabled && !needsReconnect && (
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#1E7F34] dark:text-[#30D158]">
-                  <span className="w-2 h-2 rounded-full bg-[#28CD41] dark:bg-[#30D158]" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#15803D] dark:text-[#4ADE80]">
+                  <span className="w-2 h-2 rounded-full bg-[#15803D] dark:bg-[#4ADE80]" />
                   Active · Every {config.intervalMinutes}m
                 </span>
               )}
               {needsReconnect && (
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0071E3] dark:text-[#2997FF]">
-                  <span className="w-2 h-2 rounded-full bg-[#0071E3] dark:bg-[#2997FF]" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#EA5A29]">
+                  <span className="w-2 h-2 rounded-full bg-[#EA5A29]" />
                   Pre-attached · Ready to sync
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] max-w-2xl leading-relaxed">
+            <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] max-w-2xl leading-relaxed">
               Link your Google Form response spreadsheet once to automatically pull new candidates, merge repeat submissions, and update existing profiles on schedule without manual exports.
             </p>
           </div>
@@ -390,14 +390,14 @@ export function GoogleSheetAutoSyncPanel({
         <div className="flex items-center gap-2 shrink-0">
           {sheetsConnected ? (
             <div className="inline-flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 h-9 px-3 rounded-[10px] border border-[#28CD41]/30 bg-[#28CD41]/10 dark:bg-[#30D158]/15 text-xs font-medium text-[#1E7F34] dark:text-[#30D158] whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 h-9 px-3 rounded-[8px] border border-[#15803D]/25 bg-[#ECFDF5] dark:bg-[#4ADE80]/15 text-xs font-medium text-[#15803D] dark:text-[#4ADE80] whitespace-nowrap">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Google Connected</span>
               </span>
               <button
                 type="button"
                 onClick={onDisconnectGoogleSheets}
-                className="h-9 px-3 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] transition-colors whitespace-nowrap"
+                className="h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors whitespace-nowrap"
               >
                 Revoke Session
               </button>
@@ -407,7 +407,7 @@ export function GoogleSheetAutoSyncPanel({
               type="button"
               disabled={connectingGoogle}
               onClick={() => void handleGoogleConnectClick()}
-              className="gsi-material-button h-10 px-4 rounded-[10px] border border-[#747775]/40 dark:border-white/20 bg-white dark:bg-[#131314] hover:bg-[#F8F9FA] dark:hover:bg-[#1F1F21] text-[#1F1F1F] dark:text-[#E3E3E3] text-xs font-medium inline-flex items-center justify-center gap-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer"
+              className="gsi-material-button h-10 px-4 rounded-[8px] border border-[#747775]/40 dark:border-white/20 bg-white dark:bg-[#131314] hover:bg-[#F8F9FA] dark:hover:bg-[#1F1F21] text-[#1F1F1F] dark:text-[#E3E3E3] text-xs font-medium inline-flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer"
             >
               <span className="w-4 h-4 shrink-0 inline-flex items-center justify-center">
                 <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" className="w-4 h-4 block" aria-hidden="true">
@@ -427,14 +427,14 @@ export function GoogleSheetAutoSyncPanel({
       </div>
 
       {activeError && (
-        <div className="p-3 rounded-xl bg-[#FF3B30]/[0.08] dark:bg-[#FF453A]/[0.12] border border-[#FF3B30]/20 flex items-start gap-2 text-xs text-[#D70015] dark:text-[#FF453A]">
+        <div className="p-3 rounded-xl bg-[#FEF2F2] dark:bg-[#DC2626]/12 border border-[#DC2626]/20 flex items-start gap-2 text-xs text-[#DC2626] dark:text-[#F87171]">
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{activeError}</span>
         </div>
       )}
 
       {panelSuccess && !activeError && (
-        <div className="p-3 rounded-xl bg-[#28CD41]/10 dark:bg-[#30D158]/15 border border-[#28CD41]/25 flex items-start gap-2 text-xs text-[#1E7F34] dark:text-[#30D158]">
+        <div className="p-3 rounded-xl bg-[#ECFDF5] dark:bg-[#4ADE80]/15 border border-[#15803D]/25 flex items-start gap-2 text-xs text-[#15803D] dark:text-[#4ADE80]">
           <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{panelSuccess}</span>
         </div>
@@ -446,15 +446,15 @@ export function GoogleSheetAutoSyncPanel({
           <div
             role="group"
             aria-label="Google Sheet access mode"
-            className="inline-flex items-center p-0.5 rounded-[10px] bg-black/[0.05] dark:bg-white/[0.08]"
+            className="inline-flex items-center p-0.5 rounded-[8px] bg-[#F4F2EF] dark:bg-[#282623] border border-[#E7E5E2] dark:border-[#3A3733]"
           >
             <button
               type="button"
               onClick={() => setAuthMode('oauth')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-[6px] transition-all whitespace-nowrap ${
                 authMode === 'oauth'
-                  ? 'bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
-                  : 'text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
+                  ? 'bg-white dark:bg-[#1F1E1C] text-[#191819] dark:text-[#F5F4F2] border border-[#E7E5E2] dark:border-[#3A3733]'
+                  : 'text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2]'
               }`}
             >
               Private Sheet (Google Account)
@@ -462,17 +462,17 @@ export function GoogleSheetAutoSyncPanel({
             <button
               type="button"
               onClick={() => setAuthMode('public_link')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-[6px] transition-all whitespace-nowrap ${
                 authMode === 'public_link'
-                  ? 'bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
-                  : 'text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
+                  ? 'bg-white dark:bg-[#1F1E1C] text-[#191819] dark:text-[#F5F4F2] border border-[#E7E5E2] dark:border-[#3A3733]'
+                  : 'text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2]'
               }`}
             >
               Shared / Published Link
             </button>
           </div>
 
-          <span className="text-[11px] text-[#86868B]">
+          <span className="text-[11px] text-[#A09E9B] dark:text-[#787570]">
             {authMode === 'oauth'
               ? `Read-only access via ${userEmail || 'your Google account'}`
               : 'Works with "Anyone with the link" or "Publish to web" URLs'}
@@ -481,21 +481,21 @@ export function GoogleSheetAutoSyncPanel({
 
         <div className="flex flex-col sm:flex-row gap-2.5">
           <div className="relative flex-1">
-            <Link2 className="w-4 h-4 text-[#86868B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Link2 className="w-4 h-4 text-[#A09E9B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
               placeholder="Paste Google Form URL (docs.google.com/forms/d/...) or Sheet URL (docs.google.com/spreadsheets/d/...)"
               aria-label="Google Form or Spreadsheet URL"
-              className="w-full h-10 pl-9 pr-3 text-xs rounded-[10px] border border-black/[0.12] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-[#1D1D1F] dark:text-[#F5F5F7] placeholder:text-[#86868B] focus:outline-none focus:ring-2 focus:ring-[#0071E3] focus:bg-white dark:focus:bg-[#1C1C1E]"
+              className="w-full h-10 pl-9 pr-3 text-xs rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-[#191819] dark:text-[#F5F4F2] placeholder:text-[#A09E9B] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29] focus:bg-white dark:focus:bg-[#1F1E1C]"
             />
           </div>
 
           <button
             type="submit"
             disabled={loadingTabs || isSyncing || !urlInput.trim()}
-            className="h-10 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] disabled:opacity-40 text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            className="h-10 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] disabled:opacity-40 text-white text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loadingTabs || isSyncing ? 'animate-spin' : ''}`} />
             <span>
@@ -511,13 +511,13 @@ export function GoogleSheetAutoSyncPanel({
 
       {/* Active Linked Sheet Controls */}
       {config && (
-        <div className="pt-4 border-t border-black/[0.08] dark:border-white/[0.10] space-y-4">
+        <div className="pt-4 border-t border-[#E7E5E2] dark:border-[#2E2C29] space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {/* Tab Picker */}
             <div className="space-y-1">
               <label
                 htmlFor="gsheet-tab-select"
-                className="block text-[11px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-[11px] font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Worksheet Tab
               </label>
@@ -530,7 +530,7 @@ export function GoogleSheetAutoSyncPanel({
                     setSelectedTab(nextTab);
                     handleSettingChange({ sheetName: nextTab });
                   }}
-                  className="w-full h-9 px-2.5 text-xs rounded-lg border border-black/[0.10] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7]"
+                  className="w-full h-9 px-2.5 text-xs rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                 >
                   {tabs.map((tab) => (
                     <option key={`${tab.sheetId}-${tab.title}`} value={tab.title}>
@@ -539,7 +539,7 @@ export function GoogleSheetAutoSyncPanel({
                   ))}
                 </select>
               ) : (
-                <div className="h-9 px-3 rounded-lg border border-black/[0.08] dark:border-white/[0.10] bg-[#F5F5F7] dark:bg-[#2C2C2E]/60 flex items-center text-xs text-[#1D1D1F] dark:text-[#F5F5F7] truncate">
+                <div className="h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#282623] flex items-center text-xs text-[#191819] dark:text-[#F5F4F2] truncate">
                   {config.sheetName || spreadsheetTitle || 'Active Tab'}
                 </div>
               )}
@@ -549,7 +549,7 @@ export function GoogleSheetAutoSyncPanel({
             <div className="space-y-1">
               <label
                 htmlFor="gsheet-interval-select"
-                className="block text-[11px] font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-[11px] font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Auto-Sync Frequency
               </label>
@@ -561,7 +561,7 @@ export function GoogleSheetAutoSyncPanel({
                   setIntervalMinutes(nextInterval);
                   handleSettingChange({ intervalMinutes: nextInterval });
                 }}
-                className="w-full h-9 px-2.5 text-xs rounded-lg border border-black/[0.10] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7]"
+                className="w-full h-9 px-2.5 text-xs rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
               >
                 {INTERVAL_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -573,7 +573,7 @@ export function GoogleSheetAutoSyncPanel({
 
             {/* Schedule Toggle + Status Option */}
             <div className="flex flex-col justify-end gap-1.5">
-              <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-medium text-[#191819] dark:text-[#F5F4F2]">
                 <input
                   type="checkbox"
                   checked={enabled}
@@ -582,11 +582,11 @@ export function GoogleSheetAutoSyncPanel({
                     setEnabled(nextEnabled);
                     handleSettingChange({ enabled: nextEnabled });
                   }}
-                  className="rounded border-black/20 dark:border-white/25 text-[#0071E3] focus:ring-[#0071E3]"
+                  className="rounded border-[#E7E5E2] dark:border-[#3A3733] accent-[#EA5A29] text-[#EA5A29] focus:ring-[#EA5A29]"
                 />
                 <span>Enable background auto-sync</span>
               </label>
-              <label className="inline-flex items-center gap-2 cursor-pointer text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+              <label className="inline-flex items-center gap-2 cursor-pointer text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                 <input
                   type="checkbox"
                   checked={autoCreateStatuses}
@@ -595,7 +595,7 @@ export function GoogleSheetAutoSyncPanel({
                     setAutoCreateStatuses(nextAuto);
                     handleSettingChange({ autoCreateStatuses: nextAuto });
                   }}
-                  className="rounded border-black/20 dark:border-white/25 text-[#0071E3] focus:ring-[#0071E3]"
+                  className="rounded border-[#E7E5E2] dark:border-[#3A3733] accent-[#EA5A29] text-[#EA5A29] focus:ring-[#EA5A29]"
                 />
                 <span>Auto-create new Status columns</span>
               </label>
@@ -603,9 +603,9 @@ export function GoogleSheetAutoSyncPanel({
           </div>
 
           {/* Last Sync Meta & Actions */}
-          <div className="p-3.5 rounded-xl bg-[#F5F5F7] dark:bg-[#2C2C2E]/60 border border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-3.5 rounded-xl bg-[#F8F7F5] dark:bg-[#282623] border border-[#E7E5E2] dark:border-[#3A3733] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5 min-w-0">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#191819] dark:text-[#F5F4F2]">
                 <span className="truncate">
                   {config.formTitle || config.spreadsheetTitle}
                 </span>
@@ -614,7 +614,7 @@ export function GoogleSheetAutoSyncPanel({
                     href={config.formUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0071E3] dark:text-[#2997FF] hover:underline inline-flex items-center gap-1 shrink-0 font-medium"
+                    className="text-[#EA5A29] hover:underline inline-flex items-center gap-1 shrink-0 font-medium"
                   >
                     <span>Open Form</span>
                     <ExternalLink className="w-3 h-3" />
@@ -625,14 +625,14 @@ export function GoogleSheetAutoSyncPanel({
                     href={config.spreadsheetUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0071E3] dark:text-[#2997FF] hover:underline inline-flex items-center gap-1 shrink-0 font-medium"
+                    className="text-[#EA5A29] hover:underline inline-flex items-center gap-1 shrink-0 font-medium"
                   >
                     <span>Open Sheet</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
               </div>
-              <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#6B6B6B] dark:text-[#A8A49E]">
                 <span className="inline-flex items-center gap-1">
                   <Clock className="w-3 h-3" />
                   {config.lastSyncedAt
@@ -664,7 +664,7 @@ export function GoogleSheetAutoSyncPanel({
                 type="button"
                 disabled={isSyncing}
                 onClick={() => void onSyncNow()}
-                className="h-9 px-3.5 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#1C1C1E] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-[#E8E8ED] dark:hover:bg-[#3A3A3C] disabled:opacity-50 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+                className="h-9 px-3.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-xs font-semibold text-[#191819] dark:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#2E2C29] disabled:opacity-50 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
                 <span>{isSyncing ? 'Syncing...' : 'Sync Now'}</span>
@@ -683,14 +683,14 @@ export function GoogleSheetAutoSyncPanel({
                       setConfirmingDisconnect(false);
                       setPanelSuccess('Disconnected linked Google Sheet.');
                     }}
-                    className="h-9 px-3 rounded-[10px] bg-[#D70015] dark:bg-[#FF453A] text-white text-xs font-medium whitespace-nowrap"
+                    className="h-9 px-3 rounded-[8px] bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold whitespace-nowrap transition-colors"
                   >
                     Confirm Unlink
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmingDisconnect(false)}
-                    className="h-9 px-2.5 text-xs text-[#6E6E73] dark:text-[#A1A1A6]"
+                    className="h-9 px-2.5 text-xs text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2]"
                   >
                     Cancel
                   </button>
@@ -699,7 +699,7 @@ export function GoogleSheetAutoSyncPanel({
                 <button
                   type="button"
                   onClick={() => setConfirmingDisconnect(true)}
-                  className="h-9 px-3 rounded-[10px] text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#D70015] dark:hover:text-[#FF453A] hover:bg-[#FF3B30]/10 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                  className="h-9 px-3 rounded-[8px] text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#DC2626] dark:hover:text-[#F87171] hover:bg-[#FEF2F2] dark:hover:bg-[#DC2626]/10 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                 >
                   <Unlink className="w-3.5 h-3.5" />
                   <span>Unlink</span>
@@ -711,21 +711,21 @@ export function GoogleSheetAutoSyncPanel({
       )}
 
       {onOpenShareResumes && (
-        <div className="pt-4 border-t border-black/[0.08] dark:border-white/[0.10] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="pt-4 border-t border-[#E7E5E2] dark:border-[#2E2C29] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-0.5">
-            <div className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <div className="text-xs font-semibold text-[#191819] dark:text-[#F5F4F2]">
               Candidate Resume Access
             </div>
-            <p className="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">
+            <p className="text-[11px] text-[#6B6B6B] dark:text-[#A8A49E]">
               Allow everyone in your portal to view uploaded Google Drive resumes without requesting Drive access.
             </p>
           </div>
           <button
             type="button"
             onClick={onOpenShareResumes}
-            className="h-9 px-3.5 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-[#2C2C2E] hover:bg-[#E8E8ED] dark:hover:bg-[#3A3A3C] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="h-9 px-3.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#282623] hover:bg-[#EEECE9] dark:hover:bg-[#2E2C29] text-xs font-semibold text-[#191819] dark:text-[#F5F4F2] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <Globe className="w-3.5 h-3.5 text-[#0071E3] dark:text-[#2997FF]" />
+            <Globe className="w-3.5 h-3.5 text-[#EA5A29]" />
             <span>Allow Everyone to View Resumes</span>
           </button>
         </div>

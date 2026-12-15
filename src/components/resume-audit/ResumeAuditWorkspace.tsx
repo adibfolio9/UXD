@@ -88,13 +88,13 @@ function formatBytes(bytes: number): string {
 function tierTextColor(tier: ReadinessTier): string {
   switch (tier) {
     case 'Highly Competitive':
-      return 'text-[#15803D] dark:text-[#30D158]';
+      return 'text-[#15803D] dark:text-[#4ADE80]';
     case 'Competitive':
-      return 'text-[#0071E3] dark:text-[#2997FF]';
+      return 'text-[#EA5A29]';
     case 'Developing':
-      return 'text-[#B45309] dark:text-[#FFD60A]';
+      return 'text-[#B45309] dark:text-[#FCD34D]';
     default:
-      return 'text-[#BE123C] dark:text-[#FF453A]';
+      return 'text-[#DC2626] dark:text-[#F87171]';
   }
 }
 
@@ -610,15 +610,15 @@ export function ResumeAuditWorkspace({
   }
 
   return (
-    <div className="h-full overflow-y-auto bg-[#F5F5F7] dark:bg-black">
+    <div className="h-full overflow-y-auto bg-[#F8F7F5] dark:bg-[#141312]">
       <div className="max-w-7xl mx-auto p-4 sm:p-6 space-y-6">
         {/* Header Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-display font-bold tracking-[-0.025em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <h1 className="text-[28px] sm:text-[30px] font-bold tracking-[-0.025em] leading-tight text-[#191819] dark:text-[#F5F4F2]">
               UXD Vault – AI Resume Audit &amp; Career Intelligence
             </h1>
-            <p className="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] mt-0.5">
+            <p className="text-[13px] text-[#6B6B6B] dark:text-[#A8A49E] mt-1">
               Upload any PDF resume for a weighted 100-point audit, career opportunity mapping, and downloadable 11-page report.
             </p>
           </div>
@@ -627,9 +627,9 @@ export function ResumeAuditWorkspace({
             <button
               type="button"
               onClick={() => setSettingsOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#1C1C1E] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E] transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-xs font-semibold text-[#191819] dark:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors cursor-pointer"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#6E6E73] dark:text-[#A1A1A6]" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#6B6B6B] dark:text-[#A8A49E]" />
               <span>Scoring &amp; Retention</span>
             </button>
 
@@ -637,7 +637,7 @@ export function ResumeAuditWorkspace({
               <button
                 type="button"
                 onClick={() => setMode('dashboard')}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#1C1C1E] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E] transition-colors"
+                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-xs font-semibold text-[#191819] dark:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span>Audit History</span>
@@ -646,7 +646,7 @@ export function ResumeAuditWorkspace({
               <button
                 type="button"
                 onClick={handleStartNewAudit}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-xs font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>New Resume Audit</span>
@@ -657,13 +657,13 @@ export function ResumeAuditWorkspace({
 
         {/* Configurable Readiness Thresholds & Retention Drawer */}
         {settingsOpen && (
-          <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] p-5 space-y-4">
+          <div className="rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                <h2 className="text-[15px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                   Configurable Readiness Thresholds &amp; Data Retention
                 </h2>
-                <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+                <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                   Scores evaluate resume quality and presentation clarity across seven dimensions totaling 100 points.
                 </p>
               </div>
@@ -673,7 +673,7 @@ export function ResumeAuditWorkspace({
                   setThresholds(DEFAULT_READINESS_THRESHOLDS);
                   setDefaultRetentionDays(90);
                 }}
-                className="text-xs font-medium text-[#0071E3] dark:text-[#2997FF] hover:underline"
+                className="text-xs font-semibold text-[#EA5A29] hover:underline"
               >
                 Reset to Defaults (85 / 70 / 50)
               </button>
@@ -681,7 +681,7 @@ export function ResumeAuditWorkspace({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               <label className="block space-y-1">
-                <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                   Highly Competitive Min (/100)
                 </span>
                 <input
@@ -697,12 +697,12 @@ export function ResumeAuditWorkspace({
                       })
                     )
                   }
-                  className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs font-mono text-[#1D1D1F] dark:text-[#F5F5F7]"
+                  className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs font-mono text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                 />
               </label>
 
               <label className="block space-y-1">
-                <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                   Competitive Min (/100)
                 </span>
                 <input
@@ -718,12 +718,12 @@ export function ResumeAuditWorkspace({
                       })
                     )
                   }
-                  className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs font-mono text-[#1D1D1F] dark:text-[#F5F5F7]"
+                  className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs font-mono text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                 />
               </label>
 
               <label className="block space-y-1">
-                <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                   Developing Min (/100)
                 </span>
                 <input
@@ -739,18 +739,18 @@ export function ResumeAuditWorkspace({
                       })
                     )
                   }
-                  className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs font-mono text-[#1D1D1F] dark:text-[#F5F5F7]"
+                  className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs font-mono text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                 />
               </label>
 
               <label className="block space-y-1">
-                <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                   Default Audit Retention
                 </span>
                 <select
                   value={String(defaultRetentionDays)}
                   onChange={(e) => setDefaultRetentionDays(Number(e.target.value))}
-                  className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                  className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                 >
                   <option value="30">30 days</option>
                   <option value="90">90 days</option>
@@ -767,71 +767,71 @@ export function ResumeAuditWorkspace({
           <>
             {/* KPI Metric Strip */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] p-5">
-                <div className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+              <div className="rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C] p-4">
+                <div className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                   Total Audits
                 </div>
-                <div className="text-2xl font-display font-bold text-[#1D1D1F] dark:text-[#F5F5F7] mt-1.5 font-mono tabular-nums">
+                <div className="text-2xl font-bold text-[#191819] dark:text-[#F5F4F2] mt-1.5 font-mono tabular-nums">
                   {dashboardMetrics.totalAudits}
                 </div>
-                <div className="text-xs text-[#86868B] mt-1">
+                <div className="text-xs text-[#A09E9B] mt-1">
                   Saved in cloud audit history
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] p-5">
-                <div className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+              <div className="rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C] p-4">
+                <div className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                   Average Resume Score
                 </div>
-                <div className="text-2xl font-display font-bold text-[#0071E3] dark:text-[#2997FF] mt-1.5 font-mono tabular-nums">
+                <div className="text-2xl font-bold text-[#EA5A29] mt-1.5 font-mono tabular-nums">
                   {dashboardMetrics.avgScore}
-                  <span className="text-sm font-normal text-[#86868B]">/100</span>
+                  <span className="text-sm font-normal text-[#A09E9B]">/100</span>
                 </div>
-                <div className="text-xs text-[#86868B] mt-1">
+                <div className="text-xs text-[#A09E9B] mt-1">
                   Weighted 7-dimension average
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] p-5">
-                <div className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+              <div className="rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C] p-4">
+                <div className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                   Highly Competitive Profiles
                 </div>
-                <div className="text-2xl font-display font-bold text-[#15803D] dark:text-[#30D158] mt-1.5 font-mono tabular-nums">
+                <div className="text-2xl font-bold text-[#15803D] dark:text-[#4ADE80] mt-1.5 font-mono tabular-nums">
                   {dashboardMetrics.highlyCompetitiveCount}
                 </div>
-                <div className="text-xs text-[#86868B] mt-1 font-mono tabular-nums">
+                <div className="text-xs text-[#A09E9B] mt-1 font-mono tabular-nums">
                   Score ≥ {thresholds.highlyCompetitiveMin}/100
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] p-5">
-                <div className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+              <div className="rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C] p-4">
+                <div className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                   11-Page PDFs Exported
                 </div>
-                <div className="text-2xl font-display font-bold text-[#1D1D1F] dark:text-[#F5F5F7] mt-1.5 font-mono tabular-nums">
+                <div className="text-2xl font-bold text-[#191819] dark:text-[#F5F4F2] mt-1.5 font-mono tabular-nums">
                   {dashboardMetrics.totalDownloads}
                 </div>
-                <div className="text-xs text-[#86868B] mt-1">
+                <div className="text-xs text-[#A09E9B] mt-1">
                   Tracked report downloads
                 </div>
               </div>
             </div>
 
             {/* Audit History Table Card */}
-            <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] overflow-hidden">
-              <div className="px-5 py-4 border-b border-black/[0.08] dark:border-white/[0.10] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C] overflow-hidden">
+              <div className="px-5 py-4 border-b border-[#E7E5E2] dark:border-[#2E2C29] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-sm font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <h2 className="text-[15px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                     Resume Audit History
                   </h2>
-                  <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+                  <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                     Open any generated audit to inspect all 11 report sections, preview the PDF, or regenerate.
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5">
                   <div className="relative w-full sm:w-56">
-                    <Search className="w-3.5 h-3.5 text-[#86868B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Search className="w-3.5 h-3.5 text-[#A09E9B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="search"
                       value={searchQuery}
@@ -840,7 +840,7 @@ export function ResumeAuditWorkspace({
                         setPage(1);
                       }}
                       placeholder="Search candidate, ID, role..."
-                      className="w-full h-9 pl-8 pr-3 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+                      className="w-full h-9 pl-8 pr-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] placeholder:text-[#A09E9B] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </div>
 
@@ -851,7 +851,7 @@ export function ResumeAuditWorkspace({
                       setPage(1);
                     }}
                     aria-label="Filter by readiness tier"
-                    className="h-9 px-3 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                    className="h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                   >
                     <option value="all">All Readiness Tiers</option>
                     <option value="Highly Competitive">Highly Competitive</option>
@@ -862,13 +862,13 @@ export function ResumeAuditWorkspace({
                     </option>
                   </select>
 
-                  <div className="inline-flex items-center gap-1.5 h-9 px-3 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs">
-                    <ArrowUpDown className="w-3.5 h-3.5 text-[#86868B]" />
+                  <div className="inline-flex items-center gap-1.5 h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs">
+                    <ArrowUpDown className="w-3.5 h-3.5 text-[#A09E9B]" />
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value as SortOption)}
                       aria-label="Sort audit history"
-                      className="bg-transparent text-xs text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none"
+                      className="bg-transparent text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none"
                     >
                       <option value="newest">Newest First</option>
                       <option value="score_desc">Highest Score</option>
@@ -881,13 +881,13 @@ export function ResumeAuditWorkspace({
 
               {filteredAudits.length === 0 ? (
                 <div className="p-10 text-center space-y-3">
-                  <FileCheck2 className="w-10 h-10 text-[#0071E3] dark:text-[#2997FF] mx-auto" />
-                  <div className="text-sm font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <FileCheck2 className="w-10 h-10 text-[#EA5A29] mx-auto" />
+                  <div className="text-[15px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                     {audits.length === 0
                       ? 'No Resume Audits Generated Yet'
                       : 'No Matching Audit Reports'}
                   </div>
-                  <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] max-w-md mx-auto">
+                  <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] max-w-md mx-auto">
                     {audits.length === 0
                       ? 'Upload a candidate PDF resume to run the 7-dimension scoring engine and generate your first branded 11-page UXD Vault report.'
                       : 'Try clearing your search query or switching the readiness tier filter.'}
@@ -896,7 +896,7 @@ export function ResumeAuditWorkspace({
                     <button
                       type="button"
                       onClick={handleStartNewAudit}
-                      className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-medium"
+                      className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold transition-colors cursor-pointer"
                     >
                       <UploadCloud className="w-3.5 h-3.5" />
                       <span>Upload First Resume PDF</span>
@@ -908,7 +908,7 @@ export function ResumeAuditWorkspace({
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="bg-[#FBFBFD] dark:bg-black/40 border-b border-black/[0.08] dark:border-white/[0.10] text-[11px] font-semibold uppercase tracking-wide text-[#6E6E73] dark:text-[#A1A1A6]">
+                        <tr className="bg-[#F8F7F5] dark:bg-[#282623] border-b border-[#E7E5E2] dark:border-[#2E2C29] text-[11px] font-medium uppercase tracking-wide text-[#6B6B6B] dark:text-[#A8A49E]">
                           <th className="py-3 px-5">Candidate</th>
                           <th className="py-3 px-4">Report ID</th>
                           <th className="py-3 px-4">Score</th>
@@ -917,7 +917,7 @@ export function ResumeAuditWorkspace({
                           <th className="py-3 px-5 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.08] text-xs">
+                      <tbody className="divide-y divide-[#E7E5E2] dark:divide-[#2E2C29] text-xs">
                         {paginatedAudits.map((audit) => {
                           const effectiveTier = classifyReadinessTier(
                             audit.overallScore,
@@ -928,7 +928,7 @@ export function ResumeAuditWorkspace({
                           return (
                             <tr
                               key={audit.id}
-                              className="hover:bg-black/[0.02] dark:hover:bg-white/[0.025] transition-colors"
+                              className="hover:bg-[#FAF9F7] dark:hover:bg-[#282623]/60 transition-colors"
                             >
                               <td className="py-3.5 px-5">
                                 <button
@@ -939,25 +939,25 @@ export function ResumeAuditWorkspace({
                                   }}
                                   className="text-left group"
                                 >
-                                  <div className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] group-hover:text-[#0071E3] dark:group-hover:text-[#2997FF] transition-colors">
+                                  <div className="font-semibold text-[#191819] dark:text-[#F5F4F2] group-hover:text-[#EA5A29] transition-colors">
                                     {audit.candidateName}
                                   </div>
-                                  <div className="text-[11px] text-[#6E6E73] dark:text-[#A1A1A6] truncate max-w-[260px]">
+                                  <div className="text-[11px] text-[#6B6B6B] dark:text-[#A8A49E] truncate max-w-[260px]">
                                     {audit.resolvedTargetRole} · {audit.fileName}
                                   </div>
                                 </button>
                               </td>
-                              <td className="py-3.5 px-4 font-mono text-[11px] text-[#6E6E73] dark:text-[#A1A1A6] whitespace-nowrap tabular-nums">
+                              <td className="py-3.5 px-4 font-mono text-[11px] text-[#6B6B6B] dark:text-[#A8A49E] whitespace-nowrap tabular-nums">
                                 {audit.reportId}
                               </td>
-                              <td className="py-3.5 px-4 font-mono font-bold text-[#1D1D1F] dark:text-[#F5F5F7] whitespace-nowrap tabular-nums">
+                              <td className="py-3.5 px-4 font-mono font-bold text-[#191819] dark:text-[#F5F4F2] whitespace-nowrap tabular-nums">
                                 {audit.overallScore}
-                                <span className="text-[#86868B] font-normal">/100</span>
+                                <span className="text-[#A09E9B] font-normal">/100</span>
                               </td>
                               <td className={`py-3.5 px-4 font-semibold whitespace-nowrap ${tierTextColor(effectiveTier)}`}>
                                 {effectiveTier}
                               </td>
-                              <td className="py-3.5 px-4 text-[#6E6E73] dark:text-[#A1A1A6] whitespace-nowrap font-mono text-[11px] tabular-nums">
+                              <td className="py-3.5 px-4 text-[#6B6B6B] dark:text-[#A8A49E] whitespace-nowrap font-mono text-[11px] tabular-nums">
                                 {formatShortDate(audit.createdAt)}
                               </td>
                               <td className="py-3.5 px-5 text-right whitespace-nowrap">
@@ -968,7 +968,7 @@ export function ResumeAuditWorkspace({
                                       setSelectedAuditId(audit.id);
                                       setMode('viewing_report');
                                     }}
-                                    className="h-8 px-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.12] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E] transition-colors"
+                                    className="h-8 px-2.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] text-xs font-medium text-[#191819] dark:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors"
                                   >
                                     View
                                   </button>
@@ -977,7 +977,7 @@ export function ResumeAuditWorkspace({
                                     onClick={() => setPdfPreviewAudit(audit)}
                                     title="Preview 11-Page PDF"
                                     aria-label={`Preview PDF for ${audit.candidateName}`}
-                                    className="h-8 w-8 rounded-lg inline-flex items-center justify-center text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#0071E3] dark:hover:text-[#2997FF] hover:bg-black/[0.04] dark:hover:bg-white/[0.08] transition-colors"
+                                    className="h-8 w-8 rounded-[8px] inline-flex items-center justify-center text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#EA5A29] hover:bg-[#FFF0E9] dark:hover:bg-[#EA5A29]/15 transition-colors"
                                   >
                                     <Eye className="w-3.5 h-3.5" />
                                   </button>
@@ -986,7 +986,7 @@ export function ResumeAuditWorkspace({
                                     onClick={() => void handleDownloadPdfAction(audit)}
                                     title="Download 11-Page PDF"
                                     aria-label={`Download PDF for ${audit.candidateName}`}
-                                    className="h-8 w-8 rounded-lg inline-flex items-center justify-center text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#0071E3] dark:hover:text-[#2997FF] hover:bg-black/[0.04] dark:hover:bg-white/[0.08] transition-colors"
+                                    className="h-8 w-8 rounded-[8px] inline-flex items-center justify-center text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#EA5A29] hover:bg-[#FFF0E9] dark:hover:bg-[#EA5A29]/15 transition-colors"
                                   >
                                     <Download className="w-3.5 h-3.5" />
                                   </button>
@@ -995,7 +995,7 @@ export function ResumeAuditWorkspace({
                                     onClick={() => handleOpenRegenerate(audit)}
                                     title="Edit profile & regenerate"
                                     aria-label={`Regenerate audit for ${audit.candidateName}`}
-                                    className="h-8 w-8 rounded-lg inline-flex items-center justify-center text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.08] transition-colors"
+                                    className="h-8 w-8 rounded-[8px] inline-flex items-center justify-center text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors"
                                   >
                                     <RefreshCw className="w-3.5 h-3.5" />
                                   </button>
@@ -1008,14 +1008,14 @@ export function ResumeAuditWorkspace({
                                           void onDeleteAudit(audit.id);
                                           setConfirmDeleteId(null);
                                         }}
-                                        className="h-8 px-2.5 rounded-lg bg-[#D70015] text-white text-[11px] font-medium"
+                                        className="h-8 px-2.5 rounded-[8px] bg-[#DC2626] hover:bg-[#B91C1C] text-white text-[11px] font-semibold transition-colors"
                                       >
                                         Confirm
                                       </button>
                                       <button
                                         type="button"
                                         onClick={() => setConfirmDeleteId(null)}
-                                        className="h-8 px-2 rounded-lg text-[11px] text-[#6E6E73] hover:text-[#1D1D1F]"
+                                        className="h-8 px-2 rounded-[8px] text-[11px] text-[#6B6B6B] hover:text-[#191819] dark:text-[#A8A49E] dark:hover:text-[#F5F4F2]"
                                       >
                                         Cancel
                                       </button>
@@ -1026,7 +1026,7 @@ export function ResumeAuditWorkspace({
                                       onClick={() => setConfirmDeleteId(audit.id)}
                                       title="Delete audit"
                                       aria-label={`Delete audit for ${audit.candidateName}`}
-                                      className="h-8 w-8 rounded-lg inline-flex items-center justify-center text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#D70015] dark:hover:text-[#FF453A] hover:bg-[#FF3B30]/10 transition-colors"
+                                      className="h-8 w-8 rounded-[8px] inline-flex items-center justify-center text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#DC2626] dark:hover:text-[#F87171] hover:bg-[#FEF2F2] dark:hover:bg-[#DC2626]/10 transition-colors"
                                     >
                                       <Trash2 className="w-3.5 h-3.5" />
                                     </button>
@@ -1041,7 +1041,7 @@ export function ResumeAuditWorkspace({
                   </div>
 
                   {/* Pagination Footer */}
-                  <div className="px-5 py-3 border-t border-black/[0.08] dark:border-white/[0.10] flex flex-wrap items-center justify-between gap-3 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+                  <div className="px-5 py-3 border-t border-[#E7E5E2] dark:border-[#2E2C29] flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                     <span className="font-mono tabular-nums">
                       Showing {(safePage - 1) * PAGE_SIZE + 1}–
                       {Math.min(safePage * PAGE_SIZE, filteredAudits.length)} of{' '}
@@ -1053,7 +1053,7 @@ export function ResumeAuditWorkspace({
                         type="button"
                         disabled={safePage <= 1}
                         onClick={() => setPage((p) => Math.max(1, p - 1))}
-                        className="h-8 px-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.14] disabled:opacity-40 inline-flex items-center gap-1"
+                        className="h-8 px-2.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] disabled:opacity-40 inline-flex items-center gap-1 hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors"
                       >
                         <ChevronLeft className="w-3.5 h-3.5" />
                         <span>Prev</span>
@@ -1065,7 +1065,7 @@ export function ResumeAuditWorkspace({
                         type="button"
                         disabled={safePage >= totalPages}
                         onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                        className="h-8 px-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.14] disabled:opacity-40 inline-flex items-center gap-1"
+                        className="h-8 px-2.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] disabled:opacity-40 inline-flex items-center gap-1 hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors"
                       >
                         <span>Next</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -1080,14 +1080,14 @@ export function ResumeAuditWorkspace({
           /* NEW AUDIT / EXTRACTION REVIEW & GENERATION WORKFLOW */
           <div className="space-y-5">
             {/* Processing Status Stepper */}
-            <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] p-4 sm:p-5">
+            <div className="rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C] p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div className="text-xs font-semibold uppercase tracking-wide text-[#6E6E73] dark:text-[#A1A1A6]">
+                <div className="text-xs font-semibold uppercase tracking-wide text-[#6B6B6B] dark:text-[#A8A49E]">
                   {regeneratingAudit
                     ? `Regenerating Report · ${regeneratingAudit.reportId}`
                     : 'Audit Processing Status'}
                 </div>
-                <span className="text-xs font-mono font-semibold text-[#0071E3] dark:text-[#2997FF] uppercase">
+                <span className="text-xs font-mono font-semibold text-[#EA5A29] uppercase">
                   {processingStatus === 'idle' ? 'Ready for PDF upload' : processingStatus.replace('_', ' ')}
                 </span>
               </div>
@@ -1110,12 +1110,12 @@ export function ResumeAuditWorkspace({
                   return (
                     <div
                       key={st.key}
-                      className={`rounded-xl border px-3 py-2 flex items-center gap-2 text-xs ${
+                      className={`rounded-lg border px-3 py-2 flex items-center gap-2 text-xs ${
                         isActive
-                          ? 'border-[#0071E3] dark:border-[#0A84FF] bg-[#0071E3]/[0.06] dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#2997FF] font-semibold'
+                          ? 'border-[#EA5A29] bg-[#FFF0E9] dark:bg-[#EA5A29]/15 text-[#EA5A29] font-semibold'
                           : isDone
-                            ? 'border-[#15803D]/30 bg-[#ECFDF5]/60 dark:bg-[#30D158]/10 text-[#15803D] dark:text-[#30D158]'
-                            : 'border-black/[0.06] dark:border-white/[0.08] text-[#86868B]'
+                            ? 'border-[#15803D]/25 bg-[#ECFDF5] dark:bg-[#4ADE80]/10 text-[#15803D] dark:text-[#4ADE80]'
+                            : 'border-[#E7E5E2] dark:border-[#2E2C29] text-[#A09E9B]'
                       }`}
                     >
                       {isDone ? (
@@ -1132,7 +1132,7 @@ export function ResumeAuditWorkspace({
               </div>
 
               {workflowError && (
-                <div className="mt-3 rounded-xl border border-[#D70015]/25 bg-[#FFF1F2] dark:bg-[#FF453A]/10 px-4 py-3 flex items-start gap-2.5 text-xs text-[#D70015] dark:text-[#FF453A]">
+                <div className="mt-3 rounded-lg border border-[#DC2626]/20 bg-[#FEF2F2] dark:bg-[#DC2626]/10 px-4 py-3 flex items-start gap-2.5 text-xs text-[#DC2626] dark:text-[#F87171]">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{workflowError}</span>
                 </div>
@@ -1142,13 +1142,13 @@ export function ResumeAuditWorkspace({
             {/* Step 1: Upload PDF + Optional Targets */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
               {/* PDF Dropzone & Local Preview */}
-              <div className="lg:col-span-7 rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] p-5 space-y-4">
+              <div className="lg:col-span-7 rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C] p-5 space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-sm font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    <h2 className="text-[15px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                       1. Upload Resume PDF
                     </h2>
-                    <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                       Supports text-based and scanned image PDFs (OCR enabled) up to 15 MB.
                     </p>
                   </div>
@@ -1156,9 +1156,9 @@ export function ResumeAuditWorkspace({
                     <button
                       type="button"
                       onClick={() => setShowLocalPdfPreview((v) => !v)}
-                      className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E]"
+                      className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] text-xs font-semibold text-[#191819] dark:text-[#F5F4F2] hover:bg-[#F8F7F5] dark:hover:bg-[#282623] transition-colors"
                     >
-                      <Eye className="w-3.5 h-3.5 text-[#0071E3]" />
+                      <Eye className="w-3.5 h-3.5 text-[#EA5A29]" />
                       <span>{showLocalPdfPreview ? 'Hide Preview' : 'Preview PDF'}</span>
                     </button>
                   )}
@@ -1181,8 +1181,8 @@ export function ResumeAuditWorkspace({
                   }}
                   className={`rounded-xl border-2 border-dashed p-6 text-center cursor-pointer transition-colors ${
                     isDragOverZone
-                      ? 'border-[#0071E3] dark:border-[#0A84FF] bg-[#0071E3]/[0.06] dark:bg-[#0A84FF]/15'
-                      : 'border-black/[0.14] dark:border-white/[0.18] hover:border-[#0071E3] dark:hover:border-[#0A84FF] bg-[#FBFBFD] dark:bg-black/40'
+                      ? 'border-[#EA5A29] bg-[#FFF0E9] dark:bg-[#EA5A29]/15'
+                      : 'border-[#E7E5E2] dark:border-[#3A3733] hover:border-[#EA5A29] bg-[#F8F7F5] dark:bg-[#141312]'
                   }`}
                 >
                   <input
@@ -1192,13 +1192,13 @@ export function ResumeAuditWorkspace({
                     onChange={handleFileInputChange}
                     className="hidden"
                   />
-                  <UploadCloud className="w-8 h-8 text-[#0071E3] dark:text-[#2997FF] mx-auto" />
-                  <div className="text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7] mt-2">
+                  <UploadCloud className="w-8 h-8 text-[#EA5A29] mx-auto" />
+                  <div className="text-sm font-medium text-[#191819] dark:text-[#F5F4F2] mt-2">
                     {pdfMeta.fileName
                       ? `Selected: ${pdfMeta.fileName}`
                       : 'Drag and drop resume PDF here, or click to browse'}
                   </div>
-                  <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-1 font-mono tabular-nums">
+                  <div className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] mt-1 font-mono tabular-nums">
                     {pdfMeta.fileName
                       ? `${formatBytes(pdfMeta.byteLength)} · ${pdfMeta.pageCount} ${
                           pdfMeta.pageCount === 1 ? 'page' : 'pages'
@@ -1207,9 +1207,9 @@ export function ResumeAuditWorkspace({
                   </div>
 
                   {uploadProgressPct > 0 && uploadProgressPct <= 100 && (
-                    <div className="max-w-xs mx-auto mt-3 h-1.5 rounded-full bg-black/[0.08] dark:bg-white/[0.12] overflow-hidden">
+                    <div className="max-w-xs mx-auto mt-3 h-1.5 rounded-full bg-[#EEECE9] dark:bg-[#2E2C29] overflow-hidden">
                       <div
-                        className="h-full bg-[#0071E3] dark:bg-[#0A84FF] transition-all duration-300"
+                        className="h-full bg-[#EA5A29] transition-all duration-300"
                         style={{ width: `${uploadProgressPct}%` }}
                       />
                     </div>
@@ -1217,7 +1217,7 @@ export function ResumeAuditWorkspace({
                 </div>
 
                 {showLocalPdfPreview && selectedPdfPreviewUrl && (
-                  <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.10] overflow-hidden h-80 bg-white">
+                  <div className="rounded-lg border border-[#E7E5E2] dark:border-[#2E2C29] overflow-hidden h-80 bg-white">
                     <iframe
                       src={selectedPdfPreviewUrl}
                       title="Uploaded Resume PDF Preview"
@@ -1227,7 +1227,7 @@ export function ResumeAuditWorkspace({
                 )}
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <span className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+                  <span className="text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                     {regeneratingAudit && !selectedFile
                       ? 'Using confirmed profile from existing audit (upload a new PDF only if replacing the document).'
                       : 'Next: extract resume details so you can verify accuracy before generating your 11-page report.'}
@@ -1241,7 +1241,7 @@ export function ResumeAuditWorkspace({
                       processingStatus === 'generating_report'
                     }
                     onClick={() => void handleRunExtraction()}
-                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] disabled:opacity-50 text-white text-xs font-medium transition-colors"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] disabled:opacity-50 text-white text-[13px] font-semibold transition-colors"
                   >
                     {processingStatus === 'processing' ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1256,18 +1256,18 @@ export function ResumeAuditWorkspace({
               </div>
 
               {/* Optional Target Inputs */}
-              <div className="lg:col-span-5 rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] p-5 space-y-3.5">
+              <div className="lg:col-span-5 rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C] p-5 space-y-3.5">
                 <div>
-                  <h2 className="text-sm font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <h2 className="text-[15px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                     2. Optional Target Positioning
                   </h2>
-                  <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+                  <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E]">
                     Leave Target Role blank if you want the AI consultant to recommend the most suitable positioning from the resume.
                   </p>
                 </div>
 
                 <label className="block space-y-1">
-                  <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                  <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                     Target Job Role (Optional)
                   </span>
                   <input
@@ -1277,13 +1277,13 @@ export function ResumeAuditWorkspace({
                       setTargets((prev) => ({ ...prev, targetRole: e.target.value }))
                     }
                     placeholder="e.g. Product Designer, UX Researcher, Frontend Engineer"
-                    className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                    className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                   />
                 </label>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Target Industry (Optional)
                     </span>
                     <input
@@ -1293,12 +1293,12 @@ export function ResumeAuditWorkspace({
                         setTargets((prev) => ({ ...prev, targetIndustry: e.target.value }))
                       }
                       placeholder="e.g. B2B SaaS, Fintech, AI"
-                      className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
 
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Experience Level (Optional)
                     </span>
                     <select
@@ -1309,7 +1309,7 @@ export function ResumeAuditWorkspace({
                           targetExperienceLevel: e.target.value as ExperienceLevelOption,
                         }))
                       }
-                      className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     >
                       {EXPERIENCE_LEVEL_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -1322,7 +1322,7 @@ export function ResumeAuditWorkspace({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Target Country / Market (Optional)
                     </span>
                     <input
@@ -1332,12 +1332,12 @@ export function ResumeAuditWorkspace({
                         setTargets((prev) => ({ ...prev, targetCountry: e.target.value }))
                       }
                       placeholder="e.g. India, United States, UK, Remote"
-                      className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
 
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Portfolio URL Override (Optional)
                     </span>
                     <input
@@ -1347,7 +1347,7 @@ export function ResumeAuditWorkspace({
                         setTargets((prev) => ({ ...prev, portfolioUrl: e.target.value }))
                       }
                       placeholder="https://..."
-                      className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                 </div>
@@ -1356,16 +1356,16 @@ export function ResumeAuditWorkspace({
 
             {/* Step 3: Review & Confirm All 20 Extracted Resume Fields */}
             {extractedProfile && (
-              <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] p-5 sm:p-6 space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-black/[0.08] dark:border-white/[0.10]">
+              <div className="rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C] p-5 sm:p-6 space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E7E5E2] dark:border-[#2E2C29]">
                   <div>
                     <div className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#15803D] dark:text-[#30D158]" />
-                      <h2 className="text-base font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      <CheckCircle2 className="w-4 h-4 text-[#15803D] dark:text-[#4ADE80]" />
+                      <h2 className="text-[16px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
                         3. Confirm or Correct Extracted Resume Details
                       </h2>
                     </div>
-                    <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-0.5 font-mono">
+                    <p className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] mt-0.5 font-mono">
                       Mode: {extractedProfile.extractionNotes?.isScannedPdf ? 'OCR (Scanned PDF)' : 'Direct PDF Text'} · Confidence: {extractedProfile.extractionNotes?.extractionConfidence || 'High'} · Detected: {extractedProfile.inferredExperienceLevel} ({extractedProfile.inferredProfession})
                     </p>
                   </div>
@@ -1378,7 +1378,7 @@ export function ResumeAuditWorkspace({
                       processingStatus === 'processing'
                     }
                     onClick={() => void handleGenerateAuditReport()}
-                    className="inline-flex items-center gap-2 h-10 px-5 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] disabled:opacity-50 text-white text-xs font-semibold transition-colors shrink-0"
+                    className="inline-flex items-center gap-2 h-10 px-5 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] disabled:opacity-50 text-white text-[13px] font-semibold transition-colors shrink-0"
                   >
                     {processingStatus === 'analysing' ||
                     processingStatus === 'generating_report' ? (
@@ -1399,7 +1399,7 @@ export function ResumeAuditWorkspace({
                 </div>
 
                 {extractedProfile.extractionNotes?.limitations?.length > 0 && (
-                  <div className="rounded-xl border border-[#B45309]/25 bg-[#FFFBEB]/70 dark:bg-[#FFD60A]/10 px-4 py-2.5 text-xs text-[#B45309] dark:text-[#FFD60A]">
+                  <div className="rounded-lg border border-[#B45309]/25 bg-[#FFFBEB] dark:bg-[#F59E0B]/10 px-4 py-2.5 text-xs text-[#B45309] dark:text-[#FCD34D]">
                     <strong>Extraction Notes:</strong>{' '}
                     {extractedProfile.extractionNotes.limitations.join(' · ')}
                   </div>
@@ -1408,84 +1408,84 @@ export function ResumeAuditWorkspace({
                 {/* Core Contact & Positioning Fields */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Full Name
                     </span>
                     <input
                       type="text"
                       value={extractedProfile.fullName}
                       onChange={(e) => updateProfileField('fullName', e.target.value)}
-                      className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Email
                     </span>
                     <input
                       type="text"
                       value={extractedProfile.email}
                       onChange={(e) => updateProfileField('email', e.target.value)}
-                      className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Phone Number
                     </span>
                     <input
                       type="text"
                       value={extractedProfile.phoneNumber}
                       onChange={(e) => updateProfileField('phoneNumber', e.target.value)}
-                      className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Location
                     </span>
                     <input
                       type="text"
                       value={extractedProfile.location}
                       onChange={(e) => updateProfileField('location', e.target.value)}
-                      className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       LinkedIn Profile
                     </span>
                     <input
                       type="text"
                       value={extractedProfile.linkedinProfile}
                       onChange={(e) => updateProfileField('linkedinProfile', e.target.value)}
-                      className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Portfolio URL
                     </span>
                     <input
                       type="text"
                       value={extractedProfile.portfolioUrl}
                       onChange={(e) => updateProfileField('portfolioUrl', e.target.value)}
-                      className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Total Experience
                     </span>
                     <input
                       type="text"
                       value={extractedProfile.totalExperience}
                       onChange={(e) => updateProfileField('totalExperience', e.target.value)}
-                      className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Professional Headline
                     </span>
                     <input
@@ -1494,27 +1494,27 @@ export function ResumeAuditWorkspace({
                       onChange={(e) =>
                         updateProfileField('professionalHeadline', e.target.value)
                       }
-                      className="w-full h-9 px-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full h-9 px-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                 </div>
 
                 <label className="block space-y-1">
-                  <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                  <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                     Professional Summary
                   </span>
                   <textarea
                     rows={2}
                     value={extractedProfile.professionalSummary}
                     onChange={(e) => updateProfileField('professionalSummary', e.target.value)}
-                    className="w-full p-3 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                    className="w-full p-3 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                   />
                 </label>
 
                 {/* Lists Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Previous Companies
                     </span>
                     <textarea
@@ -1523,11 +1523,11 @@ export function ResumeAuditWorkspace({
                       onChange={(e) =>
                         updateProfileField('previousCompanies', linesToList(e.target.value))
                       }
-                      className="w-full p-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full p-2.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Job Titles
                     </span>
                     <textarea
@@ -1536,11 +1536,11 @@ export function ResumeAuditWorkspace({
                       onChange={(e) =>
                         updateProfileField('jobTitles', linesToList(e.target.value))
                       }
-                      className="w-full p-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full p-2.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Skills
                     </span>
                     <textarea
@@ -1549,11 +1549,11 @@ export function ResumeAuditWorkspace({
                       onChange={(e) =>
                         updateProfileField('skills', linesToList(e.target.value))
                       }
-                      className="w-full p-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full p-2.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Tools &amp; Technologies
                     </span>
                     <textarea
@@ -1562,11 +1562,11 @@ export function ResumeAuditWorkspace({
                       onChange={(e) =>
                         updateProfileField('toolsAndTechnologies', linesToList(e.target.value))
                       }
-                      className="w-full p-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full p-2.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Responsibilities
                     </span>
                     <textarea
@@ -1575,11 +1575,11 @@ export function ResumeAuditWorkspace({
                       onChange={(e) =>
                         updateProfileField('responsibilities', linesToList(e.target.value))
                       }
-                      className="w-full p-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full p-2.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Certifications
                     </span>
                     <textarea
@@ -1588,11 +1588,11 @@ export function ResumeAuditWorkspace({
                       onChange={(e) =>
                         updateProfileField('certifications', linesToList(e.target.value))
                       }
-                      className="w-full p-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full p-2.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Achievements
                     </span>
                     <textarea
@@ -1601,11 +1601,11 @@ export function ResumeAuditWorkspace({
                       onChange={(e) =>
                         updateProfileField('achievements', linesToList(e.target.value))
                       }
-                      className="w-full p-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full p-2.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]">
                       Measurable Results Found
                     </span>
                     <textarea
@@ -1614,16 +1614,16 @@ export function ResumeAuditWorkspace({
                       onChange={(e) =>
                         updateProfileField('measurableResults', linesToList(e.target.value))
                       }
-                      className="w-full p-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.14] bg-[#F5F5F7] dark:bg-black text-xs text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      className="w-full p-2.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#141312] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]/30 focus:border-[#EA5A29]"
                     />
                   </label>
                 </div>
 
                 {/* Structured Employment, Projects & Education */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-1">
-                  <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.10] p-3.5 space-y-2.5">
+                  <div className="rounded-lg border border-[#E7E5E2] dark:border-[#2E2C29] p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      <span className="text-xs font-semibold text-[#191819] dark:text-[#F5F4F2]">
                         Employment History ({extractedProfile.employmentHistory.length})
                       </span>
                       <button
@@ -1634,7 +1634,7 @@ export function ResumeAuditWorkspace({
                             { role: '', company: '', duration: '', location: '', highlights: [] },
                           ])
                         }
-                        className="text-xs font-medium text-[#0071E3] hover:underline"
+                        className="text-xs font-semibold text-[#EA5A29] hover:underline"
                       >
                         + Add Role
                       </button>
@@ -1643,14 +1643,14 @@ export function ResumeAuditWorkspace({
                       {extractedProfile.employmentHistory.map((emp, idx) => (
                         <div
                           key={idx}
-                          className="rounded-lg bg-[#F5F5F7] dark:bg-black p-2.5 space-y-1.5"
+                          className="rounded-lg bg-[#F8F7F5] dark:bg-[#282623] p-2.5 space-y-1.5"
                         >
                           <input
                             type="text"
                             placeholder="Job Title"
                             value={emp.role}
                             onChange={(e) => updateEmploymentEntry(idx, { role: e.target.value })}
-                            className="w-full h-8 px-2.5 rounded border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] text-xs"
+                            className="w-full h-8 px-2.5 rounded-[6px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:border-[#EA5A29]"
                           />
                           <div className="grid grid-cols-2 gap-1.5">
                             <input
@@ -1660,7 +1660,7 @@ export function ResumeAuditWorkspace({
                               onChange={(e) =>
                                 updateEmploymentEntry(idx, { company: e.target.value })
                               }
-                              className="h-8 px-2.5 rounded border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] text-xs"
+                              className="h-8 px-2.5 rounded-[6px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:border-[#EA5A29]"
                             />
                             <input
                               type="text"
@@ -1669,7 +1669,7 @@ export function ResumeAuditWorkspace({
                               onChange={(e) =>
                                 updateEmploymentEntry(idx, { duration: e.target.value })
                               }
-                              className="h-8 px-2.5 rounded border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] text-xs"
+                              className="h-8 px-2.5 rounded-[6px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:border-[#EA5A29]"
                             />
                           </div>
                           <textarea
@@ -1684,16 +1684,16 @@ export function ResumeAuditWorkspace({
                                   .filter(Boolean),
                               })
                             }
-                            className="w-full p-2 rounded border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] text-[11px]"
+                            className="w-full p-2 rounded-[6px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-[11px] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:border-[#EA5A29]"
                           />
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.10] p-3.5 space-y-2.5">
+                  <div className="rounded-lg border border-[#E7E5E2] dark:border-[#2E2C29] p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      <span className="text-xs font-semibold text-[#191819] dark:text-[#F5F4F2]">
                         Projects ({extractedProfile.projects.length})
                       </span>
                       <button
@@ -1704,7 +1704,7 @@ export function ResumeAuditWorkspace({
                             { title: '', role: '', duration: '', summary: '', outcomes: [] },
                           ])
                         }
-                        className="text-xs font-medium text-[#0071E3] hover:underline"
+                        className="text-xs font-semibold text-[#EA5A29] hover:underline"
                       >
                         + Add Project
                       </button>
@@ -1713,30 +1713,30 @@ export function ResumeAuditWorkspace({
                       {extractedProfile.projects.map((proj, idx) => (
                         <div
                           key={idx}
-                          className="rounded-lg bg-[#F5F5F7] dark:bg-black p-2.5 space-y-1.5"
+                          className="rounded-lg bg-[#F8F7F5] dark:bg-[#282623] p-2.5 space-y-1.5"
                         >
                           <input
                             type="text"
                             placeholder="Project Title"
                             value={proj.title}
                             onChange={(e) => updateProjectEntry(idx, { title: e.target.value })}
-                            className="w-full h-8 px-2.5 rounded border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] text-xs"
+                            className="w-full h-8 px-2.5 rounded-[6px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:border-[#EA5A29]"
                           />
                           <textarea
                             rows={2}
                             placeholder="Summary"
                             value={proj.summary}
                             onChange={(e) => updateProjectEntry(idx, { summary: e.target.value })}
-                            className="w-full p-2 rounded border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] text-[11px]"
+                            className="w-full p-2 rounded-[6px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-[11px] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:border-[#EA5A29]"
                           />
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.10] p-3.5 space-y-2.5">
+                  <div className="rounded-lg border border-[#E7E5E2] dark:border-[#2E2C29] p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      <span className="text-xs font-semibold text-[#191819] dark:text-[#F5F4F2]">
                         Educational Qualifications ({extractedProfile.educationalQualifications.length})
                       </span>
                       <button
@@ -1747,7 +1747,7 @@ export function ResumeAuditWorkspace({
                             { degree: '', institution: '', year: '', details: '' },
                           ])
                         }
-                        className="text-xs font-medium text-[#0071E3] hover:underline"
+                        className="text-xs font-semibold text-[#EA5A29] hover:underline"
                       >
                         + Add Degree
                       </button>
@@ -1756,14 +1756,14 @@ export function ResumeAuditWorkspace({
                       {extractedProfile.educationalQualifications.map((edu, idx) => (
                         <div
                           key={idx}
-                          className="rounded-lg bg-[#F5F5F7] dark:bg-black p-2.5 space-y-1.5"
+                          className="rounded-lg bg-[#F8F7F5] dark:bg-[#282623] p-2.5 space-y-1.5"
                         >
                           <input
                             type="text"
                             placeholder="Degree / Program"
                             value={edu.degree}
                             onChange={(e) => updateEducationEntry(idx, { degree: e.target.value })}
-                            className="w-full h-8 px-2.5 rounded border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] text-xs"
+                            className="w-full h-8 px-2.5 rounded-[6px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:border-[#EA5A29]"
                           />
                           <div className="grid grid-cols-2 gap-1.5">
                             <input
@@ -1773,14 +1773,14 @@ export function ResumeAuditWorkspace({
                               onChange={(e) =>
                                 updateEducationEntry(idx, { institution: e.target.value })
                               }
-                              className="h-8 px-2.5 rounded border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] text-xs"
+                              className="h-8 px-2.5 rounded-[6px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:border-[#EA5A29]"
                             />
                             <input
                               type="text"
                               placeholder="Year"
                               value={edu.year}
                               onChange={(e) => updateEducationEntry(idx, { year: e.target.value })}
-                              className="h-8 px-2.5 rounded border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] text-xs"
+                              className="h-8 px-2.5 rounded-[6px] border border-[#E7E5E2] dark:border-[#3A3733] bg-white dark:bg-[#1F1E1C] text-xs text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:border-[#EA5A29]"
                             />
                           </div>
                         </div>

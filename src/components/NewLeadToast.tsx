@@ -34,10 +34,10 @@ export function NewLeadToast({
       aria-live="polite"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="fixed bottom-5 right-5 z-40 w-[min(92vw,376px)] rounded-2xl border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#1C1C1E] p-4 shadow-[0_16px_40px_rgba(0,0,0,0.14)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.55)]"
+      className="fixed bottom-5 right-5 z-40 w-[min(92vw,376px)] rounded-xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C] p-4 shadow-[0_8px_24px_rgba(25,24,25,0.08)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)]"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#0071E3] dark:text-[#2997FF]">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#EA5A29]">
           <Bell className="w-3.5 h-3.5 shrink-0" />
           <span>
             {queueCount > 1 ? `New Lead Received (+${queueCount - 1} more)` : 'New Lead Received'}
@@ -47,7 +47,7 @@ export function NewLeadToast({
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss notification"
-          className="p-1 -m-1 rounded-md text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
+          className="p-1 -m-1 rounded-md text-[#A09E9B] hover:text-[#191819] dark:hover:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#282623]"
         >
           <X className="w-3.5 h-3.5" />
         </button>
@@ -56,10 +56,10 @@ export function NewLeadToast({
       <div className="mt-3 flex items-center gap-3">
         <CandidateAvatar name={notification.candidateName} size="md" />
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] truncate">
+          <div className="text-sm font-semibold text-[#191819] dark:text-[#F5F4F2] truncate">
             {notification.candidateName}
           </div>
-          <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] truncate">
+          <div className="text-xs text-[#6B6B6B] dark:text-[#A8A49E] truncate">
             {notification.candidateCode}
             {notification.experience ? ` · ${notification.experience}` : ''}
             {notification.designedAiProduct ? ` · AI: ${notification.designedAiProduct}` : ''}
@@ -67,18 +67,18 @@ export function NewLeadToast({
         </div>
       </div>
 
-      <div className="mt-3 pt-3 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-end gap-2">
+      <div className="mt-3 pt-3 border-t border-[#E7E5E2] dark:border-[#2E2C29] flex items-center justify-end gap-2">
         <button
           type="button"
           onClick={onDismiss}
-          className="h-8 px-3 rounded-lg text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E] transition-colors whitespace-nowrap"
+          className="h-8 px-3 rounded-[8px] text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors whitespace-nowrap"
         >
           Dismiss
         </button>
         <button
           type="button"
           onClick={() => onViewLead(notification.candidateId, notification.id)}
-          className="h-8 px-3 rounded-lg bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+          className="h-8 px-3 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
         >
           <span>View Lead</span>
           <ArrowRight className="w-3.5 h-3.5" />

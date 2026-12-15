@@ -47,16 +47,16 @@ export function ImportSheetModal({
       aria-label="Import Excel or CSV spreadsheet"
     >
       <div
-        className="fixed inset-0 bg-black/35 backdrop-blur-xs"
+        className="fixed inset-0 bg-[#191819]/40"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-3xl max-h-[90vh] rounded-2xl border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] shadow-2xl flex flex-col overflow-hidden">
-        <div className="px-6 py-4 border-b border-black/[0.08] dark:border-white/[0.10] flex items-center justify-between shrink-0">
+      <div className="relative z-10 w-full max-w-3xl max-h-[90vh] rounded-[14px] border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] shadow-lg flex flex-col overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#E7E5E2] dark:border-[#2E2C29] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
-            <FileSpreadsheet className="w-5 h-5 text-[#0071E3] dark:text-[#2997FF]" />
-            <h2 className="text-[15px] font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <FileSpreadsheet className="w-5 h-5 text-[#EA5A29]" />
+            <h2 className="text-[16px] font-semibold tracking-[-0.01em] text-[#191819] dark:text-[#F5F4F2]">
               Import Excel Sheet to Kanban or List View
             </h2>
           </div>
@@ -64,7 +64,7 @@ export function ImportSheetModal({
             type="button"
             onClick={onClose}
             aria-label="Close import modal"
-            className="p-1.5 rounded-lg text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+            className="p-1.5 rounded-[8px] text-[#A09E9B] hover:text-[#191819] dark:hover:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

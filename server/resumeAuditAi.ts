@@ -14,7 +14,8 @@ import {
   normalizeThresholds,
 } from '../src/types/resumeAudit';
 
-const MODEL_ID = 'gemini-4-hydrogen';
+const PRIMARY_MODEL_ID = 'gemini-4-hydrogen';
+const FALLBACK_MODEL_ID = 'gemini-3.1-flash-lite';
 const MAX_PDF_BYTES = 15 * 1024 * 1024;
 const MAX_PDF_PAGES = 25;
 
@@ -33,7 +34,7 @@ function getGeminiClient(): GoogleGenAI {
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     throw new ResumeAuditError(
       'GEMINI_API_KEY is not configured. Check your API key in Settings > Secrets.',
-      503
+      500
     );
   }
 
@@ -47,23 +48,73 @@ function getGeminiClient(): GoogleGenAI {
   });
 }
 
-async function runWithTransientRetry<T>(fn: () => Promise<T>, maxRetries = 2): Promise<T> {
-  let attempt = 0;
-  while (true) {
+function isRetryableOrFallbackError(error: unknown): boolean {
+  const errObj = error as { status?: unknown; statusCode?: unknown; message?: unknown };
+  const status =
+    typeof errObj?.status === 'number'
+      ? errObj.status
+      : typeof errObj?.statusCode === 'number'
+        ? errObj.statusCode
+        : 0;
+  if (status === 429 || status === 500 || status === 502 || status === 503 || status === 504) {
+    return true;
+  }
+  const msg = String(errObj?.message ?? '');
+  return /UNAVAILABLE|high demand|RESOURCE_EXHAUSTED|DEADLINE_EXCEEDED|timeout|fetch failed|ECONNRESET|ETIMEDOUT/i.test(
+    msg
+  );
+}
+
+async function generateWithModelFallback(
+  buildRequest: (modelId: string) => Promise<Awaited<ReturnType<GoogleGenAI['models']['generateContent']>>>
+): Promise<Awaited<ReturnType<GoogleGenAI['models']['generateContent']>>> {
+  const attempts: Array<{ model: string; delayBeforeMs: number }> = [
+    { model: PRIMARY_MODEL_ID, delayBeforeMs: 0 },
+    { model: PRIMARY_MODEL_ID, delayBeforeMs: 450 },
+    { model: FALLBACK_MODEL_ID, delayBeforeMs: 0 },
+    { model: FALLBACK_MODEL_ID, delayBeforeMs: 600 },
+  ];
+
+  let lastError: unknown;
+  for (let i = 0; i < attempts.length; i += 1) {
+    const { model, delayBeforeMs } = attempts[i];
+    if (delayBeforeMs > 0) {
+      await new Promise((resolve) => setTimeout(resolve, delayBeforeMs));
+    }
     try {
-      return await fn();
+      return await buildRequest(model);
     } catch (error) {
-      const status =
-        typeof (error as { status?: unknown })?.status === 'number'
-          ? (error as { status: number }).status
-          : 0;
-      const isTransient = status === 502 || status === 503 || status === 504;
-      if (!isTransient || attempt >= maxRetries) {
+      lastError = error;
+      if (!isRetryableOrFallbackError(error) || i === attempts.length - 1) {
         throw error;
       }
-      await new Promise((resolve) => setTimeout(resolve, 500 * Math.pow(2, attempt)));
-      attempt += 1;
     }
+  }
+  throw lastError;
+}
+
+function parseGeminiJsonResponse(rawText: string, emptyErrMsg: string, parseErrMsg: string): Record<string, unknown> {
+  const trimmed = rawText.trim();
+  if (!trimmed) {
+    throw new ResumeAuditError(emptyErrMsg, 502);
+  }
+  const unfenced = trimmed
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  try {
+    return JSON.parse(unfenced) as Record<string, unknown>;
+  } catch {
+    const firstBrace = unfenced.indexOf('{');
+    const lastBrace = unfenced.lastIndexOf('}');
+    if (firstBrace >= 0 && lastBrace > firstBrace) {
+      try {
+        return JSON.parse(unfenced.slice(firstBrace, lastBrace + 1)) as Record<string, unknown>;
+      } catch {
+        // fall through to error
+      }
+    }
+    throw new ResumeAuditError(parseErrMsg, 502);
   }
 }
 
@@ -280,9 +331,9 @@ export async function extractResumeWithGemini(params: {
     .filter(Boolean)
     .join('\n');
 
-  const response = await runWithTransientRetry(() =>
+  const response = await generateWithModelFallback((modelId) =>
     ai.models.generateContent({
-      model: MODEL_ID,
+      model: modelId,
       contents: {
         parts: [
           {
@@ -304,23 +355,11 @@ export async function extractResumeWithGemini(params: {
     })
   );
 
-  const rawText = (response.text ?? '').trim();
-  if (!rawText) {
-    throw new ResumeAuditError(
-      'Unable to extract content from this PDF. Please verify the file is readable and try again.',
-      422
-    );
-  }
-
-  let parsed: Record<string, unknown>;
-  try {
-    parsed = JSON.parse(rawText) as Record<string, unknown>;
-  } catch {
-    throw new ResumeAuditError(
-      'Resume extraction returned an unexpected format. Please retry.',
-      502
-    );
-  }
+  const parsed = parseGeminiJsonResponse(
+    response.text ?? '',
+    'Unable to extract content from this PDF. Please verify the file is readable and try again.',
+    'Resume extraction returned an unexpected format. Please retry.'
+  );
 
   const notesRaw = (parsed.extractionNotes ?? {}) as Record<string, unknown>;
   const confidenceRaw = cleanStr(notesRaw.extractionConfidence, 'Moderate');
@@ -964,31 +1003,28 @@ export async function generateResumeAuditWithGemini(params: {
   }
   parts.push({ text: prompt });
 
-  const response = await runWithTransientRetry(() =>
+  const response = await generateWithModelFallback((modelId) =>
     ai.models.generateContent({
-      model: MODEL_ID,
+      model: modelId,
       contents: { parts },
       config: {
         systemInstruction:
           'You are the Senior Career & Resume Strategy Consultant powering UXD Vault. Produce rigorous, non-generic, strictly evidence-grounded 11-page resume audits. Never hallucinate metrics, credentials, or employers.',
         responseMimeType: 'application/json',
         responseSchema: REPORT_RESPONSE_SCHEMA,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
+        thinkingConfig: {
+          thinkingLevel:
+            modelId === PRIMARY_MODEL_ID ? ThinkingLevel.MEDIUM : ThinkingLevel.LOW,
+        },
       },
     })
   );
 
-  const rawText = (response.text ?? '').trim();
-  if (!rawText) {
-    throw new ResumeAuditError('AI analysis returned an empty response. Please try again.', 502);
-  }
-
-  let raw: Record<string, unknown>;
-  try {
-    raw = JSON.parse(rawText) as Record<string, unknown>;
-  } catch {
-    throw new ResumeAuditError('Failed to parse generated audit report. Please retry.', 502);
-  }
+  const raw = parseGeminiJsonResponse(
+    response.text ?? '',
+    'AI analysis returned an empty response. Please try again.',
+    'Failed to parse generated audit report. Please retry.'
+  );
 
   // Normalize & mathematically enforce all 7 weighted scoring dimensions
   const rawDims = Array.isArray(raw.dimensions) ? raw.dimensions : [];

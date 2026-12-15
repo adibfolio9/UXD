@@ -14,7 +14,7 @@ export function Avatar({ member, size = 'sm' }: AvatarProps) {
   if (imgFailed || !member.avatarUrl) {
     return (
       <span
-        className={`${dimensionClass} inline-flex items-center justify-center rounded-full bg-[#E8E8ED] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] font-medium shrink-0 select-none`}
+        className={`${dimensionClass} inline-flex items-center justify-center rounded-full bg-[#EEECE9] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] font-semibold shrink-0 select-none border border-[#E7E5E2] dark:border-[#3A3733]`}
         title={member.name}
       >
         {member.initials}
@@ -29,7 +29,7 @@ export function Avatar({ member, size = 'sm' }: AvatarProps) {
       title={`${member.name} — ${member.role}`}
       referrerPolicy="no-referrer"
       onError={() => setImgFailed(true)}
-      className={`${dimensionClass} rounded-full object-cover shrink-0 ring-1 ring-black/10 dark:ring-white/15`}
+      className={`${dimensionClass} rounded-full object-cover shrink-0 ring-1 ring-[#E7E5E2] dark:ring-[#3A3733]`}
     />
   );
 }

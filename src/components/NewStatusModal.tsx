@@ -51,7 +51,7 @@ export function NewStatusModal({ open, onClose, onCreate }: NewStatusModalProps)
   };
 
   const fieldClass =
-    'w-full h-10 px-3 text-sm rounded-[10px] border border-black/[0.10] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]';
+    'w-full h-10 px-3 text-[13px] rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F8F7F5] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]';
 
   return (
     <div
@@ -61,21 +61,21 @@ export function NewStatusModal({ open, onClose, onCreate }: NewStatusModalProps)
       aria-label="Add status column"
     >
       <div
-        className="fixed inset-0 bg-black/35 backdrop-blur-xs"
+        className="fixed inset-0 bg-[#191819]/40"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-md rounded-2xl border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] shadow-2xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-black/[0.08] dark:border-white/[0.10] flex items-center justify-between">
-          <h2 className="text-[15px] font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+      <div className="relative z-10 w-full max-w-md rounded-[14px] border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] shadow-lg overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#E7E5E2] dark:border-[#2E2C29] flex items-center justify-between">
+          <h2 className="text-[16px] font-semibold tracking-[-0.01em] text-[#191819] dark:text-[#F5F4F2]">
             Add Status Column
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+            className="p-1.5 rounded-[8px] text-[#A09E9B] hover:text-[#191819] dark:hover:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -85,7 +85,7 @@ export function NewStatusModal({ open, onClose, onCreate }: NewStatusModalProps)
           <div className="space-y-1.5">
             <label
               htmlFor="modal-status-name"
-              className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+              className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
             >
               Status Name
             </label>
@@ -105,7 +105,7 @@ export function NewStatusModal({ open, onClose, onCreate }: NewStatusModalProps)
             <div className="space-y-1.5">
               <label
                 htmlFor="modal-status-cat"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Category
               </label>
@@ -126,7 +126,7 @@ export function NewStatusModal({ open, onClose, onCreate }: NewStatusModalProps)
             <div className="space-y-1.5">
               <label
                 htmlFor="modal-status-color"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Color
               </label>
@@ -149,7 +149,7 @@ export function NewStatusModal({ open, onClose, onCreate }: NewStatusModalProps)
             <div className="space-y-1.5">
               <label
                 htmlFor="modal-status-wip"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 WIP Limit
               </label>
@@ -167,7 +167,7 @@ export function NewStatusModal({ open, onClose, onCreate }: NewStatusModalProps)
             <div className="space-y-1.5">
               <label
                 htmlFor="modal-status-pos"
-                className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+                className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
               >
                 Placement
               </label>
@@ -186,7 +186,7 @@ export function NewStatusModal({ open, onClose, onCreate }: NewStatusModalProps)
           <div className="space-y-1.5">
             <label
               htmlFor="modal-status-desc"
-              className="block text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]"
+              className="block text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E]"
             >
               Description
             </label>
@@ -200,17 +200,17 @@ export function NewStatusModal({ open, onClose, onCreate }: NewStatusModalProps)
             />
           </div>
 
-          <div className="pt-3 border-t border-black/[0.08] dark:border-white/[0.10] flex items-center justify-end gap-2">
+          <div className="pt-3 border-t border-[#E7E5E2] dark:border-[#2E2C29] flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="h-10 px-4 rounded-[10px] text-sm font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+              className="h-10 px-4 rounded-[8px] text-[13px] font-semibold text-[#6B6B6B] dark:text-[#A8A49E] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="h-10 px-5 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] dark:hover:bg-[#2997FF] text-white text-sm font-medium transition-colors"
+              className="h-10 px-5 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold transition-colors cursor-pointer"
             >
               Add Status
             </button>

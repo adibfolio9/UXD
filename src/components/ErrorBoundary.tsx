@@ -38,23 +38,23 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F5F5F7] dark:bg-black text-[#1D1D1F] dark:text-[#F5F5F7] flex items-center justify-center p-6">
-          <div className="max-w-md w-full rounded-2xl border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1C1C1E] p-7 space-y-4 shadow-lg">
-            <div className="w-10 h-10 rounded-xl bg-[#FF3B30]/10 dark:bg-[#FF453A]/15 text-[#D70015] dark:text-[#FF453A] flex items-center justify-center">
+        <div className="min-h-screen bg-[#FAF9F7] dark:bg-[#141312] text-[#191819] dark:text-[#F5F4F2] flex items-center justify-center p-6">
+          <div className="max-w-md w-full rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-white dark:bg-[#1F1E1C] p-7 space-y-4">
+            <div className="w-10 h-10 rounded-[10px] bg-[#FEF2F2] dark:bg-[#DC2626]/15 text-[#DC2626] dark:text-[#F87171] flex items-center justify-center border border-[#DC2626]/20">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div className="space-y-1.5">
-              <h1 className="text-lg font-display font-semibold tracking-[-0.015em]">
+              <h1 className="text-[18px] font-semibold tracking-[-0.015em] text-[#191819] dark:text-[#F5F4F2]">
                 Workspace Sync Error
               </h1>
-              <p className="text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed break-words">
+              <p className="text-sm text-[#6B6B6B] dark:text-[#A8A49E] leading-relaxed break-words">
                 {this.state.message}
               </p>
             </div>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="h-10 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] text-white text-sm font-medium inline-flex items-center gap-2 transition-colors"
+              className="h-10 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reload Workspace</span>

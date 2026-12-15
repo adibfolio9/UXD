@@ -1,4 +1,6 @@
 import 'dotenv/config';
+import dns from 'node:dns';
+dns.setDefaultResultOrder('ipv4first');
 import express, { type Request, type Response } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -98,7 +100,7 @@ async function verifyFirebaseUserFromRequest(
     const err = new Error('Please verify your email address before previewing resumes.') as Error & {
       statusCode?: number;
     };
-    err.statusCode = 403;
+    err.statusCode = 401;
     throw err;
   }
 
@@ -283,9 +285,15 @@ async function runWithTransientRetry<T>(fn: () => Promise<T>, maxRetries = 2): P
   }
 }
 
+function toSafeApiErrorStatus(statusCode: number): number {
+  if (statusCode === 403) return 401;
+  if (statusCode === 502 || statusCode === 503 || statusCode === 504) return 500;
+  return statusCode >= 400 && statusCode < 600 ? statusCode : 500;
+}
+
 function formatGeminiError(error: unknown): { status: number; message: string } {
   const errObj = error as { status?: number; statusCode?: number; message?: string };
-  const rawMessage = errObj?.message || 'Unable to complete Google Search grounding request.';
+  const rawMessage = errObj?.message || 'Unable to complete Gemini AI request.';
   const statusCode = errObj?.statusCode || errObj?.status || 500;
 
   if (statusCode === 400 || /API_KEY_INVALID/i.test(rawMessage)) {
@@ -296,7 +304,7 @@ function formatGeminiError(error: unknown): { status: number; message: string } 
   }
   if (statusCode === 403 || /PERMISSION_DENIED/i.test(rawMessage)) {
     return {
-      status: 403,
+      status: 401,
       message: 'Permission denied by Gemini API. Check your API key in Settings > Secrets.',
     };
   }
@@ -304,12 +312,19 @@ function formatGeminiError(error: unknown): { status: number; message: string } 
     return {
       status: 429,
       message:
-        'Rate limit or quota reached for Google Search grounding. Please retry shortly or select a higher-quota API key in Settings > Secrets.',
+        'Rate limit or quota reached for AI generation. Please retry shortly or select a higher-quota API key in Settings > Secrets.',
+    };
+  }
+  if (statusCode === 503 || /UNAVAILABLE|high demand/i.test(rawMessage)) {
+    return {
+      status: 500,
+      message:
+        'The AI model is experiencing temporary high demand. Please retry in a few seconds.',
     };
   }
 
   return {
-    status: statusCode >= 400 && statusCode < 600 ? statusCode : 500,
+    status: toSafeApiErrorStatus(statusCode),
     message: rawMessage,
   };
 }
@@ -817,16 +832,18 @@ async function startServer() {
       res.json(result);
     } catch (error) {
       if (error instanceof ResumeAuditError) {
-        res.status(error.statusCode).json({ error: error.message });
+        res.status(toSafeApiErrorStatus(error.statusCode)).json({ error: error.message });
         return;
       }
       const errObj = error as { statusCode?: number; message?: string };
       if (typeof errObj?.statusCode === 'number') {
-        res.status(errObj.statusCode).json({ error: errObj.message || 'Authentication required.' });
+        res
+          .status(toSafeApiErrorStatus(errObj.statusCode))
+          .json({ error: errObj.message || 'Authentication required.' });
         return;
       }
       const formatted = formatGeminiError(error);
-      res.status(formatted.status).json({ error: formatted.message });
+      res.status(toSafeApiErrorStatus(formatted.status)).json({ error: formatted.message });
     }
   });
 
@@ -863,16 +880,18 @@ async function startServer() {
       res.json(result);
     } catch (error) {
       if (error instanceof ResumeAuditError) {
-        res.status(error.statusCode).json({ error: error.message });
+        res.status(toSafeApiErrorStatus(error.statusCode)).json({ error: error.message });
         return;
       }
       const errObj = error as { statusCode?: number; message?: string };
       if (typeof errObj?.statusCode === 'number') {
-        res.status(errObj.statusCode).json({ error: errObj.message || 'Authentication required.' });
+        res
+          .status(toSafeApiErrorStatus(errObj.statusCode))
+          .json({ error: errObj.message || 'Authentication required.' });
         return;
       }
       const formatted = formatGeminiError(error);
-      res.status(formatted.status).json({ error: formatted.message });
+      res.status(toSafeApiErrorStatus(formatted.status)).json({ error: formatted.message });
     }
   });
 

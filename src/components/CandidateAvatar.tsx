@@ -7,14 +7,14 @@ interface CandidateAvatarProps {
 }
 
 const AVATAR_TONES = [
-  'bg-[#E8F2FC] text-[#005BBF] ring-[#0071E3]/15 dark:bg-[#0A84FF]/20 dark:text-[#66B2FF] dark:ring-[#0A84FF]/30',
-  'bg-[#EEF0FC] text-[#3B42C4] ring-[#5856D6]/15 dark:bg-[#5E5CE6]/22 dark:text-[#9E9CFF] dark:ring-[#5E5CE6]/30',
-  'bg-[#F5ECF9] text-[#7D2F9E] ring-[#AF52DE]/15 dark:bg-[#BF5AF2]/20 dark:text-[#DF9BFF] dark:ring-[#BF5AF2]/30',
-  'bg-[#E7F6F8] text-[#0C687A] ring-[#30B0C7]/20 dark:bg-[#40C8E0]/18 dark:text-[#70D7FF] dark:ring-[#40C8E0]/30',
-  'bg-[#E8F7EC] text-[#17692C] ring-[#28CD41]/20 dark:bg-[#30D158]/18 dark:text-[#66E383] dark:ring-[#30D158]/30',
-  'bg-[#FDF3E3] text-[#9A4200] ring-[#FF9500]/20 dark:bg-[#FF9F0A]/20 dark:text-[#FFB84D] dark:ring-[#FF9F0A]/30',
-  'bg-[#FCEBEA] text-[#B80D1C] ring-[#FF3B30]/18 dark:bg-[#FF453A]/20 dark:text-[#FF7A72] dark:ring-[#FF453A]/30',
-  'bg-[#EFEFF2] text-[#3A3A3C] ring-black/[0.08] dark:bg-white/[0.12] dark:text-[#E5E5EA] dark:ring-white/[0.16]',
+  'bg-[#FFF0E9] text-[#EA5A29] ring-[#EA5A29]/20 dark:bg-[#EA5A29]/20 dark:text-[#FF8C64] dark:ring-[#EA5A29]/30',
+  'bg-[#EEF2FF] text-[#4338CA] ring-[#4338CA]/15 dark:bg-[#6366F1]/20 dark:text-[#A5B4FC] dark:ring-[#6366F1]/30',
+  'bg-[#F3F4F6] text-[#374151] ring-[#D1D5DB] dark:bg-[#282623] dark:text-[#E5E3DF] dark:ring-[#3A3733]',
+  'bg-[#F0F9FF] text-[#0369A1] ring-[#0369A1]/20 dark:bg-[#0EA5E9]/20 dark:text-[#7DD3FC] dark:ring-[#0EA5E9]/30',
+  'bg-[#ECFDF5] text-[#15803D] ring-[#15803D]/20 dark:bg-[#4ADE80]/15 dark:text-[#4ADE80] dark:ring-[#4ADE80]/30',
+  'bg-[#FFFBEB] text-[#B45309] ring-[#B45309]/20 dark:bg-[#F59E0B]/20 dark:text-[#FCD34D] dark:ring-[#F59E0B]/30',
+  'bg-[#FEF2F2] text-[#DC2626] ring-[#DC2626]/18 dark:bg-[#DC2626]/20 dark:text-[#F87171] dark:ring-[#DC2626]/30',
+  'bg-[#F4F2EF] text-[#191819] ring-[#E7E5E2] dark:bg-[#282623] dark:text-[#F5F4F2] dark:ring-[#3A3733]',
 ] as const;
 
 const SIZE_CLASSES: Record<NonNullable<CandidateAvatarProps['size']>, string> = {

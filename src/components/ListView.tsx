@@ -322,12 +322,12 @@ export function ListView({
 
   const renderSortIcon = (key: SortKey) => {
     if (sortKey !== key) {
-      return <ArrowUpDown className="w-3 h-3 text-[#86868B] opacity-60" aria-hidden="true" />;
+      return <ArrowUpDown className="w-3 h-3 text-[#A09E9B] opacity-70" aria-hidden="true" />;
     }
     return sortDir === 'asc' ? (
-      <ArrowUp className="w-3 h-3 text-[#0071E3] dark:text-[#2997FF]" aria-hidden="true" />
+      <ArrowUp className="w-3 h-3 text-[#EA5A29]" aria-hidden="true" />
     ) : (
-      <ArrowDown className="w-3 h-3 text-[#0071E3] dark:text-[#2997FF]" aria-hidden="true" />
+      <ArrowDown className="w-3 h-3 text-[#EA5A29]" aria-hidden="true" />
     );
   };
 
@@ -342,8 +342,8 @@ export function ListView({
         key={task.id}
         className={`h-12 transition-colors duration-150 ${
           isChecked
-            ? 'bg-[#0071E3]/[0.06] dark:bg-[#0A84FF]/[0.12]'
-            : 'hover:bg-[#F5F5F7]/80 dark:hover:bg-white/[0.04]'
+            ? 'bg-[#FFF0E9] dark:bg-[#EA5A29]/15'
+            : 'hover:bg-[#F8F7F5] dark:hover:bg-[#282623]'
         }`}
       >
         <td className="px-3.5 py-2 align-middle">
@@ -352,7 +352,7 @@ export function ListView({
             checked={isChecked}
             onChange={() => toggleOne(task.id)}
             aria-label={`Select ${task.fullName}`}
-            className="rounded border-black/20 dark:border-white/25 text-[#0071E3] focus:ring-[#0071E3]"
+            className="rounded border-[#E7E5E2] dark:border-[#3A3733] text-[#EA5A29] focus:ring-[#EA5A29]"
           />
         </td>
         <td className="px-3 py-2 align-middle">
@@ -360,7 +360,7 @@ export function ListView({
             value={task.statusId}
             onChange={(e) => onMoveTask(task.id, e.target.value)}
             aria-label={`Status for ${task.fullName}`}
-            className="w-40 h-8 px-2.5 text-xs font-medium rounded-lg border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+            className="w-40 h-8 px-2.5 text-xs font-medium rounded-lg border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]"
           >
             {sortedStatuses.map((s) => (
               <option key={s.id} value={s.id}>
@@ -377,10 +377,10 @@ export function ListView({
           >
             <CandidateAvatar name={task.fullName} size="md" />
             <div className="min-w-0">
-              <div className="text-[13px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] group-hover:text-[#0071E3] dark:group-hover:text-[#2997FF] transition-colors truncate max-w-[200px]">
+              <div className="text-[13px] font-semibold text-[#191819] dark:text-[#F5F4F2] group-hover:text-[#EA5A29] transition-colors truncate max-w-[200px]">
                 {task.fullName || 'Unnamed Candidate'}
               </div>
-              <div className="text-[11px] text-[#86868B] font-mono tabular-nums truncate max-w-[200px]">
+              <div className="text-[11px] text-[#A09E9B] font-mono tabular-nums truncate max-w-[200px]">
                 {task.code}
                 {project ? ` · ${project.name}` : ''}
               </div>
@@ -394,7 +394,7 @@ export function ListView({
               target="_blank"
               rel="noopener noreferrer"
               title={task.portfolioUrl}
-              className="inline-flex items-center gap-1 text-[#0071E3] dark:text-[#2997FF] hover:underline max-w-[200px]"
+              className="inline-flex items-center gap-1 text-[#EA5A29] hover:underline max-w-[200px]"
             >
               <span className="truncate">
                 {sanitizeExternalUrl(task.portfolioUrl).replace(/^https?:\/\//i, '')}
@@ -403,7 +403,7 @@ export function ListView({
             </a>
           ) : (
             <span
-              className="text-[#6E6E73] dark:text-[#A1A1A6] max-w-[180px] inline-block truncate"
+              className="text-[#6B6B6B] dark:text-[#A8A49E] max-w-[180px] inline-block truncate"
               title={task.portfolioUrl}
             >
               {task.portfolioUrl && task.portfolioUrl !== '-' ? task.portfolioUrl : '—'}
@@ -417,9 +417,9 @@ export function ListView({
                 <button
                   type="button"
                   onClick={() => setResumePreviewTask(task)}
-                  className="h-7 px-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#2C2C2E] hover:bg-[#E8E8ED] dark:hover:bg-[#3A3A3C] text-[#1D1D1F] dark:text-[#F5F5F7] text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                  className="h-7 px-2.5 rounded-lg border border-[#E7E5E2] dark:border-[#3A3733] bg-[#F4F2EF] dark:bg-[#282623] hover:bg-[#EEECE9] dark:hover:bg-[#32302C] text-[#191819] dark:text-[#F5F4F2] text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#0071E3] dark:text-[#2997FF] shrink-0" aria-hidden="true" />
+                  <FileText className="w-3.5 h-3.5 text-[#EA5A29] shrink-0" aria-hidden="true" />
                   <span>View Resume</span>
                 </button>
                 <a
@@ -428,7 +428,7 @@ export function ListView({
                   rel="noopener noreferrer"
                   aria-label={`Open ${task.fullName} resume in new tab`}
                   title="Open resume in new tab"
-                  className="p-1 text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#0071E3] dark:hover:text-[#2997FF] transition-colors"
+                  className="p-1 text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#EA5A29] transition-colors"
                 >
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
@@ -437,34 +437,34 @@ export function ListView({
               <button
                 type="button"
                 onClick={() => onSelectTask(task.id)}
-                className="inline-flex items-center gap-1 text-[#1D1D1F] dark:text-[#E5E5EA] hover:text-[#0071E3] dark:hover:text-[#2997FF] max-w-[160px]"
+                className="inline-flex items-center gap-1 text-[#191819] dark:text-[#F5F4F2] hover:text-[#EA5A29] max-w-[160px]"
               >
-                <FileText className="w-3.5 h-3.5 shrink-0 text-[#86868B]" aria-hidden="true" />
+                <FileText className="w-3.5 h-3.5 shrink-0 text-[#A09E9B]" aria-hidden="true" />
                 <span className="truncate">{task.resumeUrl}</span>
               </button>
             )
           ) : (
-            <span className="text-[#86868B]">—</span>
+            <span className="text-[#A09E9B]">—</span>
           )}
         </td>
-        <td className="px-3 py-2 align-middle font-mono text-xs tabular-nums text-[#1D1D1F] dark:text-[#E5E5EA] whitespace-nowrap">
+        <td className="px-3 py-2 align-middle font-mono text-xs tabular-nums text-[#191819] dark:text-[#F5F4F2] whitespace-nowrap">
           {task.yearsOfExperience || '—'}
         </td>
-        <td className="px-3 py-2 align-middle text-xs text-[#1D1D1F] dark:text-[#E5E5EA] max-w-[240px]">
+        <td className="px-3 py-2 align-middle text-xs text-[#191819] dark:text-[#F5F4F2] max-w-[240px]">
           <div className="truncate" title={task.designedAiProduct}>
             {task.designedAiProduct || '—'}
           </div>
         </td>
-        <td className="px-3 py-2 align-middle text-xs text-[#1D1D1F] dark:text-[#E5E5EA] whitespace-nowrap">
+        <td className="px-3 py-2 align-middle text-xs text-[#191819] dark:text-[#F5F4F2] whitespace-nowrap">
           {task.noticePeriod || '—'}
         </td>
-        <td className="px-3 py-2 align-middle font-mono text-xs tabular-nums text-[#1D1D1F] dark:text-[#F5F5F7] font-medium whitespace-nowrap">
+        <td className="px-3 py-2 align-middle font-mono text-xs tabular-nums text-[#191819] dark:text-[#F5F4F2] font-medium whitespace-nowrap">
           {task.expectedSalary || '—'}
         </td>
-        <td className="px-3 py-2 align-middle text-xs text-[#1D1D1F] dark:text-[#E5E5EA] whitespace-nowrap">
+        <td className="px-3 py-2 align-middle text-xs text-[#191819] dark:text-[#F5F4F2] whitespace-nowrap">
           {task.currentLocation || '—'}
         </td>
-        <td className="px-3 py-2 align-middle text-xs text-[#1D1D1F] dark:text-[#E5E5EA] max-w-[200px]">
+        <td className="px-3 py-2 align-middle text-xs text-[#191819] dark:text-[#F5F4F2] max-w-[200px]">
           <div className="truncate" title={task.readyToRelocateIn}>
             {task.readyToRelocateIn || '—'}
           </div>
@@ -473,23 +473,23 @@ export function ListView({
           {task.email ? (
             <a
               href={`mailto:${task.email}`}
-              className="text-[#1D1D1F] dark:text-[#E5E5EA] hover:text-[#0071E3] dark:hover:text-[#2997FF] hover:underline"
+              className="text-[#191819] dark:text-[#F5F4F2] hover:text-[#EA5A29] hover:underline"
             >
               {task.email}
             </a>
           ) : (
-            <span className="text-[#86868B]">—</span>
+            <span className="text-[#A09E9B]">—</span>
           )}
         </td>
-        <td className="px-3 py-2 align-middle font-mono text-xs tabular-nums text-[#1D1D1F] dark:text-[#E5E5EA] whitespace-nowrap">
+        <td className="px-3 py-2 align-middle font-mono text-xs tabular-nums text-[#191819] dark:text-[#F5F4F2] whitespace-nowrap">
           {task.contactNo || '—'}
         </td>
-        <td className="px-3 py-2 align-middle text-xs text-[#6E6E73] dark:text-[#A1A1A6] max-w-[220px]">
+        <td className="px-3 py-2 align-middle text-xs text-[#6B6B6B] dark:text-[#A8A49E] max-w-[220px]">
           <div className="truncate" title={task.message}>
             {task.message || '—'}
           </div>
         </td>
-        <td className="px-4 py-2 align-middle font-mono text-xs tabular-nums text-[#6E6E73] dark:text-[#A1A1A6] whitespace-nowrap">
+        <td className="px-4 py-2 align-middle font-mono text-xs tabular-nums text-[#6B6B6B] dark:text-[#A8A49E] whitespace-nowrap">
           {task.timestamp || '—'}
         </td>
       </tr>
@@ -499,13 +499,13 @@ export function ListView({
   return (
     <div className="flex flex-col h-full min-h-0">
       {/* Toolbar + Filtration Bar */}
-      <div className="px-4 sm:px-6 py-3 bg-[#FBFBFD]/90 dark:bg-[#161617]/90 border-b border-black/[0.06] dark:border-white/[0.08] space-y-2.5 shrink-0">
+      <div className="px-4 sm:px-6 py-3 bg-[#FFFFFF] dark:bg-[#1B1A18] border-b border-[#E7E5E2] dark:border-[#2E2C29] space-y-2.5 shrink-0">
         {/* Row 1: View Mode, Priority & Bulk/Export */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative md:hidden w-full sm:w-56">
               <Search
-                className="w-4 h-4 text-[#86868B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-[#A09E9B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -516,14 +516,14 @@ export function ListView({
                   setCurrentPage(1);
                 }}
                 placeholder="Filter rows..."
-                className="w-full h-9 pl-9 pr-3 text-sm rounded-[10px] border border-black/[0.08] dark:border-white/[0.12] bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+                className="w-full h-9 pl-9 pr-3 text-[13px] rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] placeholder:text-[#A09E9B] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]"
               />
             </div>
 
             <div
               role="group"
               aria-label="Table layout mode"
-              className="inline-flex items-center p-0.5 rounded-[10px] bg-black/[0.05] dark:bg-white/[0.08]"
+              className="inline-flex items-center p-1 rounded-[10px] bg-[#EEECE9] dark:bg-[#282623] border border-[#E7E5E2] dark:border-[#3A3733]"
             >
               <button
                 type="button"
@@ -531,10 +531,10 @@ export function ListView({
                   setGroupByStatus(true);
                   setCurrentPage(1);
                 }}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-150 whitespace-nowrap ${
+                className={`px-3 py-1 text-xs font-semibold rounded-[8px] transition-colors duration-150 whitespace-nowrap border ${
                   groupByStatus
-                    ? 'bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
-                    : 'text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
+                    ? 'bg-[#FFFFFF] dark:bg-[#1F1E1C] border-[#E7E5E2] dark:border-[#3A3733] text-[#191819] dark:text-[#F5F4F2]'
+                    : 'border-transparent text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2]'
                 }`}
               >
                 Grouped by Status
@@ -545,10 +545,10 @@ export function ListView({
                   setGroupByStatus(false);
                   setCurrentPage(1);
                 }}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-150 whitespace-nowrap ${
+                className={`px-3 py-1 text-xs font-semibold rounded-[8px] transition-colors duration-150 whitespace-nowrap border ${
                   !groupByStatus
-                    ? 'bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
-                    : 'text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
+                    ? 'bg-[#FFFFFF] dark:bg-[#1F1E1C] border-[#E7E5E2] dark:border-[#3A3733] text-[#191819] dark:text-[#F5F4F2]'
+                    : 'border-transparent text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2]'
                 }`}
               >
                 Flat Table
@@ -558,7 +558,7 @@ export function ListView({
             <div
               role="group"
               aria-label="Filter by priority"
-              className="inline-flex items-center p-0.5 rounded-[10px] bg-black/[0.05] dark:bg-white/[0.08] overflow-x-auto max-w-full"
+              className="inline-flex items-center p-1 rounded-[10px] bg-[#EEECE9] dark:bg-[#282623] border border-[#E7E5E2] dark:border-[#3A3733] overflow-x-auto max-w-full"
             >
               {priorities.map((p) => {
                 const active = priorityFilter === p;
@@ -570,10 +570,10 @@ export function ListView({
                       onPriorityFilterChange(p);
                       setCurrentPage(1);
                     }}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
+                    className={`px-3 py-1 text-xs font-semibold rounded-[8px] transition-colors duration-150 whitespace-nowrap shrink-0 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA5A29] ${
                       active
-                        ? 'bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
-                        : 'text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
+                        ? 'bg-[#FFFFFF] dark:bg-[#1F1E1C] border-[#E7E5E2] dark:border-[#3A3733] text-[#191819] dark:text-[#F5F4F2]'
+                        : 'border-transparent text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2]'
                     }`}
                   >
                     {p === 'all' ? 'All' : PRIORITY_LABELS[p]}
@@ -586,14 +586,14 @@ export function ListView({
           {/* Bulk Status Arrangement Bar or Quick Excel Actions */}
           {validSelectedIds.length > 0 ? (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7] font-mono tabular-nums">
+              <span className="text-xs font-semibold text-[#191819] dark:text-[#F5F4F2] font-mono tabular-nums">
                 {validSelectedIds.length} selected
               </span>
               {validSelectedIds.length < orderedTasks.length && (
                 <button
                   type="button"
                   onClick={() => setSelectedIds(orderedTasks.map((t) => t.id))}
-                  className="text-xs font-medium text-[#0071E3] dark:text-[#2997FF] hover:underline whitespace-nowrap"
+                  className="text-xs font-semibold text-[#EA5A29] hover:underline whitespace-nowrap"
                 >
                   Select all {orderedTasks.length}
                 </button>
@@ -602,7 +602,7 @@ export function ListView({
                 value={resolvedBulkStatusId}
                 onChange={(e) => setBulkTargetStatusId(e.target.value)}
                 aria-label="Bulk target status"
-                className="h-9 px-2.5 text-xs font-medium rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+                className="h-9 px-2.5 text-xs font-medium rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]"
               >
                 {sortedStatuses.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -613,7 +613,7 @@ export function ListView({
               <button
                 type="button"
                 onClick={handleBulkApply}
-                className="h-9 px-3.5 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] text-white text-xs font-medium inline-flex items-center gap-1 transition-colors whitespace-nowrap"
+                className="h-9 px-3.5 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold inline-flex items-center gap-1 transition-colors whitespace-nowrap"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>Apply</span>
@@ -621,7 +621,7 @@ export function ListView({
               <button
                 type="button"
                 onClick={() => setSelectedIds([])}
-                className="h-9 px-2.5 text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]"
+                className="h-9 px-2.5 text-xs font-medium text-[#6B6B6B] hover:text-[#191819] dark:text-[#A8A49E] dark:hover:text-[#F5F4F2]"
               >
                 Clear
               </button>
@@ -631,7 +631,7 @@ export function ListView({
               <button
                 type="button"
                 onClick={onOpenImportSheet}
-                className="text-xs font-medium text-[#0071E3] dark:text-[#2997FF] hover:underline inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="text-xs font-semibold text-[#EA5A29] hover:underline inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5" />
                 <span>Drop or Import Excel</span>
@@ -640,10 +640,10 @@ export function ListView({
                 type="button"
                 onClick={googleSheetLinked ? onSyncGoogleSheetNow : onOpenSheetSyncSettings}
                 disabled={isSyncingGoogleSheet}
-                className="text-xs font-medium text-[#0071E3] dark:text-[#2997FF] hover:underline disabled:opacity-50 inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="text-xs font-semibold text-[#EA5A29] hover:underline disabled:opacity-50 inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 {googleSheetAutoSyncActive && !isSyncingGoogleSheet && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#28CD41] dark:bg-[#30D158]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
                 )}
                 <RefreshCw className={`w-3.5 h-3.5 ${isSyncingGoogleSheet ? 'animate-spin' : ''}`} />
                 <span>
@@ -658,7 +658,7 @@ export function ListView({
                 type="button"
                 onClick={onOpenShareResumes}
                 disabled={tasks.length === 0}
-                className="text-xs font-medium text-[#0071E3] dark:text-[#2997FF] hover:underline disabled:opacity-40 inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="text-xs font-semibold text-[#191819] dark:text-[#F5F4F2] hover:text-[#EA5A29] disabled:opacity-40 inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <Globe className="w-3.5 h-3.5" />
                 <span>Share Resumes Publicly</span>
@@ -666,7 +666,7 @@ export function ListView({
               <button
                 type="button"
                 onClick={onSyncLatestSheet}
-                className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2] inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Sync Built-in Sheet</span>
@@ -675,7 +675,7 @@ export function ListView({
                 type="button"
                 onClick={onRemoveDuplicates}
                 disabled={tasks.length === 0}
-                className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] disabled:opacity-40 inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2] disabled:opacity-40 inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <CheckCheck className="w-3.5 h-3.5" />
                 <span>Remove Duplicates</span>
@@ -684,12 +684,12 @@ export function ListView({
                 type="button"
                 onClick={onExportExcel}
                 disabled={orderedTasks.length === 0}
-                className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] disabled:opacity-40 inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2] disabled:opacity-40 inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Export .xlsx</span>
               </button>
-              <span className="text-xs font-mono tabular-nums text-[#86868B] whitespace-nowrap">
+              <span className="text-xs font-mono tabular-nums text-[#A09E9B] whitespace-nowrap">
                 {orderedTasks.length === tasks.length
                   ? `${orderedTasks.length} ${orderedTasks.length === 1 ? 'row' : 'rows'}`
                   : `${orderedTasks.length} of ${tasks.length} rows`}
@@ -698,7 +698,7 @@ export function ListView({
           )}
         </div>
 
-        {/* Row 2: Status Filter Tabs (New Submissions, On Hold, etc.) */}
+        {/* Row 2: Status Filter Tabs */}
         <div
           role="tablist"
           aria-label="Filter by status"
@@ -712,10 +712,10 @@ export function ListView({
               setStatusFilter('all');
               setCurrentPage(1);
             }}
-            className={`h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 border ${
+            className={`h-8 px-3 rounded-[8px] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 border ${
               resolvedStatusFilter === 'all'
-                ? 'bg-[#1D1D1F] dark:bg-[#F5F5F7] text-white dark:text-[#1D1D1F] border-transparent'
-                : 'bg-white dark:bg-[#1C1C1E] text-[#6E6E73] dark:text-[#A1A1A6] border-black/[0.08] dark:border-white/[0.12] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
+                ? 'bg-[#191819] dark:bg-[#F5F4F2] text-white dark:text-[#191819] border-transparent'
+                : 'bg-[#FFFFFF] dark:bg-[#1F1E1C] text-[#6B6B6B] dark:text-[#A8A49E] border-[#E7E5E2] dark:border-[#2E2C29] hover:text-[#191819] dark:hover:text-[#F5F4F2]'
             }`}
           >
             <span>All Statuses</span>
@@ -737,10 +737,10 @@ export function ListView({
                   setStatusFilter(active ? 'all' : status.id);
                   setCurrentPage(1);
                 }}
-                className={`h-8 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 border ${
+                className={`h-8 px-3 rounded-[8px] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 border ${
                   active
-                    ? 'bg-[#0071E3] dark:bg-[#0A84FF] text-white border-transparent'
-                    : 'bg-white dark:bg-[#1C1C1E] text-[#1D1D1F] dark:text-[#F5F5F7] border-black/[0.08] dark:border-white/[0.12] hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E]'
+                    ? 'bg-[#EA5A29] text-white border-transparent'
+                    : 'bg-[#FFFFFF] dark:bg-[#1F1E1C] text-[#191819] dark:text-[#F5F4F2] border-[#E7E5E2] dark:border-[#2E2C29] hover:bg-[#F4F2EF] dark:hover:bg-[#282623]'
                 }`}
               >
                 {!active && (
@@ -753,7 +753,7 @@ export function ListView({
                 <span>{status.name}</span>
                 <span
                   className={`font-mono tabular-nums ${
-                    active ? 'text-white/85' : 'text-[#86868B]'
+                    active ? 'text-white/85' : 'text-[#A09E9B]'
                   }`}
                 >
                   {count}
@@ -765,7 +765,7 @@ export function ListView({
 
         {/* Row 3: Candidate Field Filters */}
         <div className="flex flex-wrap items-center gap-2 pt-0.5">
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#86868B] mr-0.5">
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#A09E9B] mr-0.5">
             <Filter className="w-3 h-3" aria-hidden="true" />
             <span>Filters</span>
           </span>
@@ -777,7 +777,7 @@ export function ListView({
               setCurrentPage(1);
             }}
             aria-label="Filter by experience"
-            className="h-8 px-2.5 text-xs font-medium rounded-lg border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+            className="h-8 px-2.5 text-xs font-medium rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]"
           >
             <option value="all">Experience: All</option>
             {filterOptions.experiences.map((exp) => (
@@ -794,7 +794,7 @@ export function ListView({
               setCurrentPage(1);
             }}
             aria-label="Filter by AI product experience"
-            className="h-8 px-2.5 text-xs font-medium rounded-lg border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3] max-w-[180px]"
+            className="h-8 px-2.5 text-xs font-medium rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29] max-w-[180px]"
           >
             <option value="all">AI Product: All</option>
             {filterOptions.aiProducts.map((ai) => (
@@ -811,7 +811,7 @@ export function ListView({
               setCurrentPage(1);
             }}
             aria-label="Filter by notice period"
-            className="h-8 px-2.5 text-xs font-medium rounded-lg border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+            className="h-8 px-2.5 text-xs font-medium rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]"
           >
             <option value="all">Notice: All</option>
             {filterOptions.notices.map((n) => (
@@ -828,7 +828,7 @@ export function ListView({
               setCurrentPage(1);
             }}
             aria-label="Filter by location"
-            className="h-8 px-2.5 text-xs font-medium rounded-lg border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3] max-w-[180px]"
+            className="h-8 px-2.5 text-xs font-medium rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29] max-w-[180px]"
           >
             <option value="all">Location: All</option>
             {filterOptions.locations.map((loc) => (
@@ -845,7 +845,7 @@ export function ListView({
               setCurrentPage(1);
             }}
             aria-label="Filter by links and relocation"
-            className="h-8 px-2.5 text-xs font-medium rounded-lg border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+            className="h-8 px-2.5 text-xs font-medium rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] focus:outline-none focus:ring-2 focus:ring-[#EA5A29]"
           >
             <option value="all">Links &amp; Relocation: All</option>
             <option value="portfolio">Has Portfolio Link</option>
@@ -858,7 +858,7 @@ export function ListView({
             <button
               type="button"
               onClick={resetAllFilters}
-              className="h-8 px-2.5 rounded-lg text-xs font-medium text-[#0071E3] dark:text-[#2997FF] hover:bg-[#0071E3]/10 dark:hover:bg-[#0A84FF]/15 inline-flex items-center gap-1 transition-colors whitespace-nowrap"
+              className="h-8 px-2.5 rounded-[8px] text-xs font-semibold text-[#EA5A29] hover:bg-[#FFF0E9] dark:hover:bg-[#EA5A29]/15 inline-flex items-center gap-1 transition-colors whitespace-nowrap"
             >
               <X className="w-3.5 h-3.5" />
               <span>Reset Filters</span>
@@ -870,11 +870,11 @@ export function ListView({
       {/* Table Container */}
       <div className="flex-1 overflow-auto px-4 sm:px-6 py-5 flex flex-col min-h-0">
         {orderedTasks.length === 0 ? (
-          <div className="max-w-md mx-auto my-14 p-8 rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] text-center space-y-3 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
-            <h2 className="text-base font-display font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <div className="max-w-md mx-auto my-14 p-8 rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] text-center space-y-3">
+            <h2 className="text-[16px] font-semibold text-[#191819] dark:text-[#F5F4F2]">
               No matching table rows
             </h2>
-            <p className="text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">
+            <p className="text-[13px] text-[#6B6B6B] dark:text-[#A8A49E] leading-relaxed">
               {hasAnyFilters
                 ? 'No candidates match the selected status or field filters.'
                 : 'Drop an Excel, CSV, or HTML sheet directly onto this window or add a new candidate record manually.'}
@@ -884,7 +884,7 @@ export function ListView({
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] text-white text-[13px] font-medium transition-colors"
+                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold transition-colors"
                 >
                   <X className="w-4 h-4" />
                   <span>Reset All Filters</span>
@@ -894,7 +894,7 @@ export function ListView({
                   <button
                     type="button"
                     onClick={onOpenImportSheet}
-                    className="inline-flex items-center gap-1.5 h-10 px-4 rounded-[10px] border border-black/[0.10] dark:border-white/[0.14] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] text-[13px] font-medium hover:bg-[#F5F5F7] dark:hover:bg-[#3A3A3C] transition-colors"
+                    className="inline-flex items-center gap-1.5 h-10 px-4 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] text-[13px] font-semibold hover:bg-[#F4F2EF] dark:hover:bg-[#32302C] transition-colors"
                   >
                     <FileSpreadsheet className="w-4 h-4" />
                     <span>Import Excel</span>
@@ -902,7 +902,7 @@ export function ListView({
                   <button
                     type="button"
                     onClick={onOpenNewItem}
-                    className="inline-flex items-center gap-1.5 h-10 px-4 rounded-[10px] bg-[#0071E3] hover:bg-[#0077ED] dark:bg-[#0A84FF] text-white text-[13px] font-medium transition-colors"
+                    className="inline-flex items-center gap-1.5 h-10 px-4 rounded-[8px] bg-[#EA5A29] hover:bg-[#D84E20] text-white text-[13px] font-semibold transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Add Row</span>
@@ -912,25 +912,25 @@ export function ListView({
             </div>
           </div>
         ) : (
-          <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#1C1C1E] overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.04)] flex flex-col min-h-0 flex-1">
+          <div className="rounded-2xl border border-[#E7E5E2] dark:border-[#2E2C29] bg-[#FFFFFF] dark:bg-[#1F1E1C] overflow-hidden flex flex-col min-h-0 flex-1">
             <div className="overflow-auto flex-1">
               <table className="w-full text-left border-collapse min-w-[1920px]">
-                <thead className="sticky top-0 z-10 bg-[#FBFBFD]/95 dark:bg-[#1C1C1E]/95 backdrop-blur-md border-b border-black/[0.08] dark:border-white/[0.10]">
-                  <tr className="text-[12px] font-semibold text-[#6E6E73] dark:text-[#A1A1A6]">
+                <thead className="sticky top-0 z-10 bg-[#F4F2EF] dark:bg-[#282623] border-b border-[#E7E5E2] dark:border-[#2E2C29]">
+                  <tr className="text-[12px] font-semibold text-[#6B6B6B] dark:text-[#A8A49E]">
                     <th className="w-10 px-3.5 py-3">
                       <input
                         type="checkbox"
                         checked={allPageSelected}
                         onChange={toggleSelectPage}
                         aria-label="Select visible rows"
-                        className="rounded border-black/20 dark:border-white/25 text-[#0071E3] focus:ring-[#0071E3]"
+                        className="rounded border-[#E7E5E2] dark:border-[#3A3733] text-[#EA5A29] focus:ring-[#EA5A29]"
                       />
                     </th>
                     <th className="px-3 py-3 whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => handleSort('status')}
-                        className="inline-flex items-center gap-1 hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
+                        className="inline-flex items-center gap-1 hover:text-[#191819] dark:hover:text-[#F5F4F2]"
                       >
                         <span>Status</span>
                         {renderSortIcon('status')}
@@ -940,7 +940,7 @@ export function ListView({
                       <button
                         type="button"
                         onClick={() => handleSort('fullName')}
-                        className="inline-flex items-center gap-1 hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
+                        className="inline-flex items-center gap-1 hover:text-[#191819] dark:hover:text-[#F5F4F2]"
                       >
                         <span>Full Name</span>
                         {renderSortIcon('fullName')}
@@ -952,7 +952,7 @@ export function ListView({
                       <button
                         type="button"
                         onClick={() => handleSort('yearsOfExperience')}
-                        className="inline-flex items-center gap-1 hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
+                        className="inline-flex items-center gap-1 hover:text-[#191819] dark:hover:text-[#F5F4F2]"
                       >
                         <span>Experience</span>
                         {renderSortIcon('yearsOfExperience')}
@@ -964,7 +964,7 @@ export function ListView({
                       <button
                         type="button"
                         onClick={() => handleSort('expectedSalary')}
-                        className="inline-flex items-center gap-1 hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
+                        className="inline-flex items-center gap-1 hover:text-[#191819] dark:hover:text-[#F5F4F2]"
                       >
                         <span>Expected Salary</span>
                         {renderSortIcon('expectedSalary')}
@@ -979,7 +979,7 @@ export function ListView({
                       <button
                         type="button"
                         onClick={() => handleSort('timestamp')}
-                        className="inline-flex items-center gap-1 hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
+                        className="inline-flex items-center gap-1 hover:text-[#191819] dark:hover:text-[#F5F4F2]"
                       >
                         <span>Timestamp</span>
                         {renderSortIcon('timestamp')}
@@ -987,7 +987,7 @@ export function ListView({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.08] text-sm">
+                <tbody className="divide-y divide-[#E7E5E2] dark:divide-[#2E2C29] text-[13px]">
                   {groupByStatus
                     ? sortedStatuses.map((status) => {
                         const groupTasks = pageTasks.filter((t) => t.statusId === status.id);
@@ -996,16 +996,16 @@ export function ListView({
 
                         return (
                           <Fragment key={`group-${status.id}`}>
-                            <tr className="bg-[#F5F5F7]/75 dark:bg-white/[0.03]">
+                            <tr className="bg-[#F8F7F5] dark:bg-[#282623]">
                               <td colSpan={15} className="px-4 py-2">
-                                <div className="flex items-center gap-2 text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                                <div className="flex items-center gap-2 text-xs font-semibold text-[#191819] dark:text-[#F5F4F2]">
                                   <StatusIcon
                                     category={status.category}
                                     color={status.color}
                                     className="w-3.5 h-3.5"
                                   />
                                   <span>{status.name}</span>
-                                  <span className="font-mono tabular-nums text-[#86868B] font-normal">
+                                  <span className="font-mono tabular-nums text-[#A09E9B] font-normal">
                                     {totalInStatus}
                                     {status.wipLimit !== null ? ` / ${status.wipLimit} max` : ''}
                                   </span>
@@ -1022,8 +1022,8 @@ export function ListView({
             </div>
 
             {/* Pagination Bar */}
-            <div className="px-4 py-2.5 border-t border-black/[0.08] dark:border-white/[0.10] bg-[#FBFBFD] dark:bg-[#161617] flex flex-wrap items-center justify-between gap-3 text-xs shrink-0">
-              <div className="font-mono tabular-nums text-[#6E6E73] dark:text-[#A1A1A6]">
+            <div className="px-4 py-2.5 border-t border-[#E7E5E2] dark:border-[#2E2C29] bg-[#F8F7F5] dark:bg-[#1B1A18] flex flex-wrap items-center justify-between gap-3 text-xs shrink-0">
+              <div className="font-mono tabular-nums text-[#6B6B6B] dark:text-[#A8A49E]">
                 Showing {startIndex + 1}–{endIndex} of {orderedTasks.length} rows
               </div>
 
@@ -1035,7 +1035,7 @@ export function ListView({
                     setCurrentPage(1);
                   }}
                   aria-label="Rows per page"
-                  className="h-8 px-2.5 text-xs font-medium rounded-lg border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7]"
+                  className="h-8 px-2.5 text-xs font-medium rounded-lg border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2]"
                 >
                   <option value={50}>50 / page</option>
                   <option value={100}>100 / page</option>
@@ -1049,12 +1049,12 @@ export function ListView({
                       disabled={safePage <= 1}
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                       aria-label="Previous page"
-                      className="h-8 px-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-[#F5F5F7] dark:hover:bg-[#3A3A3C] disabled:opacity-35 disabled:pointer-events-none inline-flex items-center gap-1"
+                      className="h-8 px-2.5 rounded-lg border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#32302C] disabled:opacity-35 disabled:pointer-events-none inline-flex items-center gap-1"
                     >
                       <ChevronLeft className="w-3.5 h-3.5" />
                       <span>Prev</span>
                     </button>
-                    <span className="px-2 font-mono tabular-nums text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <span className="px-2 font-mono tabular-nums text-[#6B6B6B] dark:text-[#A8A49E]">
                       {safePage} / {totalPages}
                     </span>
                     <button
@@ -1062,7 +1062,7 @@ export function ListView({
                       disabled={safePage >= totalPages}
                       onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                       aria-label="Next page"
-                      className="h-8 px-2.5 rounded-lg border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-[#F5F5F7] dark:hover:bg-[#3A3A3C] disabled:opacity-35 disabled:pointer-events-none inline-flex items-center gap-1"
+                      className="h-8 px-2.5 rounded-lg border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#282623] text-[#191819] dark:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#32302C] disabled:opacity-35 disabled:pointer-events-none inline-flex items-center gap-1"
                     >
                       <span>Next</span>
                       <ChevronRight className="w-3.5 h-3.5" />

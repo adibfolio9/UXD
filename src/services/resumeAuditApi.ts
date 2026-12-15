@@ -35,6 +35,39 @@ async function getAuthHeaders(): Promise<Record<string, string>> {
   };
 }
 
+async function parseApiJsonResponse<T extends { error?: string }>(
+  resp: Response,
+  actionLabel: string
+): Promise<T> {
+  const rawText = await resp.text();
+  const contentType = (resp.headers.get('content-type') || '').toLowerCase();
+  const trimmed = rawText.trim();
+
+  if (!trimmed) {
+    throw new Error(
+      `The server returned an empty response while ${actionLabel} (HTTP ${resp.status}). Please retry.`
+    );
+  }
+
+  if (
+    contentType.includes('text/html') ||
+    trimmed.startsWith('<!doctype') ||
+    trimmed.startsWith('<html')
+  ) {
+    throw new Error(
+      `The AI audit service was temporarily busy or restarting while ${actionLabel} (HTTP ${resp.status}). Please wait a moment and try again.`
+    );
+  }
+
+  try {
+    return JSON.parse(trimmed) as T;
+  } catch {
+    throw new Error(
+      `Unexpected non-JSON response while ${actionLabel} (HTTP ${resp.status}). Please retry.`
+    );
+  }
+}
+
 export async function extractResumePdfApi(params: {
   pdfBase64: string;
   fileName: string;
@@ -51,12 +84,12 @@ export async function extractResumePdfApi(params: {
     body: JSON.stringify(params),
   });
 
-  const payload = (await resp.json().catch(() => ({}))) as {
+  const payload = await parseApiJsonResponse<{
     error?: string;
     pageCount?: number;
     byteLength?: number;
     extractedProfile?: ExtractedResumeProfile;
-  };
+  }>(resp, 'extracting resume PDF');
 
   if (!resp.ok || !payload.extractedProfile) {
     throw new Error(
@@ -92,7 +125,7 @@ export async function generateResumeAuditApi(params: {
     body: JSON.stringify(params),
   });
 
-  const payload = (await resp.json().catch(() => ({}))) as {
+  const payload = await parseApiJsonResponse<{
     error?: string;
     resolvedTargetRole?: string;
     isTargetRoleAiInferred?: boolean;
@@ -101,7 +134,7 @@ export async function generateResumeAuditApi(params: {
     overallScore?: number;
     readinessTier?: ReadinessTier;
     report?: AuditReportContent;
-  };
+  }>(resp, 'generating AI resume audit report');
 
   if (!resp.ok || !payload.report || !Array.isArray(payload.dimensions)) {
     throw new Error(
