@@ -259,7 +259,7 @@ const FETCHED_TASKS: TaskItem[] = (rawFormResponses as RawFormResponse[]).map((r
 }));
 
 export const INITIAL_WORKSPACE_STATE: WorkspaceState = {
-  workspaceName: 'Form Responses 1',
+  workspaceName: 'Candidate Lead',
   nextCodeNumber: 101 + FETCHED_TASKS.length,
   statuses: WORKFLOW_PRESETS[0].statuses.map((status, index) => ({
     ...status,

@@ -393,7 +393,7 @@ export function DashboardView({
               className="h-9 px-3.5 rounded-[8px] border border-[#E7E5E2] dark:border-[#3A3733] bg-[#FFFFFF] dark:bg-[#1F1E1C] text-[13px] font-semibold text-[#191819] dark:text-[#F5F4F2] hover:bg-[#F4F2EF] dark:hover:bg-[#282623] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
               <ListTodo className="w-3.5 h-3.5 text-[#6B6B6B] dark:text-[#A8A49E]" />
-              <span>Open Table</span>
+              <span>Open Leads</span>
             </button>
 
             <button
@@ -942,7 +942,7 @@ export function DashboardView({
               onClick={() => onNavigateView('list')}
               className="text-xs font-semibold text-[#EA5A29] hover:underline inline-flex items-center gap-1"
             >
-              <span>View all in List / Table</span>
+              <span>View all in Leads</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>

@@ -551,8 +551,12 @@ export function subscribeToUserWorkspace(
     (snap) => {
       if (snap.exists()) {
         const d = snap.data();
+        const rawWorkspaceName = String(d.workspaceName || '').trim();
         workspaceMeta = {
-          workspaceName: String(d.workspaceName || INITIAL_WORKSPACE_STATE.workspaceName),
+          workspaceName:
+            !rawWorkspaceName || rawWorkspaceName === 'Form Responses 1'
+              ? INITIAL_WORKSPACE_STATE.workspaceName
+              : rawWorkspaceName,
           nextCodeNumber: Number(d.nextCodeNumber || INITIAL_WORKSPACE_STATE.nextCodeNumber),
           seedReplaced: Boolean(d.seedReplaced),
         };

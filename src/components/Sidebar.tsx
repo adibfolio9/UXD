@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   BarChart3,
-  ClipboardList,
   FileCheck2,
   FileSpreadsheet,
   FolderKanban,
@@ -20,6 +19,7 @@ import { Project, TaskItem, ViewMode } from '../types';
 interface SidebarProps {
   workspaceName: string;
   activeView: ViewMode;
+  leadsMode?: 'list' | 'board';
   onSelectView: (view: ViewMode) => void;
   projects: Project[];
   tasks: TaskItem[];
@@ -36,20 +36,22 @@ interface SidebarProps {
   onCloseMobile: () => void;
 }
 
-const NAV_ITEMS: { id: ViewMode; label: string; icon: typeof FolderKanban }[] = [
+const PRIMARY_NAV_ITEMS: { id: ViewMode; label: string; icon: typeof LayoutDashboard }[] = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'form', label: 'Lead Form', icon: ClipboardList },
-  { id: 'list', label: 'List / Table', icon: ListTodo },
-  { id: 'board', label: 'Kanban Board', icon: FolderKanban },
-  { id: 'pipeline', label: 'Status Pipeline', icon: SlidersHorizontal },
-  { id: 'analytics', label: 'Flow Analytics', icon: BarChart3 },
-  { id: 'import', label: 'Sheet Sync & Import', icon: FileSpreadsheet },
+  { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+  { id: 'list', label: 'Leads', icon: ListTodo },
   { id: 'resume-audit', label: 'AI Resume Audit', icon: FileCheck2 },
+];
+
+const SECONDARY_NAV_ITEMS: { id: ViewMode; label: string; icon: typeof LayoutDashboard }[] = [
+  { id: 'pipeline', label: 'Create Pipeline', icon: SlidersHorizontal },
+  { id: 'import', label: 'Sheet Sync & Import', icon: FileSpreadsheet },
 ];
 
 export function Sidebar({
   workspaceName,
   activeView,
+  leadsMode = 'list',
   onSelectView,
   projects,
   tasks,
@@ -133,7 +135,42 @@ export function Sidebar({
         <div className="px-2.5 pb-1 text-[11px] font-medium text-[#A09E9B]">
           Views
         </div>
-        {NAV_ITEMS.map((item) => {
+        {PRIMARY_NAV_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const isLeadsGroup = item.id === 'list';
+          const isActive = isLeadsGroup
+            ? activeView === 'list' || activeView === 'board' || activeView === 'form'
+            : activeView === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                onSelectView(isLeadsGroup ? leadsMode : item.id);
+                onCloseMobile();
+              }}
+              className={`w-full min-h-9 px-3 py-2 rounded-[10px] flex items-center gap-2.5 text-[13px] transition-colors duration-150 whitespace-nowrap border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA5A29] ${
+                isActive
+                  ? 'bg-[#FFFFFF] dark:bg-[#282623] border-[#E7E5E2] dark:border-[#3A3733] text-[#191819] dark:text-[#F5F4F2] font-semibold'
+                  : 'border-transparent text-[#6B6B6B] dark:text-[#A8A49E] font-medium hover:bg-white/60 dark:hover:bg-[#282623]/60 hover:text-[#191819] dark:hover:text-[#F5F4F2]'
+              }`}
+            >
+              <Icon
+                className={`w-4 h-4 shrink-0 ${
+                  isActive
+                    ? 'text-[#EA5A29] dark:text-[#F26D3D]'
+                    : 'text-[#A09E9B]'
+                }`}
+                aria-hidden="true"
+              />
+              <span className="truncate">{item.label}</span>
+            </button>
+          );
+        })}
+
+        <div className="my-2 border-t border-[#E7E5E2] dark:border-[#2E2C29]" />
+
+        {SECONDARY_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = activeView === item.id;
           return (

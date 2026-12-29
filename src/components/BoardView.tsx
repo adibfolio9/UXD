@@ -5,10 +5,13 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  ClipboardList,
   ExternalLink,
   FileSpreadsheet,
   FileText,
+  FolderKanban,
   GripVertical,
+  ListTodo,
   Plus,
   Search,
   SlidersHorizontal,
@@ -50,6 +53,8 @@ interface BoardViewProps {
   onOpenNewStatusModal: () => void;
   onOpenImportSheet: () => void;
   onOpenStatusPipeline: () => void;
+  onSwitchMode: (mode: 'list' | 'board') => void;
+  onOpenLeadForm?: () => void;
 }
 
 export function BoardView({
@@ -70,6 +75,8 @@ export function BoardView({
   onOpenNewStatusModal,
   onOpenImportSheet,
   onOpenStatusPipeline,
+  onSwitchMode,
+  onOpenLeadForm,
 }: BoardViewProps) {
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
   const [dragOverStatusId, setDragOverStatusId] = useState<string | null>(null);
@@ -166,6 +173,33 @@ export function BoardView({
       {/* Filter Toolbar */}
       <div className="px-4 sm:px-6 py-3 bg-[#FFFFFF] dark:bg-[#1B1A18] border-b border-[#E7E5E2] dark:border-[#2E2C29] flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div className="flex flex-wrap items-center gap-3">
+          <div
+            role="tablist"
+            aria-label="Leads display mode"
+            className="inline-flex items-center p-1 rounded-[10px] bg-[#EEECE9] dark:bg-[#282623] border border-[#E7E5E2] dark:border-[#3A3733] shrink-0"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={false}
+              onClick={() => onSwitchMode('list')}
+              className="px-3 py-1 text-xs font-semibold rounded-[8px] inline-flex items-center gap-1.5 transition-colors duration-150 whitespace-nowrap border border-transparent text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA5A29]"
+            >
+              <ListTodo className="w-3.5 h-3.5" />
+              <span>Leads</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={true}
+              onClick={() => onSwitchMode('board')}
+              className="px-3 py-1 text-xs font-semibold rounded-[8px] inline-flex items-center gap-1.5 transition-colors duration-150 whitespace-nowrap border bg-[#FFFFFF] dark:bg-[#1F1E1C] border-[#E7E5E2] dark:border-[#3A3733] text-[#191819] dark:text-[#F5F4F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA5A29]"
+            >
+              <FolderKanban className="w-3.5 h-3.5 text-[#EA5A29]" />
+              <span>Kanban</span>
+            </button>
+          </div>
+
           <div className="relative md:hidden w-full sm:w-56">
             <Search
               className="w-4 h-4 text-[#A09E9B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -223,6 +257,16 @@ export function BoardView({
         </div>
 
         <div className="flex items-center gap-4">
+          {onOpenLeadForm && (
+            <button
+              type="button"
+              onClick={onOpenLeadForm}
+              className="text-xs font-semibold text-[#EA5A29] hover:underline inline-flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <ClipboardList className="w-3.5 h-3.5" />
+              <span>Lead Form</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={onOpenStatusPipeline}

@@ -197,7 +197,15 @@ export default function App() {
   }, [isVanityFormPath, publicLeadFormOwnerUid]);
 
   const [activeView, setActiveView] = useState<ViewMode>('dashboard');
+  const [leadsMode, setLeadsMode] = useState<'list' | 'board'>('list');
   const [selectedProjectId, setSelectedProjectId] = useState<string | 'all'>('all');
+
+  const handleSelectView = (view: ViewMode) => {
+    if (view === 'list' || view === 'board') {
+      setLeadsMode(view);
+    }
+    setActiveView(view);
+  };
   const [searchQuery, setSearchQuery] = useState('');
   const [priorityFilter, setPriorityFilter] = useState<PriorityLevel | 'all'>('all');
   const [assigneeFilter, setAssigneeFilter] = useState<string | 'all'>('all');
@@ -1934,7 +1942,8 @@ export default function App() {
       <Sidebar
         workspaceName={workspace.workspaceName}
         activeView={activeView}
-        onSelectView={setActiveView}
+        leadsMode={leadsMode}
+        onSelectView={handleSelectView}
         projects={workspace.projects}
         tasks={workspace.tasks}
         selectedProjectId={selectedProjectId}
@@ -2012,7 +2021,7 @@ export default function App() {
                   projects={workspace.projects}
                   onMoveTask={(taskId, statusId) => handleMoveTask(taskId, statusId)}
                   onSelectTask={setSelectedTaskId}
-                  onNavigateView={setActiveView}
+                  onNavigateView={handleSelectView}
                   onExportExcel={() =>
                     exportTasksToExcel({
                       tasks: filteredTasks,
@@ -2037,7 +2046,7 @@ export default function App() {
                       : workspace.projects[0]?.id ?? 'proj-lead-staff'
                   }
                   onCreateLead={handleCreateTask}
-                  onNavigateView={setActiveView}
+                  onNavigateView={handleSelectView}
                 />
               )}
 
@@ -2063,7 +2072,9 @@ export default function App() {
                     setImportError(null);
                     setImportModalOpen(true);
                   }}
-                  onOpenStatusPipeline={() => setActiveView('pipeline')}
+                  onOpenStatusPipeline={() => handleSelectView('pipeline')}
+                  onSwitchMode={handleSelectView}
+                  onOpenLeadForm={() => handleSelectView('form')}
                 />
               )}
 
@@ -2113,7 +2124,9 @@ export default function App() {
                     }
                     void executeGoogleSheetSyncRef.current(undefined, false);
                   }}
-                  onOpenSheetSyncSettings={() => setActiveView('import')}
+                  onOpenSheetSyncSettings={() => handleSelectView('import')}
+                  onOpenLeadForm={() => handleSelectView('form')}
+                  onSwitchMode={handleSelectView}
                   googleSheetAutoSyncActive={Boolean(
                     sheetSyncConfig?.enabled &&
                       (sheetSyncConfig.authMode === 'public_link' || sheetsConnected)

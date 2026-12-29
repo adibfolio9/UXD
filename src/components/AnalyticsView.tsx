@@ -101,7 +101,7 @@ export function AnalyticsView({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E7E5E2] dark:border-[#2E2C29] pb-5">
           <div>
             <h1 className="text-[28px] sm:text-[30px] font-bold tracking-[-0.025em] leading-tight text-[#191819] dark:text-[#F5F4F2]">
-              Status Flow Analytics
+              Analytics
             </h1>
             <p className="mt-1 text-[13px] text-[#6B6B6B] dark:text-[#A8A49E]">
               Live stage distribution and candidate readiness computed from your arranged status pipeline.

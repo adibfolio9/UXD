@@ -18,10 +18,10 @@ interface TopBarProps {
 const VIEW_TITLES: Record<ViewMode, string> = {
   dashboard: 'Dashboard',
   form: 'Lead Form',
-  board: 'Kanban Board',
-  list: 'List / Table',
-  pipeline: 'Status Pipeline',
-  analytics: 'Flow Analytics',
+  board: 'Leads · Kanban',
+  list: 'Leads',
+  pipeline: 'Create Pipeline',
+  analytics: 'Analytics',
   import: 'Sheet Sync & Import',
   'resume-audit': 'AI Resume Audit',
 };

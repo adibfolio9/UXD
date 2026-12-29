@@ -7,12 +7,15 @@ import {
   CheckCheck,
   ChevronLeft,
   ChevronRight,
+  ClipboardList,
   Download,
   ExternalLink,
   FileSpreadsheet,
   FileText,
   Filter,
+  FolderKanban,
   Globe,
+  ListTodo,
   Plus,
   RefreshCw,
   Search,
@@ -56,6 +59,8 @@ interface ListViewProps {
   onOpenShareResumes: () => void;
   onExportExcel: () => void;
   onRemoveDuplicates: () => void;
+  onOpenLeadForm?: () => void;
+  onSwitchMode: (mode: 'list' | 'board') => void;
 }
 
 type SortKey = 'timestamp' | 'fullName' | 'yearsOfExperience' | 'expectedSalary' | 'status';
@@ -82,6 +87,8 @@ export function ListView({
   onOpenShareResumes,
   onExportExcel,
   onRemoveDuplicates,
+  onOpenLeadForm,
+  onSwitchMode,
 }: ListViewProps) {
   const sortedStatuses = useMemo(
     () => [...statuses].sort((a, b) => a.order - b.order),
@@ -503,6 +510,33 @@ export function ListView({
         {/* Row 1: View Mode, Priority & Bulk/Export */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
+            <div
+              role="tablist"
+              aria-label="Leads display mode"
+              className="inline-flex items-center p-1 rounded-[10px] bg-[#EEECE9] dark:bg-[#282623] border border-[#E7E5E2] dark:border-[#3A3733] shrink-0"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={true}
+                onClick={() => onSwitchMode('list')}
+                className="px-3 py-1 text-xs font-semibold rounded-[8px] inline-flex items-center gap-1.5 transition-colors duration-150 whitespace-nowrap border bg-[#FFFFFF] dark:bg-[#1F1E1C] border-[#E7E5E2] dark:border-[#3A3733] text-[#191819] dark:text-[#F5F4F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA5A29]"
+              >
+                <ListTodo className="w-3.5 h-3.5 text-[#EA5A29]" />
+                <span>Leads</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={false}
+                onClick={() => onSwitchMode('board')}
+                className="px-3 py-1 text-xs font-semibold rounded-[8px] inline-flex items-center gap-1.5 transition-colors duration-150 whitespace-nowrap border border-transparent text-[#6B6B6B] dark:text-[#A8A49E] hover:text-[#191819] dark:hover:text-[#F5F4F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA5A29]"
+              >
+                <FolderKanban className="w-3.5 h-3.5" />
+                <span>Kanban</span>
+              </button>
+            </div>
+
             <div className="relative md:hidden w-full sm:w-56">
               <Search
                 className="w-4 h-4 text-[#A09E9B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -628,6 +662,16 @@ export function ListView({
             </div>
           ) : (
             <div className="flex flex-wrap items-center gap-4">
+              {onOpenLeadForm && (
+                <button
+                  type="button"
+                  onClick={onOpenLeadForm}
+                  className="text-xs font-semibold text-[#EA5A29] hover:underline inline-flex items-center gap-1.5 whitespace-nowrap"
+                >
+                  <ClipboardList className="w-3.5 h-3.5" />
+                  <span>Lead Form</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onOpenImportSheet}

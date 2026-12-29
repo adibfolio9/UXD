@@ -757,7 +757,7 @@ export function LeadFormView(props: LeadFormViewProps) {
               onClick={() => props.onNavigateView('list')}
               className="text-xs font-semibold text-[#EA5A29] hover:underline whitespace-nowrap cursor-pointer"
             >
-              View in List / Table
+              <span>View in Leads</span>
             </button>
           </div>
         )}
